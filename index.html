@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guías · Keltam</title>
+  <meta name="description" content="Guías públicas de Kore y netman, las herramientas de Keltam para desarrollar software con agentes de IA.">
+  <link rel="canonical" href="https://docs.keltam.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#111318">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Outfit:wght@600&amp;display=swap">
+  <style>
+    :root { color-scheme: dark; --tinta: #111318; --grafito: #2B2F38; --ceniza: #A3A9B6; --verde: #16B67F; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--tinta); color: #fff; font: 17px/1.6 Inter, system-ui, sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 48px 16px 64px; }
+    header a { display: inline-block; }
+    header img { display: block; height: 36px; width: auto; }
+    h1 { font-family: Outfit, Inter, sans-serif; font-weight: 600; font-size: clamp(36px, 6vw, 56px); line-height: 1.05;
+      letter-spacing: -.03em; margin: 64px 0 16px; }
+    p { color: var(--ceniza); margin: 0; max-width: 60ch; }
+    ul { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+    li a { display: block; min-height: 44px; padding: 24px; color: inherit; text-decoration: none; background: #1B1E25;
+      border: 1px solid rgba(255, 255, 255, .1); border-radius: 0;
+      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%,
+        16px 100%, 0 calc(100% - 16px), 0 16px); transition: border-color 180ms ease; }
+    li a:hover, li a:focus-visible { border-color: var(--verde); }
+    li strong { display: block; font-family: Outfit, Inter, sans-serif; font-weight: 600; font-size: 24px; }
+    li span { color: var(--ceniza); }
+    :focus-visible { outline: 2px solid var(--verde); outline-offset: 4px; }
+    footer { margin-top: 64px; color: var(--ceniza); font-size: 15px; }
+    footer a { color: var(--verde); }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a href="https://www.keltam.com/"><img src="/logo.svg" width="94" height="36" alt="Keltam"></a></header>
+    <h1>Guías</h1>
+    <p>Documentación pública de las herramientas de Keltam para desarrollar software con agentes de IA.</p>
+    <ul>
+      <li><a href="/kore/"><strong>Kore</strong><span>Apps de celular, escritorio y web con Kotlin y Compose Multiplatform.</span></a></li>
+      <li><a href="/netman/"><strong>netman</strong><span>APIs REST en Go, generadas al compilar.</span></a></li>
+    </ul>
+    <footer>© 2026 Keltam · <a href="https://www.keltam.com/">www.keltam.com</a></footer>
+  </main>
+</body>
+</html>

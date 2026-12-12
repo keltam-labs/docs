@@ -1,0 +1,119 @@
+# Artefactos y versiones
+
+Instala Kore 0.1.0 desde GitHub Packages y consulta los requisitos de sus artefactos.
+
+## Artefactos
+
+Todos usan el grupo Maven `com.gucodero.kore`.
+
+| Artefacto | Para qué se usa |
+| --- | --- |
+| `kore` | Anotaciones de presentación, runtime MVI y ViewModel. Expone `kore-annotations`. |
+| `kore-annotations` | Anotaciones de capa, registro en Koin, navegación y campos del Kore spec. |
+| `kore-compose` | Interactores y componentes para Compose Multiplatform. |
+| `kore-navigation` | Rutas tipadas, destinos generados y hosts sobre Navigation Compose. |
+| `kore-driver` | Consulta pantallas activas, despacha intents y opera la navegación en proceso. Es opcional. [Guía del driver](https://gucodero.github.io/kore/guias/driver/). |
+| `kore-mcp` | Conecta la app depurable con `kore mcp` por WebSocket local. Es opcional. [Guía de MCP](https://gucodero.github.io/kore/guias/mcp/). |
+| `kore-agent` | Integra un agente embebido con permisos por herramienta y cliente de Claude. Es opcional. [Guía del agente](https://gucodero.github.io/kore/guias/agente/). |
+| `kore-agent-ui` | ViewModel y componentes del chat, con confirmaciones, dictado y modo voz. Es opcional. [Guía del chat](https://gucodero.github.io/kore/guias/kore-agent-ui/). |
+| `kore-speech` | Contrato y controladores de voz multiplataforma, con reconocedor integrado en Web JS y Wasm. Es opcional. [Guía de voz](https://gucodero.github.io/kore/guias/kore-speech/). |
+| `kore-speech-whisper` | Reconocimiento local opcional en Android, iOS y Desktop. Requiere Android API 26 y JVM 21 en Desktop. [Guía de voz](https://gucodero.github.io/kore/guias/kore-speech/). |
+| `kore-output` | Resultados tipados con `Output<T, E>`. |
+| `kore-sync` | Colas por clave para los repositorios generados. |
+| `kore-test` | Helpers de ViewModel, reloj virtual y `fakeHttpClient`. |
+| `kore-compiler` | Procesador KSP2, para la configuración de procesamiento. |
+| `kore-networking` | Contratos HTTP, clientes Ktor y errores de red tipados. |
+| `kore-gradle-plugin` | Implementación del plugin Gradle `com.gucodero.kore`, publicado con su marcador. |
+
+## Resolver desde GitHub Packages
+
+La suscripción comercial incluye acceso de lectura al repositorio privado `gucodero/kore`.
+Para descargar el plugin y los artefactos Maven, usa un *personal access token (classic)* con
+`read:packages`, emitido por un usuario con acceso de lectura al repositorio. GitHub Packages
+para Maven requiere un token clásico y rechaza los tokens *fine-grained*.
+
+Instala Kore **0.1.0**. Usa la misma versión para el plugin, el runtime, el procesador y las integraciones.
+Guarda las credenciales locales en `~/.gradle/gradle.properties`.
+
+```properties
+gucodero.gpr.user=<tu usuario de GitHub>
+gucodero.gpr.token=<token con read:packages>
+```
+
+```kotlin
+pluginManagement {
+    repositories {
+        maven("https://maven.pkg.github.com/gucodero/kore") {
+            credentials {
+                if (providers.environmentVariable("GITHUB_ACTIONS").orNull == "true") {
+                    username = providers.environmentVariable("KORE_PACKAGES_USER").orNull
+                    password = providers.environmentVariable("KORE_PACKAGES_TOKEN").orNull
+                } else {
+                    username = providers.gradleProperty("gucodero.gpr.user").orNull
+                    password = providers.gradleProperty("gucodero.gpr.token").orNull
+                }
+            }
+            content { includeGroup("com.gucodero.kore") } // el marcador y el plugin
+        }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        id("com.gucodero.kore") version "0.1.0"
+        id("com.google.devtools.ksp") version "2.3.15"
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://maven.pkg.github.com/gucodero/kore") {
+            credentials {
+                if (providers.environmentVariable("GITHUB_ACTIONS").orNull == "true") {
+                    username = providers.environmentVariable("KORE_PACKAGES_USER").orNull
+                    password = providers.environmentVariable("KORE_PACKAGES_TOKEN").orNull
+                } else {
+                    username = providers.gradleProperty("gucodero.gpr.user").orNull
+                    password = providers.gradleProperty("gucodero.gpr.token").orNull
+                }
+            }
+            content { includeGroup("com.gucodero.kore") }
+        }
+    }
+}
+```
+
+### Configurar CI
+
+En el repositorio de tu app, crea la variable `KORE_PACKAGES_USER` con el usuario de GitHub
+y el secreto `KORE_PACKAGES_TOKEN` con su token clásico con `read:packages`. Pasa el par en el
+paso de Gradle del workflow del cliente.
+
+```yaml
+- run: ./gradlew build
+  env:
+    KORE_PACKAGES_USER: ${{ vars.KORE_PACKAGES_USER }}
+    KORE_PACKAGES_TOKEN: ${{ secrets.KORE_PACKAGES_TOKEN }}
+```
+
+Gradle usa ambas variables cuando `GITHUB_ACTIONS` vale `true`. Fuera de Actions, toma
+ambas credenciales de `~/.gradle/gradle.properties`. Para leer los paquetes privados de Kore
+desde el repositorio de tu app se requiere el token clásico.
+
+## Compatibilidad
+
+| Requisito | Versión o plataforma |
+| --- | --- |
+| Kotlin | 2.5 o superior. |
+| Gradle | 9.6.0 o superior para el plugin de Kore. |
+| KSP | KSP2 (2.3.15). |
+| JVM y Android | JDK 17 o superior. |
+| Android en ejecución | API 24 como mínimo (`minSdk`). |
+| Android para compilar | Instala `platforms;android-37.1` para compilar los módulos Android de Kore y del proyecto generado por la CLI. |
+| iOS | `iosArm64` e `iosSimulatorArm64`. |
+| Desktop y Web | JVM en Desktop. `js` y `wasmJs` en navegador. |
+| Dependencias de `kore` | Coroutines 1.11.0, Lifecycle ViewModel y Saved State 2.11.0, Koin 4.2.2. |
+| Dependencias de `kore-compose` | Compose Multiplatform 1.13.0 y Koin Compose ViewModel 4.2.2. |
+| Dependencia de `kore-networking` | Ktor 3.6.2. |

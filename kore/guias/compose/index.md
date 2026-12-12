@@ -1,0 +1,71 @@
+# Compose
+
+Observa estado, envía intents y prepara una vista previa de la pantalla.
+
+Activa `compose()` en el [plugin de Kore](https://gucodero.github.io/kore/referencia/plugin/) en el módulo de la pantalla. Configura
+también los plugins y dependencias de Compose que use esa pantalla. Inicia Koin con los módulos generados
+antes de entrar en `Stateful<NotesViewModel>`.
+
+## Dentro de Stateful
+
+```kotlin
+@Composable
+fun NotesDraft() = Stateful<NotesViewModel> {
+    val state by uiState()
+    TextField(
+        value = state.draft,
+        onValueChange = { execUiIntent(NotesUiIntent.UpdateDraft(it)) },
+    )
+}
+```
+
+`Stateful` obtiene el ViewModel de Koin. `uiState()` expone el estado para que Compose vuelva a dibujar
+el campo cuando cambia el borrador.
+
+## Inicialización y efectos
+
+```kotlin
+OnInit { execUiIntent(NotesUiIntent.Initialization) }
+OnUiEffect { effect ->
+    if (effect == NotesUiEffect.FocusDraft) draftFocus.requestFocus()
+}
+```
+
+`OnInit` ejecuta su bloque la primera vez que la pantalla entra en composición con ese ViewModel.
+La marca se guarda cuando termina el bloque. Si la composición sale antes de que termine, puede volver
+a ejecutarse. Si el bloque envía un intent, la marca corresponde al envío y el intent termina por su cuenta.
+
+`OnUiEffect` recibe los efectos mientras el colector está en composición. Usa un solo colector por
+ViewModel. En este ejemplo, `FocusDraft` pide el foco al `FocusRequester` asociado al campo del
+borrador. Los efectos pendientes pueden entregarse al montar el colector.
+
+## Vista previa
+
+```kotlin
+@Preview
+@Composable
+fun NotesScreenPreview() = MaterialTheme {
+    ScreenPreview(
+        uiState = NotesUiState(
+            notes = successResource(listOf(Note(1, "Comprar pan"), Note(2, "Llamar a Ana"))),
+            draft = "Regar las plantas",
+        ),
+        intents = {
+            on<NotesUiIntent.UpdateDraft> { intent -> setUiState { copy(draft = intent.text) } }
+            on<NotesUiIntent.RequestDelete> { intent -> NotesUiSubstate.ConfirmDelete(intent.note).enable() }
+        },
+    ) {
+        NotesContent { error("La preview usa sus propios handlers") }
+    }
+}
+```
+
+La demo usa `NotesContent` tanto en el destino como en la preview. Este composable pasa su
+lambda a `Stateful(handlerFactory = …)`. En la preview, `Stateful` usa los handlers simulados y
+la lambda no se ejecuta.
+
+`ScreenPreview` da a la pantalla un estado inicial en memoria y, opcionalmente, substates e intents simulados.
+En la preview de notas puedes editar el borrador y pedir el diálogo de borrado, con los handlers del ejemplo.
+En la preview se omite `OnInit` y `OnUiEffect` no recibe efectos.
+
+Sigue con [Substates](https://gucodero.github.io/kore/guias/substates/).

@@ -1,0 +1,89 @@
+# Anotaciones
+
+Consulta el target Kotlin, la retención y el registro que indica cada anotación.
+
+Los targets y la retención de estas tablas son los que declaran las anotaciones de Kotlin. KSP aplica reglas
+adicionales, como exigir que una clase sea concreta o que una función sea de primer nivel.
+
+## Runtime y registro en Koin
+
+Estas anotaciones se importan desde `com.gucodero.kore`. `kore-annotations` contiene las de capa,
+registro en Koin y campos del Kore spec. El artefacto `kore` lo expone como dependencia de API
+y contiene `@KoreModel`, `@Action` y el runtime MVI.
+
+| Anotación | Target | Retención | Para qué se usa |
+| --- | --- | --- | --- |
+| `@KoreModel` | `CLASS` | `BINARY` | Marca un `KoreViewModel` para generar su despacho y registro en Koin. Para describir un destino, usa el parámetro `description` de `@KoreScreen`. |
+| `@Action` | `FUNCTION` | `SOURCE` | Asocia una función miembro pública con uno o varios intents. `description` explica la acción en el spec. `navigatesTo` enumera sus clases de ruta y `returnsResult` sus clases de resultado. `Navigator` es opcional. Si la acción lo recibe, va como último parámetro. Usa `driver = false` para excluirla del driver. |
+| `@UseCase` | `CLASS` | `BINARY` | Registra una clase de dominio con sufijo `UC` como factory. |
+| `@Repository` | `CLASS` | `BINARY` | Registra la implementación como factory de su interfaz de repositorio. |
+| `@DataSource` | `ANNOTATION_CLASS` | `BINARY` | Define una anotación de fuente de datos, con sufijo `DS`. |
+| `@LocalDS` | `CLASS` | `BINARY` | Registra una fuente local como factory. |
+| `@RemoteDS` | `CLASS` | `BINARY` | Registra una fuente remota como factory. En interfaces genera la implementación HTTP y `client` selecciona el cliente. En clases registra el constructor. |
+| `@Single` | `CLASS`, `FUNCTION` | `BINARY` | Registra una instancia compartida, con `name` opcional y `binds` en clases. |
+| `@Factory` | `CLASS`, `FUNCTION` | `BINARY` | Registra una instancia por resolución, con `name` opcional y `binds` en clases. |
+| `@Named` | `VALUE_PARAMETER` | `BINARY` | Selecciona el qualifier de una dependencia. |
+
+## Navegación
+
+Importa `KoreScreen` y `DestinationKind` desde `com.gucodero.kore`. Las demás anotaciones de
+esta tabla se importan desde `com.gucodero.kore.navigation`.
+
+| Anotación | Target | Retención | Para qué se usa |
+| --- | --- | --- | --- |
+| `@KoreScreen` | `FUNCTION` | `SOURCE` | Vincula un composable de nivel superior con una `route` serializable. Acepta `graph` (por defecto `Main`), `kind` (`Screen`, `Dialog` o `BottomSheet`) y `description`. Cada `Screen` declara `deepLink` con un patrón o `KoreScreen.NO_LINK`. Usa `driver = false` para excluir el destino del driver. Requiere un parámetro de ViewModel concreto anotado con `@KoreModel` y valores por defecto para los demás parámetros. |
+| `@InShell` | `FUNCTION` | `SOURCE` | Selecciona una clave de Shell para el destino. |
+| `@NoShell` | `FUNCTION` | `SOURCE` | Omite la Shell del grafo. Es incompatible con `@InShell`. |
+| `@WithTransition` | `FUNCTION` | `SOURCE` | Selecciona una clave de transición para un destino `Screen`. |
+| `@Guarded` | `FUNCTION` | `SOURCE` | Añade un guard después de los guards del grafo. Se puede repetir con claves distintas. |
+| `@KoreShell` | `FUNCTION` | `SOURCE` | Vincula una clave a un composable de nivel superior con `content: @Composable () -> Unit` y valores por defecto en los demás parámetros. |
+| `@KoreGuard` | `CLASS` | `SOURCE` | Vincula una clave a una clase concreta que implementa `Guard` y que Koin construye. |
+| `@KoreTransition` | `CLASS` | `SOURCE` | Vincula una clave propia a un objeto que implementa `NavTransition`. |
+
+Consulta [Navegación](https://gucodero.github.io/kore/guias/navegacion/) y [Navegación avanzada](https://gucodero.github.io/kore/guias/navegacion-avanzada/). Para configurar URLs, consulta [Deep links](https://gucodero.github.io/kore/guias/deep-links/).
+
+## Campos del Kore spec
+
+| Anotación | Target | Retención | Para qué se usa |
+| --- | --- | --- | --- |
+| `@Description` | `CLASS`, `PROPERTY` | `BINARY` | Describe variantes y campos de intents y propiedades del estado. |
+| `@Min`, `@Max` | `PROPERTY` | `BINARY` | Límites inclusivos para enteros con signo. |
+| `@DecimalMin`, `@DecimalMax` | `PROPERTY` | `BINARY` | Límites inclusivos y finitos para `Float` y `Double`. |
+| `@Length` | `PROPERTY` | `BINARY` | Longitud de un `String` en puntos de código Unicode. |
+| `@Size` | `PROPERTY` | `BINARY` | Cantidad de elementos de una lista o set. |
+| `@Pattern` | `PROPERTY` | `BINARY` | Busca una coincidencia en un `String` y requiere `@Length(max = …)`. |
+| `@NotBlank` | `PROPERTY` | `BINARY` | Exige al menos un carácter que no sea un espacio. |
+
+Consulta el [Kore spec](https://gucodero.github.io/kore/referencia/kore-spec/) para ver cómo se publican y validan.
+
+## Coordinación
+
+Importa estas anotaciones desde `com.gucodero.kore.sync`.
+
+| Anotación | Target | Retención | Para qué se usa |
+| --- | --- | --- | --- |
+| `@Concurrent` | `CLASS`, `FUNCTION` | `BINARY` | Saca de la cola la función o todas las funciones de la implementación. |
+| `@QueueKey` | `VALUE_PARAMETER` | `BINARY` | Añade el valor del parámetro a la clave de la cola. |
+| `@SharedQueue` | `FUNCTION` | `BINARY` | Comparte la cola con las funciones que usan la misma clase marcadora. |
+
+Consulta [Coordinación](https://gucodero.github.io/kore/guias/coordinacion/).
+
+## Red
+
+Importa estas anotaciones desde `com.gucodero.kore.networking` y `@RemoteDS` desde
+`com.gucodero.kore`.
+
+| Anotación | Target | Retención | Para qué se usa |
+| --- | --- | --- | --- |
+| `@HttpClientInstance` | `FUNCTION` | `SOURCE` | Registra la función que devuelve `HttpClient`. `name` vacío selecciona el cliente por defecto. |
+| `@Get`, `@Post`, `@Put`, `@Patch`, `@Delete` | `FUNCTION` | `BINARY` | Declaran el método HTTP y una ruta relativa sin `/` inicial. La ruta queda vacía al usar `@Url`. |
+| `@Path` | `VALUE_PARAMETER` | `BINARY` | Sustituye un marcador de ruta con un segmento codificado. |
+| `@Query` | `VALUE_PARAMETER` | `BINARY` | Agrega un parámetro de consulta, lo repite para cada elemento de un `Iterable` y omite valores nulos. |
+| `@Header` | `VALUE_PARAMETER` | `BINARY` | Agrega una cabecera dinámica si el valor existe. |
+| `@Headers` | `FUNCTION` | `BINARY` | Declara cabeceras fijas con el formato `"Nombre: valor"`. |
+| `@Body` | `VALUE_PARAMETER` | `BINARY` | Envía un cuerpo JSON con POST, PUT o PATCH. |
+| `@Url` | `VALUE_PARAMETER` | `BINARY` | Recibe la URL completa como `String` o `Url` no nulo. |
+| `@DtoMapper` | `FUNCTION` | `BINARY` | Marca una extensión de primer nivel que convierte respuestas o cuerpos HTTP. |
+
+`@Path`, `@Query` y `@Header` usan el nombre del parámetro de Kotlin si se omite el nombre.
+Consulta [Red](https://gucodero.github.io/kore/guias/red/) y los [diagnósticos](https://gucodero.github.io/kore/referencia/errores/).

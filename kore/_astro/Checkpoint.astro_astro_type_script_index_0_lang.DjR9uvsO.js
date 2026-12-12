@@ -1,0 +1,1 @@
+import{t as e}from"./copy.BM8MMSt6.js";e();

@@ -1,0 +1,45 @@
+# Opciones de KSP
+
+Configura las opciones del procesador en KSP.
+
+El plugin `com.gucodero.kore` pasa estas opciones. Si configuras KSP a mano, usa `ksp { arg("clave", "valor") }`.
+
+| Opción | Qué hace | Valor con el plugin |
+| --- | --- | --- |
+| `kore.moduleId` | Id único del módulo. Si se omite en la app, usa `kore.package`. | Ruta del proyecto Gradle, como `:feature:notes`. |
+| `kore.app` | Acepta `true` o `false`. Con `true` activa la generación y validación de app. | Pasa `true` con `app()`, `application` o `com.android.application`. En los demás casos se omite. |
+| `kore.start` | Acepta `true` o `false`. Por defecto, KSP incluye las dos sobrecargas de `startKore` en `KoreModules.kt` para la app. Con `false` omite esas funciones. | `false` en apps, donde las escribe el plugin. En features se omite. |
+| `kore.package` | Paquete de entrada de la app. | `packageName`, `namespace` de Android o `group`, en ese orden. |
+| `kore.exclude` | Lista de ids separados por comas. Se aplica al descubrimiento de una feature o app. | Los ids de `exclude(…)` o una cadena vacía. |
+
+`kore.package` es obligatorio para la app. Define el paquete de `KoreStart.kt` y `koreModules`.
+Si el plugin no resuelve un paquete, envía una cadena vacía.
+
+`exclude(…)` conserva las dependencias de Gradle y controla qué módulos carga Kore y qué
+clientes HTTP valida.
+
+## Configuración manual
+
+Kore usa KSP2 y procesa cada módulo Gradle por separado. En JVM usa la configuración `ksp`.
+En multiplataforma procesa los metadatos de `commonMain` con `kspCommonMainMetadata`.
+Sin el plugin de Kore, aplica KSP y agrega el procesador a la configuración del módulo.
+
+```kotlin
+dependencies {
+    // JVM
+    add("ksp", "com.gucodero.kore:kore-compiler:0.1.0")
+}
+```
+
+```kotlin
+dependencies {
+    // Multiplataforma
+    add("kspCommonMainMetadata", "com.gucodero.kore:kore-compiler:0.1.0")
+}
+```
+
+Agrega también `kore` a `implementation` en JVM o a las dependencias de `commonMain` en
+multiplataforma. En multiplataforma, agrega las fuentes generadas a `commonMain` y conecta
+las tareas, tal como hace el [plugin](https://gucodero.github.io/kore/referencia/plugin/).
+
+Consulta [Archivos generados](https://gucodero.github.io/kore/referencia/archivos-generados/) y [Errores del procesador](https://gucodero.github.io/kore/referencia/errores/).

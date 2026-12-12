@@ -1,0 +1,126 @@
+# Pruebas de ViewModel
+
+Ejecuta el despacho generado y verifica el estado, los efectos y el trabajo con reloj virtual.
+
+Activa `testing()` en el módulo que contiene el ViewModel. Agrega también `kotlin("test")` o la
+dependencia equivalente de tu catálogo. `kore-test` trae `kotlinx-coroutines-test` como API.
+
+## Probar el mismo dispatch que usa Koin
+
+```kotlin
+private fun viewModel(repository: NotesRepository) =
+    NotesViewModel(SavedStateHandle(), AddNoteUC(repository, NoteAddLock()), repository).also { viewModel ->
+        viewModel.bindKoreIntents { intent -> dispatchNotesViewModelIntent(viewModel, intent) }
+    }
+```
+
+Crea el ViewModel dentro de `runKoreTest` y coloca el helper en tu clase de prueba.
+El test conecta el despacho generado mediante `bindKoreIntents`. Aplica el opt-in que indica el compilador.
+`collectUiEffects` mantiene una lista ordenada. Usa un colector por ViewModel.
+
+`awaitIdle(viewModel)` espera a que terminen los intents en curso, incluido el trabajo estructurado que
+lanzan. Después puedes leer `viewModel.uiState`, sus substates o la lista de efectos. Para observar una
+suscripción o trabajo lanzado por separado en `viewModelScope`, usa `awaitCondition { … }`.
+
+## Navegación
+
+Usa `collectNavigation` dentro de `runKoreTest`, con el despacho generado conectado.
+Inicia la colección, envía el intent y espera la acción con `awaitIdle`.
+
+```kotlin
+val navigation = collectNavigation(viewModel)
+
+viewModel.execUiIntent(NotesUiIntent.OpenAbout)
+awaitIdle(viewModel)
+
+navigation.assertNavigated(AboutRoute)
+navigation.assertNoNavigation()
+```
+
+| Aserción | Qué comprueba en la cola |
+| --- | --- |
+| `assertNavigated(AboutRoute)` | La siguiente orden abre esa instancia de la ruta. |
+| `assertBack(result)` | La siguiente orden vuelve una entrada con ese resultado. Usa `assertBack()` para una vuelta sin resultado. |
+| `assertBackTo<NotesRoute>()` | La siguiente orden vuelve hasta ese tipo de ruta. Acepta `inclusive = true`. |
+| `assertReplacedAll(NotesRoute)` | La siguiente orden sustituye la pila con esa ruta. |
+| `assertNoNavigation()` | La cola de órdenes pendientes está vacía. |
+
+Las primeras cuatro aserciones consumen la orden al comprobarla. Una prueba del host
+permite comprobar cómo se aplican las órdenes a la pila y a los guards.
+
+## Reloj virtual
+
+El filtro espera a que el usuario deje de escribir. Con el reloj virtual puedes observar el estado durante
+esa espera y después del debounce. Parte de un ViewModel inicializado con dos notas.
+
+```kotlin
+viewModel.execUiIntent(NotesUiIntent.UpdateFilter("ana"))
+runCurrent()
+assertEquals(2, (viewModel.uiState.visibleNotes as ResourceState.Success).data.size)
+
+advanceTimeBy(400)
+assertEquals(listOf(Note(2, "Llamar a Ana")), (viewModel.uiState.visibleNotes as ResourceState.Success).data)
+```
+
+Para comprobar un substate temporizado, lee su valor y avanza el reloj hasta su vencimiento.
+
+## Errores sin tratar
+
+Para comprobar errores de una acción, instala un receptor en `UncaughtIntentErrors`, espera a que reciba
+el fallo y retíralo al terminar, incluso si falla una aserción. El test del runtime comprueba que el
+receptor recibe el error y el siguiente intent actualiza el estado. Su método `tearDown` retira el receptor.
+
+```kotlin
+@Test
+fun givenActionThatThrows_whenIntentExecuted_thenReachesUncaughtIntentErrorsAndNextIntentStillRuns() = runKoreTest {
+    val recorded = mutableListOf<Throwable>()
+    UncaughtIntentErrors.install { recorded += it }
+    val viewModel = ProbeViewModel().also { vm ->
+        vm.bindKoreIntents { intent ->
+            when (intent) {
+                ProbeIntent.Fail -> error("falló")
+                ProbeIntent.Count -> vm.count()
+                ProbeIntent.Wait -> Unit
+            }
+        }
+    }
+
+    viewModel.execUiIntent(ProbeIntent.Fail)
+    viewModel.execUiIntent(ProbeIntent.Count)
+
+    awaitIdle(viewModel)
+    assertEquals(1, recorded.size)
+    assertEquals(1, viewModel.uiState.value)
+}
+```
+
+Ejecuta en serie los tests que cambian el proveedor global de dispatchers o el receptor.
+`runKoreTest` restaura el proveedor anterior. Si tu código usa `Dispatchers.Main` directamente,
+configura ese dispatcher por tu cuenta.
+
+Terminal
+
+```
+$ ./gradlew :samples:desktop:feature:notes:test
+
+```
+
+## Fuentes HTTP
+
+`fakeHttpClient` de `kore-test` permite comprobar la petición, los mappers y el
+`NetworkOutput` de una interfaz `@RemoteDS` sin abrir una conexión. El test instancia
+la implementación generada y cierra el cliente. Consulta [Pruebas de red](https://gucodero.github.io/kore/guias/red/#pruebas).
+
+## Karma y Ktor en Web
+
+Si los tests de `js` o `wasmJs` usan Ktor, kotlinx-io puede dejar un `import.meta` en el bundle.
+Karma carga ese bundle como script clásico y el navegador rechaza esa expresión. Para que
+Webpack la reemplace, crea `karma.config.d/import-meta.js` en el módulo Gradle que ejecuta
+los tests, junto a su `build.gradle.kts`.
+
+```js
+;(function (config) {
+    const webpack = require("webpack");
+    config.webpack.plugins.push(new webpack.DefinePlugin({ "import.meta": "({})" }));
+})(config);
+```

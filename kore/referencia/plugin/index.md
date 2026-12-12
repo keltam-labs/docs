@@ -1,0 +1,87 @@
+# Plugin de Gradle
+
+Configura la extensión kore y consulta las dependencias y argumentos que añade el plugin.
+
+Usa Gradle 9.6.0 o posterior. Aplica `com.gucodero.kore` en módulos Kotlin JVM, Kotlin Multiplatform o apps Android con Kotlin integrado de AGP 9. Declara antes una versión
+compatible de `com.google.devtools.ksp`, directamente o con `apply false` para que Kore lo pueda aplicar.
+
+```kotlin
+kore {
+    app()
+    compose()
+    packageName.set("com.gucodero.kore.sample.app")
+}
+```
+
+## Opciones de la extensión
+
+| Opción | Efecto | Argumento KSP |
+| --- | --- | --- |
+| `app()` | Marca el módulo como app. El plugin también lo infiere con `application` o `com.android.application`. | `kore.app=true` y `kore.start=false` en apps. |
+| `androidHost("…")` | Delega el arranque del launcher Android al paquete del módulo KMP. Permite activar el [puente MCP](https://gucodero.github.io/kore/guias/mcp/) únicamente en variantes depurables. | Ninguno. |
+| `compose()` | Agrega `kore-compose` a `implementation` en JVM o a `commonMainImplementation` en multiplataforma. Configura Compose por separado. | Ninguno. |
+| `testing()` | Agrega `kore-test` a las dependencias de test. | Ninguno. |
+| `networking()` | Agrega `kore-networking` para clientes y fuentes HTTP. | Ninguno. |
+| `packageName.set("…")` | Define el paquete para `startKore` y para `koreModules` en la app. Un valor vacío da paso al namespace de Android y luego al `group` de Gradle. | `kore.package` con el paquete resuelto o una cadena vacía en módulos sin paquete. |
+| `exclude(vararg ids)` | Acumula ids únicos que se excluyen del descubrimiento. | `kore.exclude` con los ids separados por comas, o una cadena vacía. |
+| Ruta del proyecto | Identifica al módulo sin necesidad de configurar la extensión. | `kore.moduleId`, por ejemplo `:samples:desktop:feature:notes`. |
+
+## Capas y comprobación de módulos
+
+Kore infiere la feature y la capa de `:features:<nombre>:domain`, `:features:<nombre>:data`,
+`:features:<nombre>:ui` y `:features:<nombre>:fixture`. También reconoce `:apps:<nombre>` como
+`App`, `:core:<nombre>` como `Core` y `:navigation:<nombre>` como `Navigation`.
+
+```kotlin
+import com.gucodero.kore.gradle.KoreLayer
+import com.gucodero.kore.gradle.KoreModuleCheck
+
+kore {
+    layer(KoreLayer.Ui)
+    feature("notes")
+    moduleCheck = KoreModuleCheck.Warn
+}
+```
+
+`app()` establece la capa `App` y tiene precedencia sobre `layer()` y la ruta.
+`layer()` y `feature()` prevalecen sobre sus valores inferidos de la ruta.
+Si la ruta no identifica la capa, acompaña `feature()` de `layer()` o `app()`.
+
+| Capa | Dependencias base del plugin |
+| --- | --- |
+| Domain, Navigation | `kore-annotations` y `koin-core` |
+| Data, Ui, App, Core, Fixture y módulos sin capa | `kore` |
+| Todas salvo Navigation | `kore-output` |
+| Todos los módulos que configuran KSP | `kore-sync` |
+| Si la capa `Ui` o `App` está en la ruta o se declara con `layer()`, Kore incluye `kore-compose` |  |
+| para la integración con Compose. Las plantillas de la [CLI](https://gucodero.github.io/kore/referencia/cli/) configuran |  |
+| el plugin de serialización de Kotlin donde lo requieren los intents y las rutas. |  |
+
+Para módulos con capa, `check` ejecuta `koreCheckModules`, que revisa las dependencias de proyecto
+y escribe `build/reports/kore/modules.txt`. `moduleCheck` admite `Strict` (falla ante infracciones,
+por defecto), `Warn` (avisa) y `Off` (omite la validación). Puedes ejecutar la tarea directamente.
+Consulta el [grafo permitido](https://gucodero.github.io/kore/guias/organizacion/#dependencias-de-proyecto).
+
+## Dependencias y tareas
+
+| Configuración | Kotlin JVM y app Android | Kotlin Multiplatform |
+| --- | --- | --- |
+| Runtime o anotaciones según la capa e integraciones opcionales | `implementation` | `commonMainImplementation` |
+| `kore-compiler` | `ksp` | `kspCommonMainMetadata` |
+| `kore-test` con `testing()` | `testImplementation` | `commonTestImplementation` |
+
+El plugin agrega los artefactos de Kore con su misma versión. En multiplataforma agrega
+`build/generated/ksp/metadata/commonMain/kotlin` a las fuentes de `commonMain` y conecta las compilaciones
+de Kotlin y las demás tareas KSP a `kspCommonMainKotlinMetadata`.
+
+En apps, `generateKoreStart` escribe `KoreStart.kt` en `build/generated/kore/start/kotlin`. La tarea de
+importación `prepareKotlinIdeaImport` la ejecuta para `commonMain` en multiplataforma y para `main` en JVM.
+KGP 2.5.0 registra la tarea de importación bajo demanda en multiplataforma. En JVM puro, Kore la registra si
+falta y la sincronización depende de que el IDE la solicite. Ejecuta `generateKoreStart` si el IDE la omite.
+En Android, el plugin entrega el directorio a AGP como fuente Kotlin generada de cada variante.
+
+KSP genera `koreModules` al compilar. Hasta la primera compilación, el IDE puede marcar esa referencia
+dentro de `KoreStart.kt` y aun así resolver las llamadas a `startKore()`.
+
+Consulta los [argumentos del procesador](https://gucodero.github.io/kore/referencia/ksp/) o sigue el ejemplo
+[Multimódulo y plugin](https://gucodero.github.io/kore/guias/multimodulo/).

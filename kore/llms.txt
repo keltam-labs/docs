@@ -1,0 +1,85 @@
+# Kore
+
+> Framework MVI para Kotlin y Compose Multiplatform. Kore 0.1.0 genera código con KSP y valida la arquitectura al compilar.
+
+Cada página de documentación ofrece un `index.md` junto al HTML, anunciado en su cabecera.
+
+## Para empezar
+
+- [Inicio rápido](https://gucodero.github.io/kore/inicio-rapido/): Inicializa Notas, conecta el MCP y comprueba una regla al compilar.
+- [Anotaciones](https://gucodero.github.io/kore/referencia/anotaciones/): Consulta dónde aplicar cada anotación y qué contrato exige.
+- [CLI](https://gucodero.github.io/kore/referencia/cli/): Instala la CLI y consulta los comandos de generación y sus opciones.
+- [MCP de desarrollo](https://gucodero.github.io/kore/guias/mcp/): Configura el servidor y consulta las entradas y salidas de sus herramientas.
+
+## Portada
+
+- [Arquitectura MVI verificada al compilar, para desarrollar con agentes](https://gucodero.github.io/kore/): Framework MVI para Kotlin y Compose Multiplatform con generación y reglas de compilación para agentes.
+
+## Empezar
+
+- [Qué vas a construir](https://gucodero.github.io/kore/tutorial/): Una app de tareas que crece en 13 pasos con Compose Desktop y Kore.
+- [Instalación](https://gucodero.github.io/kore/tutorial/01-instalacion/): Configura Compose Desktop, KSP y el plugin de Kore y ejecuta tu primer intent.
+- [ViewModel y acciones](https://gucodero.github.io/kore/tutorial/02-viewmodel/): Asocia un intent con la acción que carga dos tareas de ejemplo.
+- [Estado e intents](https://gucodero.github.io/kore/tutorial/03-estado-intents/): Edita el borrador y agrega tareas con dos intents.
+- [Efectos](https://gucodero.github.io/kore/tutorial/04-efectos/): Emite FocusDraft al terminar un alta y observa el orden de entrega.
+- [Compose](https://gucodero.github.io/kore/tutorial/05-compose/): Conecta los gestos, el estado y el foco con Stateful.
+- [Substates](https://gucodero.github.io/kore/tutorial/06-substates/): Abre la confirmación, reemplaza la edición y muestra el snackbar.
+- [Carga y errores](https://gucodero.github.io/kore/tutorial/07-carga-errores/): Muestra el indicador global y permite reintentar una carga fallida.
+- [Señales](https://gucodero.github.io/kore/tutorial/08-senales/): Pide una recarga a TasksViewModel desde la pantalla de sincronización.
+- [Pruebas](https://gucodero.github.io/kore/tutorial/09-tests/): Prueba efectos y temporizadores de Kore con tiempo virtual.
+- [Capas](https://gucodero.github.io/kore/tutorial/10-capas/): Extrae el caso de uso, el repositorio y la fuente de datos.
+- [Inyección](https://gucodero.github.io/kore/tutorial/11-inyeccion/): Comparte el almacenamiento y resuelve la política de títulos con un qualifier.
+- [Red](https://gucodero.github.io/kore/tutorial/12-red/): Carga tareas desde una fuente HTTP y trata el resultado en el ViewModel.
+- [Multimódulo](https://gucodero.github.io/kore/tutorial/13-multimodulo/): Separa el arranque, la feature de tareas y la red y comprueba el descubrimiento en Koin.
+
+## Conceptos
+
+- [Capas e inyección](https://gucodero.github.io/kore/guias/capas/): Separa las reglas del dominio, los datos y las dependencias de infraestructura.
+- [Conceptos MVI](https://gucodero.github.io/kore/guias/conceptos/): Sigue el recorrido de un gesto desde Compose hasta el estado del ViewModel.
+- [Organización del proyecto](https://gucodero.github.io/kore/guias/organizacion/): Distribuye las features, sus capas, la navegación y las pruebas de un proyecto Kore.
+- [Multimódulo y plugin](https://gucodero.github.io/kore/guias/multimodulo/): Carga features directas y dependencias indirectas con el descubrimiento de Kore.
+- [Reglas de compilación](https://gucodero.github.io/kore/guias/reglas/): Qué tiene que cumplir el código para que lo acepten el plugin y KSP.
+
+## Guías
+
+- [ViewModel y acciones](https://gucodero.github.io/kore/guias/viewmodel/): Declara el contrato, conecta intents con acciones y controla el trabajo de un filtro.
+- [Compose](https://gucodero.github.io/kore/guias/compose/): Observa estado, envía intents y prepara una vista previa de la pantalla.
+- [Navegación](https://gucodero.github.io/kore/guias/navegacion/): Declara rutas tipadas, abre destinos desde las acciones y monta el host.
+- [Navegación avanzada](https://gucodero.github.io/kore/guias/navegacion-avanzada/): Comparte una Shell, distribuye destinos entre hosts y controla el acceso y los resultados.
+- [Deep links](https://gucodero.github.io/kore/guias/deep-links/): Abre destinos tipados desde URLs en Android, iOS, Desktop y Web.
+- [Substates](https://gucodero.github.io/kore/guias/substates/): Abre diálogos y hojas, encola avisos y deriva su visibilidad del estado.
+- [Carga y errores](https://gucodero.github.io/kore/guias/carga-errores/): Muestra el progreso, conserva datos al recargar y distingue fallos operativos de errores sin tratar.
+- [Señales entre pantallas](https://gucodero.github.io/kore/guias/senales/): Publica un aviso con AppSignal y conecta la reacción al ciclo de vida de un ViewModel.
+- [Pruebas de ViewModel](https://gucodero.github.io/kore/guias/pruebas/): Ejecuta el despacho generado y verifica el estado, los efectos y el trabajo con reloj virtual.
+- [Resultado](https://gucodero.github.io/kore/guias/resultado/): Modela datos y fallos con Output en el repositorio, el caso de uso y el ViewModel.
+- [Coordinación](https://gucodero.github.io/kore/guias/coordinacion/): Configura las colas que ordenan las llamadas a un repositorio.
+- [Red](https://gucodero.github.io/kore/guias/red/): Configura clientes Ktor, declara fuentes remotas y maneja resultados HTTP.
+
+## Anotaciones y código generado
+
+- [Archivos generados](https://gucodero.github.io/kore/referencia/archivos-generados/): Identifica el dispatcher, el módulo de Koin y los archivos de entrada por nombre y paquete.
+- [Plugin de Gradle](https://gucodero.github.io/kore/referencia/plugin/): Configura la extensión kore y consulta las dependencias y argumentos que añade el plugin.
+- [Opciones de KSP](https://gucodero.github.io/kore/referencia/ksp/): Configura las opciones del procesador en KSP.
+
+## Reglas y diagnósticos
+
+- [Errores del procesador](https://gucodero.github.io/kore/referencia/errores/): Busca los mensajes de compilación de Kore y qué corregir en cada caso.
+- [Límites conocidos](https://gucodero.github.io/kore/referencia/limites/): Consulta los límites de plataformas, generación, persistencia y pruebas.
+
+## CLI
+
+- [kore.json](https://gucodero.github.io/kore/referencia/kore-json/): Configuración del proyecto para la CLI de Kore.
+- [Kore spec](https://gucodero.github.io/kore/referencia/kore-spec/): Consulta el inventario que genera Kore y los esquemas de entrada de los intents.
+
+## MCP y agentes
+
+- [Driver](https://gucodero.github.io/kore/guias/driver/): Consulta y opera una app Kore desde su propio proceso.
+- [Agente embebido](https://gucodero.github.io/kore/guias/agente/): Integra un asistente que consulta y opera tu app mediante las herramientas de Kore.
+- [Chat del agente](https://gucodero.github.io/kore/guias/kore-agent-ui/): Monta el chat de Kore con componentes configurables o con tu propia interfaz.
+- [Dictado y modo voz](https://gucodero.github.io/kore/guias/kore-speech/): Captura texto y frases por turno en Android, iOS, Desktop y Web.
+
+## Referencia
+
+- [Artefactos y versiones](https://gucodero.github.io/kore/referencia/versiones/): Instala Kore 0.1.0 desde GitHub Packages y consulta los requisitos de sus artefactos.
+- [Licencia comercial de Kore](https://gucodero.github.io/kore/licencia/): Condiciones de suscripción, distribución y soporte de Kore.
+- [Muestra mínima](https://gucodero.github.io/kore/muestra/): Un intent, una acción y una actualización de estado en un ViewModel.

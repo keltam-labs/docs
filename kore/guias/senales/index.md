@@ -1,0 +1,36 @@
+# Señales entre pantallas
+
+Publica un aviso con AppSignal y conecta la reacción al ciclo de vida de un ViewModel.
+
+«Acerca de» reinicia las notas. Si el ViewModel de Notas sigue escuchando, puede recargar en cuanto acaba el
+reinicio, aunque el usuario ya haya vuelto a la lista. Ambas pantallas conocen la clave `NOTES_CHANGED`
+de la demo, cuyo valor es `"notes.changed"`.
+
+```kotlin
+@Action(AboutUiIntent.ResetNotes::class)
+suspend fun resetNotes() {
+    status.reset()
+    AppSignal.send(NOTES_CHANGED)
+}
+```
+
+En `NotesViewModel`, la señal despacha el mismo intent que el botón de recarga.
+
+```kotlin
+init {
+    onSignal(NOTES_CHANGED) { NotesUiIntent.Reload.exec() }
+}
+```
+
+## Entrega y ciclo de vida
+
+`AppSignal.send` difunde por clave a quienes estén suscritos en ese momento. Si nadie escucha, la señal se
+descarta. Cada oyente la procesa en orden, de a una. Los eventos pendientes pueden acumularse sin límite
+si el oyente es lento. El bus permite enviar desde cualquier hilo y `onSignal` ejecuta el callback en el
+`viewModelScope`, que cancela la escucha al limpiar el ViewModel.
+
+La suscripción empieza cuando arranca su corrutina. Si publicas antes, el oyente todavía puede perder esa
+señal. Usa `send(key, data)` y `onSignal<T>(key)` para llevar datos y acuerda el tipo entre los extremos.
+Un error del listener, incluido un tipo incompatible, se reporta a `UncaughtIntentErrors` y la escucha sigue.
+
+Para comprobar una reacción asíncrona, consulta [Pruebas de ViewModel](https://gucodero.github.io/kore/guias/pruebas/).
