@@ -50,4 +50,4 @@ ViewModel. Los intents empiezan en orden y cada uno corre en su propia corrutina
 suspende, otra puede avanzar. Por eso, tras guardar una nota, la demo limpia el campo solo si aún tiene
 el texto enviado.
 
-Conecta la pantalla en [Compose](https://gucodero.github.io/kore/guias/compose/) o revisa las [reglas del procesador](https://gucodero.github.io/kore/referencia/errores/).
+Conecta la pantalla en [Compose](https://docs.keltam.com/kore/guias/compose/) o revisa las [reglas del procesador](https://docs.keltam.com/kore/referencia/errores/).

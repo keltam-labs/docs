@@ -5,10 +5,10 @@ Captura texto y frases por turno en Android, iOS, Desktop y Web.
 Agrega `kore-speech` a `commonMain.dependencies` o a `dependencies` en una app JVM.
 Usa la misma versión que el resto de Kore.
 
-Configura el [acceso a GitHub Packages](https://gucodero.github.io/kore/referencia/versiones/#resolver-desde-github-packages).
+Configura el [acceso a GitHub Packages](https://docs.keltam.com/kore/referencia/versiones/#resolver-desde-github-packages).
 
 ```kotlin
-implementation("com.gucodero.kore:kore-speech:0.1.0")
+implementation("com.keltam.kore:kore-speech:0.1.0")
 ```
 
 Usa `KoreSpeech.recognizer()` en Web JS y Wasm. En Android, iOS y Desktop, inyecta un
@@ -16,7 +16,7 @@ Usa `KoreSpeech.recognizer()` en Web JS y Wasm. En Android, iOS y Desktop, inyec
 en los source sets de esas plataformas.
 
 ```kotlin
-implementation("com.gucodero.kore:kore-speech-whisper:0.1.0")
+implementation("com.keltam.kore:kore-speech-whisper:0.1.0")
 ```
 
 | Plataforma | Motor, instalación y permisos |
@@ -76,4 +76,4 @@ el reconocedor. Si consumes `SpeechRecognizer.listen()` directamente, recoge sus
 cancela la colección para liberar la captura.
 
 Para reunir estas acciones con la conversación y las confirmaciones, consulta la
-[guía del chat](https://gucodero.github.io/kore/guias/kore-agent-ui/).
+[guía del chat](https://docs.keltam.com/kore/guias/kore-agent-ui/).

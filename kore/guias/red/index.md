@@ -23,7 +23,7 @@ fun notesClient(): HttpClient = HttpClient {
 
 Declara funciones abstractas `suspend` que devuelvan `NetworkOutput<T>` o
 `Output<T, NetworkError>`. El resultado debe ser no anulable. Cada función lleva un método HTTP. Las rutas son relativas a la URL base y los parámetros usan las anotaciones de
-[la referencia](https://gucodero.github.io/kore/referencia/anotaciones/#red). Kore genera `NotesRemoteDSImpl` y
+[la referencia](https://docs.keltam.com/kore/referencia/anotaciones/#red). Kore genera `NotesRemoteDSImpl` y
 registra una fábrica de `NotesRemoteDS` en Koin.
 
 ```kotlin
@@ -121,4 +121,4 @@ fun readsNotes() = runTest {
 }
 ```
 
-Sigue el ejemplo completo en [Red en el tutorial](https://gucodero.github.io/kore/tutorial/12-red/).
+Sigue el ejemplo completo en [Red en el tutorial](https://docs.keltam.com/kore/tutorial/12-red/).

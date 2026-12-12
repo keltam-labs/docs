@@ -219,4 +219,4 @@ Multimódulo
 
 0 de 13 completados
 
-[TutorialVer todos los pasosVuelve al índice para repasar el recorrido.](https://gucodero.github.io/kore/tutorial/)
+[TutorialVer todos los pasosVuelve al índice para repasar el recorrido.](https://docs.keltam.com/kore/tutorial/)

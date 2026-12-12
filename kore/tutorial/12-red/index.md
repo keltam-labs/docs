@@ -1387,4 +1387,4 @@ Red
 
 0 de 13 completados
 
-[Paso 13MultimóduloSepara la app, las features y la red, y arranca con startKore().](https://gucodero.github.io/kore/tutorial/13-multimodulo/)
+[Paso 13MultimóduloSepara la app, las features y la red, y arranca con startKore().](https://docs.keltam.com/kore/tutorial/13-multimodulo/)

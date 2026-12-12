@@ -39,7 +39,7 @@ fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
 
 La prueba del escenario de señales también recoge las órdenes del ViewModel.
 `assertNavigated(RefreshRoute)` comprueba la apertura y `assertBack()` comprueba la vuelta.
-Consulta [Pruebas de ViewModel](https://gucodero.github.io/kore/guias/pruebas/#navegaci%C3%B3n).
+Consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/#navegaci%C3%B3n).
 
 ## Pruébalo
 
@@ -1530,4 +1530,4 @@ Pruebas
 
 0 de 13 completados
 
-[Paso 10CapasExtrae casos de uso, repositorios y fuentes de datos.](https://gucodero.github.io/kore/tutorial/10-capas/)
+[Paso 10CapasExtrae casos de uso, repositorios y fuentes de datos.](https://docs.keltam.com/kore/tutorial/10-capas/)

@@ -35,11 +35,11 @@ el filtro aplicado. Así, la lista visible siempre corresponde a esos dos valore
 
 Un efecto de foco se entrega una vez a la UI. Para confirmar el borrado, la pantalla observa
 el substate `ConfirmDelete` mientras está abierto. Cuando el usuario pulsa «Acerca de», la acción
-abre la ruta con `Navigator`, como se muestra en la [guía de navegación](https://gucodero.github.io/kore/guias/navegacion/).
+abre la ruta con `Navigator`, como se muestra en la [guía de navegación](https://docs.keltam.com/kore/guias/navegacion/).
 
 Comprueba lo que aprendiste¿Dónde queda la nota que un diálogo de confirmación sigue mostrando?
 En el intent que llega al ViewModelEn el substate del diálogoEn un efecto de foco
 
-Sigue con [ViewModel y acciones](https://gucodero.github.io/kore/guias/viewmodel/).
+Sigue con [ViewModel y acciones](https://docs.keltam.com/kore/guias/viewmodel/).
 
-Consulta la [guía de proyectos multimódulo](https://gucodero.github.io/kore/guias/multimodulo/) para configurar la app y sus features.
+Consulta la [guía de proyectos multimódulo](https://docs.keltam.com/kore/guias/multimodulo/) para configurar la app y sus features.

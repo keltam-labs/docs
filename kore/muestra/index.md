@@ -7,8 +7,8 @@ El contrato define qué puede pedir la UI y qué estado lee. El ViewModel anota 
 **Contrato**
 
 ```kotlin
-import com.gucodero.kore.UiIntent
-import com.gucodero.kore.UiState
+import com.keltam.kore.UiIntent
+import com.keltam.kore.UiState
 
 data class CounterState(val count: Int = 0) : UiState
 
@@ -21,10 +21,10 @@ sealed interface CounterIntent : UiIntent {
 
 ```kotlin
 import androidx.lifecycle.SavedStateHandle
-import com.gucodero.kore.Action
-import com.gucodero.kore.KoreModel
-import com.gucodero.kore.KoreViewModel
-import com.gucodero.kore.UiEffect
+import com.keltam.kore.Action
+import com.keltam.kore.KoreModel
+import com.keltam.kore.KoreViewModel
+import com.keltam.kore.UiEffect
 
 @KoreModel
 class CounterViewModel(savedStateHandle: SavedStateHandle) :
@@ -40,4 +40,4 @@ class CounterViewModel(savedStateHandle: SavedStateHandle) :
 ```
 
 KSP genera el despacho de `Increment` hacia `increment()` y el registro del ViewModel en Koin.
-Sigue con [ViewModel e intents](https://gucodero.github.io/kore/guias/viewmodel/) para conectarlo a la UI.
+Sigue con [ViewModel e intents](https://docs.keltam.com/kore/guias/viewmodel/) para conectarlo a la UI.

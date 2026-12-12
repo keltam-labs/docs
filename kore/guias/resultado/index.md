@@ -2,7 +2,7 @@
 
 Modela datos y fallos con Output en el repositorio, el caso de uso y el ViewModel.
 
-`Output<T, E>` es un tipo sellado de `com.gucodero.kore.output`. Una operación devuelve
+`Output<T, E>` es un tipo sellado de `com.keltam.kore.output`. Una operación devuelve
 `Output.Success(data)` con un valor de tipo `T` o `Output.Failure(error)` con un valor
 de tipo `E`. Define el tipo de error según el contrato del repositorio.
 
@@ -54,4 +54,4 @@ suspend fun add(intent: NotesIntent.Add) {
 }
 ```
 
-Consulta [Red](https://gucodero.github.io/kore/guias/red/) para los fallos que devuelve una fuente HTTP.
+Consulta [Red](https://docs.keltam.com/kore/guias/red/) para los fallos que devuelve una fuente HTTP.

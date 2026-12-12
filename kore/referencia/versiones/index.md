@@ -4,7 +4,7 @@ Instala Kore 0.1.0 desde GitHub Packages y consulta los requisitos de sus artefa
 
 ## Artefactos
 
-Todos usan el grupo Maven `com.gucodero.kore`.
+Todos usan el grupo Maven `com.keltam.kore`.
 
 | Artefacto | Para qué se usa |
 | --- | --- |
@@ -12,22 +12,22 @@ Todos usan el grupo Maven `com.gucodero.kore`.
 | `kore-annotations` | Anotaciones de capa, registro en Koin, navegación y campos del Kore spec. |
 | `kore-compose` | Interactores y componentes para Compose Multiplatform. |
 | `kore-navigation` | Rutas tipadas, destinos generados y hosts sobre Navigation Compose. |
-| `kore-driver` | Consulta pantallas activas, despacha intents y opera la navegación en proceso. Es opcional. [Guía del driver](https://gucodero.github.io/kore/guias/driver/). |
-| `kore-mcp` | Conecta la app depurable con `kore mcp` por WebSocket local. Es opcional. [Guía de MCP](https://gucodero.github.io/kore/guias/mcp/). |
-| `kore-agent` | Integra un agente embebido con permisos por herramienta y cliente de Claude. Es opcional. [Guía del agente](https://gucodero.github.io/kore/guias/agente/). |
-| `kore-agent-ui` | ViewModel y componentes del chat, con confirmaciones, dictado y modo voz. Es opcional. [Guía del chat](https://gucodero.github.io/kore/guias/kore-agent-ui/). |
-| `kore-speech` | Contrato y controladores de voz multiplataforma, con reconocedor integrado en Web JS y Wasm. Es opcional. [Guía de voz](https://gucodero.github.io/kore/guias/kore-speech/). |
-| `kore-speech-whisper` | Reconocimiento local opcional en Android, iOS y Desktop. Requiere Android API 26 y JVM 21 en Desktop. [Guía de voz](https://gucodero.github.io/kore/guias/kore-speech/). |
+| `kore-driver` | Consulta pantallas activas, despacha intents y opera la navegación en proceso. Es opcional. [Guía del driver](https://docs.keltam.com/kore/guias/driver/). |
+| `kore-mcp` | Conecta la app depurable con `kore mcp` por WebSocket local. Es opcional. [Guía de MCP](https://docs.keltam.com/kore/guias/mcp/). |
+| `kore-agent` | Integra un agente embebido con permisos por herramienta y cliente de Claude. Es opcional. [Guía del agente](https://docs.keltam.com/kore/guias/agente/). |
+| `kore-agent-ui` | ViewModel y componentes del chat, con confirmaciones, dictado y modo voz. Es opcional. [Guía del chat](https://docs.keltam.com/kore/guias/kore-agent-ui/). |
+| `kore-speech` | Contrato y controladores de voz multiplataforma, con reconocedor integrado en Web JS y Wasm. Es opcional. [Guía de voz](https://docs.keltam.com/kore/guias/kore-speech/). |
+| `kore-speech-whisper` | Reconocimiento local opcional en Android, iOS y Desktop. Requiere Android API 26 y JVM 21 en Desktop. [Guía de voz](https://docs.keltam.com/kore/guias/kore-speech/). |
 | `kore-output` | Resultados tipados con `Output<T, E>`. |
 | `kore-sync` | Colas por clave para los repositorios generados. |
 | `kore-test` | Helpers de ViewModel, reloj virtual y `fakeHttpClient`. |
 | `kore-compiler` | Procesador KSP2, para la configuración de procesamiento. |
 | `kore-networking` | Contratos HTTP, clientes Ktor y errores de red tipados. |
-| `kore-gradle-plugin` | Implementación del plugin Gradle `com.gucodero.kore`, publicado con su marcador. |
+| `kore-gradle-plugin` | Implementación del plugin Gradle `com.keltam.kore`, publicado con su marcador. |
 
 ## Resolver desde GitHub Packages
 
-La suscripción comercial incluye acceso de lectura al repositorio privado `gucodero/kore`.
+La suscripción comercial incluye acceso de lectura al repositorio privado `keltam-labs/kore`.
 Para descargar el plugin y los artefactos Maven, usa un *personal access token (classic)* con
 `read:packages`, emitido por un usuario con acceso de lectura al repositorio. GitHub Packages
 para Maven requiere un token clásico y rechaza los tokens *fine-grained*.
@@ -36,31 +36,31 @@ Instala Kore **0.1.0**. Usa la misma versión para el plugin, el runtime, el pro
 Guarda las credenciales locales en `~/.gradle/gradle.properties`.
 
 ```properties
-gucodero.gpr.user=<tu usuario de GitHub>
-gucodero.gpr.token=<token con read:packages>
+keltam.gpr.user=<tu usuario de GitHub>
+keltam.gpr.token=<token con read:packages>
 ```
 
 ```kotlin
 pluginManagement {
     repositories {
-        maven("https://maven.pkg.github.com/gucodero/kore") {
+        maven("https://maven.pkg.github.com/keltam-labs/kore") {
             credentials {
                 if (providers.environmentVariable("GITHUB_ACTIONS").orNull == "true") {
                     username = providers.environmentVariable("KORE_PACKAGES_USER").orNull
                     password = providers.environmentVariable("KORE_PACKAGES_TOKEN").orNull
                 } else {
-                    username = providers.gradleProperty("gucodero.gpr.user").orNull
-                    password = providers.gradleProperty("gucodero.gpr.token").orNull
+                    username = providers.gradleProperty("keltam.gpr.user").orNull
+                    password = providers.gradleProperty("keltam.gpr.token").orNull
                 }
             }
-            content { includeGroup("com.gucodero.kore") } // el marcador y el plugin
+            content { includeGroup("com.keltam.kore") } // el marcador y el plugin
         }
         google()
         mavenCentral()
         gradlePluginPortal()
     }
     plugins {
-        id("com.gucodero.kore") version "0.1.0"
+        id("com.keltam.kore") version "0.1.0"
         id("com.google.devtools.ksp") version "2.3.15"
     }
 }
@@ -69,17 +69,17 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven("https://maven.pkg.github.com/gucodero/kore") {
+        maven("https://maven.pkg.github.com/keltam-labs/kore") {
             credentials {
                 if (providers.environmentVariable("GITHUB_ACTIONS").orNull == "true") {
                     username = providers.environmentVariable("KORE_PACKAGES_USER").orNull
                     password = providers.environmentVariable("KORE_PACKAGES_TOKEN").orNull
                 } else {
-                    username = providers.gradleProperty("gucodero.gpr.user").orNull
-                    password = providers.gradleProperty("gucodero.gpr.token").orNull
+                    username = providers.gradleProperty("keltam.gpr.user").orNull
+                    password = providers.gradleProperty("keltam.gpr.token").orNull
                 }
             }
-            content { includeGroup("com.gucodero.kore") }
+            content { includeGroup("com.keltam.kore") }
         }
     }
 }

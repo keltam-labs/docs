@@ -998,4 +998,4 @@ Substates
 
 0 de 13 completados
 
-[Paso 7Carga y erroresMuestra la carga global y permite reintentar una recarga fallida.](https://gucodero.github.io/kore/tutorial/07-carga-errores/)
+[Paso 7Carga y erroresMuestra la carga global y permite reintentar una recarga fallida.](https://docs.keltam.com/kore/tutorial/07-carga-errores/)

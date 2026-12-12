@@ -15,12 +15,12 @@ Cambios respecto de 03-estado-intents+4−1
 package tutorial
 
 import androidx.lifecycle.SavedStateHandle
-import com.gucodero.kore.Action
-import com.gucodero.kore.KoreModel
-import com.gucodero.kore.KoreViewModel
-import com.gucodero.kore.UiEffect
-import com.gucodero.kore.UiIntent
-import com.gucodero.kore.UiState
+import com.keltam.kore.Action
+import com.keltam.kore.KoreModel
+import com.keltam.kore.KoreViewModel
+import com.keltam.kore.UiEffect
+import com.keltam.kore.UiIntent
+import com.keltam.kore.UiState
 
 data class Task(val id: Int, val title: String)
 data class TasksState(
@@ -70,7 +70,7 @@ class TasksViewModel(handle: SavedStateHandle) : KoreViewModel<TasksState, Tasks
 }
 ```
 
-La [guía de conceptos MVI](https://gucodero.github.io/kore/guias/conceptos/) describe el papel de los efectos.
+La [guía de conceptos MVI](https://docs.keltam.com/kore/guias/conceptos/) describe el papel de los efectos.
 
 ## Pruébalo
 
@@ -642,4 +642,4 @@ Efectos
 
 0 de 13 completados
 
-[Paso 5ComposeConecta el estado, los gestos y los efectos a la pantalla con Stateful.](https://gucodero.github.io/kore/tutorial/05-compose/)
+[Paso 5ComposeConecta el estado, los gestos y los efectos a la pantalla con Stateful.](https://docs.keltam.com/kore/tutorial/05-compose/)

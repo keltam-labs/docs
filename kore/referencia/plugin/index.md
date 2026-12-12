@@ -2,14 +2,14 @@
 
 Configura la extensión kore y consulta las dependencias y argumentos que añade el plugin.
 
-Usa Gradle 9.6.0 o posterior. Aplica `com.gucodero.kore` en módulos Kotlin JVM, Kotlin Multiplatform o apps Android con Kotlin integrado de AGP 9. Declara antes una versión
+Usa Gradle 9.6.0 o posterior. Aplica `com.keltam.kore` en módulos Kotlin JVM, Kotlin Multiplatform o apps Android con Kotlin integrado de AGP 9. Declara antes una versión
 compatible de `com.google.devtools.ksp`, directamente o con `apply false` para que Kore lo pueda aplicar.
 
 ```kotlin
 kore {
     app()
     compose()
-    packageName.set("com.gucodero.kore.sample.app")
+    packageName.set("com.keltam.kore.sample.app")
 }
 ```
 
@@ -18,7 +18,7 @@ kore {
 | Opción | Efecto | Argumento KSP |
 | --- | --- | --- |
 | `app()` | Marca el módulo como app. El plugin también lo infiere con `application` o `com.android.application`. | `kore.app=true` y `kore.start=false` en apps. |
-| `androidHost("…")` | Delega el arranque del launcher Android al paquete del módulo KMP. Permite activar el [puente MCP](https://gucodero.github.io/kore/guias/mcp/) únicamente en variantes depurables. | Ninguno. |
+| `androidHost("…")` | Delega el arranque del launcher Android al paquete del módulo KMP. Permite activar el [puente MCP](https://docs.keltam.com/kore/guias/mcp/) únicamente en variantes depurables. | Ninguno. |
 | `compose()` | Agrega `kore-compose` a `implementation` en JVM o a `commonMainImplementation` en multiplataforma. Configura Compose por separado. | Ninguno. |
 | `testing()` | Agrega `kore-test` a las dependencias de test. | Ninguno. |
 | `networking()` | Agrega `kore-networking` para clientes y fuentes HTTP. | Ninguno. |
@@ -33,8 +33,8 @@ Kore infiere la feature y la capa de `:features:<nombre>:domain`, `:features:<no
 `App`, `:core:<nombre>` como `Core` y `:navigation:<nombre>` como `Navigation`.
 
 ```kotlin
-import com.gucodero.kore.gradle.KoreLayer
-import com.gucodero.kore.gradle.KoreModuleCheck
+import com.keltam.kore.gradle.KoreLayer
+import com.keltam.kore.gradle.KoreModuleCheck
 
 kore {
     layer(KoreLayer.Ui)
@@ -54,13 +54,13 @@ Si la ruta no identifica la capa, acompaña `feature()` de `layer()` o `app()`.
 | Todas salvo Navigation | `kore-output` |
 | Todos los módulos que configuran KSP | `kore-sync` |
 | Si la capa `Ui` o `App` está en la ruta o se declara con `layer()`, Kore incluye `kore-compose` |  |
-| para la integración con Compose. Las plantillas de la [CLI](https://gucodero.github.io/kore/referencia/cli/) configuran |  |
+| para la integración con Compose. Las plantillas de la [CLI](https://docs.keltam.com/kore/referencia/cli/) configuran |  |
 | el plugin de serialización de Kotlin donde lo requieren los intents y las rutas. |  |
 
 Para módulos con capa, `check` ejecuta `koreCheckModules`, que revisa las dependencias de proyecto
 y escribe `build/reports/kore/modules.txt`. `moduleCheck` admite `Strict` (falla ante infracciones,
 por defecto), `Warn` (avisa) y `Off` (omite la validación). Puedes ejecutar la tarea directamente.
-Consulta el [grafo permitido](https://gucodero.github.io/kore/guias/organizacion/#dependencias-de-proyecto).
+Consulta el [grafo permitido](https://docs.keltam.com/kore/guias/organizacion/#dependencias-de-proyecto).
 
 ## Dependencias y tareas
 
@@ -83,5 +83,5 @@ En Android, el plugin entrega el directorio a AGP como fuente Kotlin generada de
 KSP genera `koreModules` al compilar. Hasta la primera compilación, el IDE puede marcar esa referencia
 dentro de `KoreStart.kt` y aun así resolver las llamadas a `startKore()`.
 
-Consulta los [argumentos del procesador](https://gucodero.github.io/kore/referencia/ksp/) o sigue el ejemplo
-[Multimódulo y plugin](https://gucodero.github.io/kore/guias/multimodulo/).
+Consulta los [argumentos del procesador](https://docs.keltam.com/kore/referencia/ksp/) o sigue el ejemplo
+[Multimódulo y plugin](https://docs.keltam.com/kore/guias/multimodulo/).

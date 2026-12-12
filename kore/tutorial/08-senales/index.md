@@ -7,7 +7,7 @@ El botón Recargar tareas envía `RefreshIntent.Request` al ViewModel de Sincron
 `TasksRoute` y `RefreshRoute` identifican las pantallas. El host parte de Tareas y
 KSP registra los composables anotados con `@KoreScreen`. Cada destino de tipo
 `Screen` declara `deepLink`. Tareas usa el patrón `tasks` y Sincronización se excluye con
-`KoreScreen.NO_LINK`. Consulta la [guía de Deep links](https://gucodero.github.io/kore/guias/deep-links/).
+`KoreScreen.NO_LINK`. Consulta la [guía de Deep links](https://docs.keltam.com/kore/guias/deep-links/).
 
 ```kotlin
 package tutorial.tasks
@@ -1487,4 +1487,4 @@ Señales
 
 0 de 13 completados
 
-[Paso 9PruebasComprueba estados, efectos y temporizadores con kore-test.](https://gucodero.github.io/kore/tutorial/09-tests/)
+[Paso 9PruebasComprueba estados, efectos y temporizadores con kore-test.](https://docs.keltam.com/kore/tutorial/09-tests/)

@@ -1548,4 +1548,4 @@ Capas
 
 0 de 13 completados
 
-[Paso 11InyecciónDeclara registros con @Single, @Factory y @Named.](https://gucodero.github.io/kore/tutorial/11-inyeccion/)
+[Paso 11InyecciónDeclara registros con @Single, @Factory y @Named.](https://docs.keltam.com/kore/tutorial/11-inyeccion/)

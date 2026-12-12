@@ -134,4 +134,4 @@ ViewModel y acciones
 
 0 de 13 completados
 
-[Paso 3Estado e intentsEdita el borrador y agrega tareas.](https://gucodero.github.io/kore/tutorial/03-estado-intents/)
+[Paso 3Estado e intentsEdita el borrador y agrega tareas.](https://docs.keltam.com/kore/tutorial/03-estado-intents/)

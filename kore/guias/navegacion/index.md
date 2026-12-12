@@ -38,7 +38,7 @@ fun NoteDetailScreen(viewModel: NoteDetailViewModel) = Stateful(handlerFactory =
 
 `Main` y `Screen` son los valores por defecto. `Dialog` y `BottomSheet` abren destinos superpuestos
 con su propia entrada en la pila. Dentro de `NoteDetailViewModel`, lee el argumento del destino con
-`route<R>()`, de `com.gucodero.kore.navigation`.
+`route<R>()`, de `com.keltam.kore.navigation`.
 
 ```kotlin
 val noteId = route<NoteDetailRoute>().id
@@ -106,5 +106,5 @@ Si también comparten una operación, declara su interfaz en un módulo de `core
 implementa la operación registra la implementación en Koin y la consumidora inyecta la interfaz.
 El módulo de rutas contiene los tipos que identifican destinos, grafos y claves de navegación.
 
-Continúa con [Navegación avanzada](https://gucodero.github.io/kore/guias/navegacion-avanzada/) o practica con el
-[paso de Sincronización](https://gucodero.github.io/kore/tutorial/08-senales/).
+Continúa con [Navegación avanzada](https://docs.keltam.com/kore/guias/navegacion-avanzada/) o practica con el
+[paso de Sincronización](https://docs.keltam.com/kore/tutorial/08-senales/).

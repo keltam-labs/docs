@@ -37,7 +37,7 @@ Button(
 ) { Text("Agregar") }
 ```
 
-La [guía de Compose](https://gucodero.github.io/kore/guias/compose/) reúne los interactores de `Stateful`.
+La [guía de Compose](https://docs.keltam.com/kore/guias/compose/) reúne los interactores de `Stateful`.
 
 ## Pruébalo
 
@@ -610,4 +610,4 @@ Compose
 
 0 de 13 completados
 
-[Paso 6SubstatesConfirma con un diálogo, edita en un panel inferior y avisa con un snackbar.](https://gucodero.github.io/kore/tutorial/06-substates/)
+[Paso 6SubstatesConfirma con un diálogo, edita en un panel inferior y avisa con un snackbar.](https://docs.keltam.com/kore/tutorial/06-substates/)

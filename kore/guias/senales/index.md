@@ -33,4 +33,4 @@ La suscripción empieza cuando arranca su corrutina. Si publicas antes, el oyent
 señal. Usa `send(key, data)` y `onSignal<T>(key)` para llevar datos y acuerda el tipo entre los extremos.
 Un error del listener, incluido un tipo incompatible, se reporta a `UncaughtIntentErrors` y la escucha sigue.
 
-Para comprobar una reacción asíncrona, consulta [Pruebas de ViewModel](https://gucodero.github.io/kore/guias/pruebas/).
+Para comprobar una reacción asíncrona, consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/).

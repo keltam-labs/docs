@@ -328,4 +328,4 @@ Estado e intents
 
 0 de 13 completados
 
-[Paso 4EfectosDevuelve el foco al campo de entrada después de agregar una tarea.](https://gucodero.github.io/kore/tutorial/04-efectos/)
+[Paso 4EfectosDevuelve el foco al campo de entrada después de agregar una tarea.](https://docs.keltam.com/kore/tutorial/04-efectos/)

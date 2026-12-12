@@ -1524,4 +1524,4 @@ Inyección
 
 0 de 13 completados
 
-[Paso 12RedConecta una API y prueba sus respuestas con un motor HTTP simulado.](https://gucodero.github.io/kore/tutorial/12-red/)
+[Paso 12RedConecta una API y prueba sus respuestas con un motor HTTP simulado.](https://docs.keltam.com/kore/tutorial/12-red/)

@@ -7,7 +7,7 @@ adicionales, como exigir que una clase sea concreta o que una función sea de pr
 
 ## Runtime y registro en Koin
 
-Estas anotaciones se importan desde `com.gucodero.kore`. `kore-annotations` contiene las de capa,
+Estas anotaciones se importan desde `com.keltam.kore`. `kore-annotations` contiene las de capa,
 registro en Koin y campos del Kore spec. El artefacto `kore` lo expone como dependencia de API
 y contiene `@KoreModel`, `@Action` y el runtime MVI.
 
@@ -26,8 +26,8 @@ y contiene `@KoreModel`, `@Action` y el runtime MVI.
 
 ## Navegación
 
-Importa `KoreScreen` y `DestinationKind` desde `com.gucodero.kore`. Las demás anotaciones de
-esta tabla se importan desde `com.gucodero.kore.navigation`.
+Importa `KoreScreen` y `DestinationKind` desde `com.keltam.kore`. Las demás anotaciones de
+esta tabla se importan desde `com.keltam.kore.navigation`.
 
 | Anotación | Target | Retención | Para qué se usa |
 | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ esta tabla se importan desde `com.gucodero.kore.navigation`.
 | `@KoreGuard` | `CLASS` | `SOURCE` | Vincula una clave a una clase concreta que implementa `Guard` y que Koin construye. |
 | `@KoreTransition` | `CLASS` | `SOURCE` | Vincula una clave propia a un objeto que implementa `NavTransition`. |
 
-Consulta [Navegación](https://gucodero.github.io/kore/guias/navegacion/) y [Navegación avanzada](https://gucodero.github.io/kore/guias/navegacion-avanzada/). Para configurar URLs, consulta [Deep links](https://gucodero.github.io/kore/guias/deep-links/).
+Consulta [Navegación](https://docs.keltam.com/kore/guias/navegacion/) y [Navegación avanzada](https://docs.keltam.com/kore/guias/navegacion-avanzada/). Para configurar URLs, consulta [Deep links](https://docs.keltam.com/kore/guias/deep-links/).
 
 ## Campos del Kore spec
 
@@ -54,11 +54,11 @@ Consulta [Navegación](https://gucodero.github.io/kore/guias/navegacion/) y [Nav
 | `@Pattern` | `PROPERTY` | `BINARY` | Busca una coincidencia en un `String` y requiere `@Length(max = …)`. |
 | `@NotBlank` | `PROPERTY` | `BINARY` | Exige al menos un carácter que no sea un espacio. |
 
-Consulta el [Kore spec](https://gucodero.github.io/kore/referencia/kore-spec/) para ver cómo se publican y validan.
+Consulta el [Kore spec](https://docs.keltam.com/kore/referencia/kore-spec/) para ver cómo se publican y validan.
 
 ## Coordinación
 
-Importa estas anotaciones desde `com.gucodero.kore.sync`.
+Importa estas anotaciones desde `com.keltam.kore.sync`.
 
 | Anotación | Target | Retención | Para qué se usa |
 | --- | --- | --- | --- |
@@ -66,12 +66,12 @@ Importa estas anotaciones desde `com.gucodero.kore.sync`.
 | `@QueueKey` | `VALUE_PARAMETER` | `BINARY` | Añade el valor del parámetro a la clave de la cola. |
 | `@SharedQueue` | `FUNCTION` | `BINARY` | Comparte la cola con las funciones que usan la misma clase marcadora. |
 
-Consulta [Coordinación](https://gucodero.github.io/kore/guias/coordinacion/).
+Consulta [Coordinación](https://docs.keltam.com/kore/guias/coordinacion/).
 
 ## Red
 
-Importa estas anotaciones desde `com.gucodero.kore.networking` y `@RemoteDS` desde
-`com.gucodero.kore`.
+Importa estas anotaciones desde `com.keltam.kore.networking` y `@RemoteDS` desde
+`com.keltam.kore`.
 
 | Anotación | Target | Retención | Para qué se usa |
 | --- | --- | --- | --- |
@@ -86,4 +86,4 @@ Importa estas anotaciones desde `com.gucodero.kore.networking` y `@RemoteDS` des
 | `@DtoMapper` | `FUNCTION` | `BINARY` | Marca una extensión de primer nivel que convierte respuestas o cuerpos HTTP. |
 
 `@Path`, `@Query` y `@Header` usan el nombre del parámetro de Kotlin si se omite el nombre.
-Consulta [Red](https://gucodero.github.io/kore/guias/red/) y los [diagnósticos](https://gucodero.github.io/kore/referencia/errores/).
+Consulta [Red](https://docs.keltam.com/kore/guias/red/) y los [diagnósticos](https://docs.keltam.com/kore/referencia/errores/).

@@ -69,7 +69,7 @@ negocio se declaran en el dominio de la feature que los mantiene.
 | `ui` | Pantallas Compose, contratos de estado, intent y efecto, ViewModels con `@KoreModel` y acciones con `@Action`. Aquí se registran los destinos de la feature. |
 
 El dominio usa `kore-annotations` y el registro de Koin. Mantén Compose, lifecycle y clientes HTTP
-en las capas que los usan. Consulta las reglas de nombres en la [guía de capas](https://gucodero.github.io/kore/guias/capas/).
+en las capas que los usan. Consulta las reglas de nombres en la [guía de capas](https://docs.keltam.com/kore/guias/capas/).
 
 ## Navegación
 
@@ -90,7 +90,7 @@ los registros al `NavHost`.
 
 Reserva las dependencias a `fixture` para los source sets de test. `koreCheckModules` comprueba
 las dependencias al ejecutar `check` e indica el proyecto, la configuración y el destino de cada
-infracción. El [plugin](https://gucodero.github.io/kore/referencia/plugin/) permite elegir `Strict` (falla, por defecto),
+infracción. El [plugin](https://docs.keltam.com/kore/referencia/plugin/) permite elegir `Strict` (falla, por defecto),
 `Warn` (avisa) u `Off` (omite la validación del módulo).
 
 ## Pruebas por nivel

@@ -3,12 +3,12 @@
 El proyecto usa JDK 17, Compose Desktop, KSP y el wrapper de Gradle.
 
 Para iniciar tu propia app con las capas y la navegación configuradas, usa
-[`kore init`](https://gucodero.github.io/kore/referencia/cli/). La [instalación de la CLI](https://gucodero.github.io/kore/referencia/cli/#instalar)
+[`kore init`](https://docs.keltam.com/kore/referencia/cli/). La [instalación de la CLI](https://docs.keltam.com/kore/referencia/cli/#instalar)
 cubre `GOPRIVATE`, la autenticación de Git y los binarios privados.
 
 ## Configura el proyecto
 
-Aplica el plugin `com.gucodero.kore`. En el bloque `kore`, `app()` genera el punto de entrada
+Aplica el plugin `com.keltam.kore`. En el bloque `kore`, `app()` genera el punto de entrada
 `startKore()` y `compose()` habilita la integración con Compose. Llama a `startKore()` al
 inicio de `main` para cargar los módulos que descubre KSP.
 
@@ -18,7 +18,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
-    id("com.gucodero.kore")
+    id("com.keltam.kore")
 }
 ```
 
@@ -40,21 +40,21 @@ startKore()
 El punto de control se ejecuta desde el checkout del repositorio privado incluido en la
 suscripción. Su `settings.gradle.kts` usa `includeBuild` para compilar Kore desde ese checkout y
 `testing()` habilita las pruebas del proyecto. Instala la plataforma de compilación de Android
-indicada en la [referencia](https://gucodero.github.io/kore/referencia/versiones/#compatibilidad).
+indicada en la [referencia](https://docs.keltam.com/kore/referencia/versiones/#compatibilidad).
 
 ## Credenciales de GitHub Packages
 
-La suscripción comercial incluye acceso de lectura al repositorio privado `gucodero/kore`.
+La suscripción comercial incluye acceso de lectura al repositorio privado `keltam-labs/kore`.
 Para descargar el plugin y los artefactos Maven en tu propio proyecto, usa un *personal access token (classic)* con
 `read:packages`, emitido por un usuario con acceso de lectura al repositorio. GitHub Packages
 para Maven requiere un token clásico y rechaza los tokens *fine-grained*.
 
-En local, guarda `gucodero.gpr.user` y `gucodero.gpr.token` en `~/.gradle/gradle.properties`.
+En local, guarda `keltam.gpr.user` y `keltam.gpr.token` en `~/.gradle/gradle.properties`.
 Cuando `GITHUB_ACTIONS` vale `true`, Gradle toma el par de `KORE_PACKAGES_USER` y
 `KORE_PACKAGES_TOKEN`. Pásalos desde `vars.KORE_PACKAGES_USER` y `secrets.KORE_PACKAGES_TOKEN`
-como indica la [configuración de CI](https://gucodero.github.io/kore/referencia/versiones/#configurar-ci).
+como indica la [configuración de CI](https://docs.keltam.com/kore/referencia/versiones/#configurar-ci).
 Si configuras el proyecto a mano, sigue la
-[configuración de Gradle](https://gucodero.github.io/kore/referencia/versiones/#resolver-desde-github-packages).
+[configuración de Gradle](https://docs.keltam.com/kore/referencia/versiones/#resolver-desde-github-packages).
 
 ## Pruébalo
 
@@ -147,4 +147,4 @@ Instalación
 
 0 de 13 completados
 
-[Paso 2ViewModel y accionesCarga tareas de ejemplo con el primer intent y su acción.](https://gucodero.github.io/kore/tutorial/02-viewmodel/)
+[Paso 2ViewModel y accionesCarga tareas de ejemplo con el primer intent y su acción.](https://docs.keltam.com/kore/tutorial/02-viewmodel/)

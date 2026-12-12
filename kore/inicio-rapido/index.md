@@ -10,18 +10,18 @@ propia, el MCP conectado y un build validado. La primera descarga de dependencia
 ## 1. Instala la CLI e inicializa
 
 Necesitas Go 1.26 o posterior y acceso privado configurado en Git. Para compilar, prepara el JDK y el Android SDK.
-Consulta la [CLI](https://gucodero.github.io/kore/referencia/cli/#instalar) y las [credenciales de GitHub Packages](https://gucodero.github.io/kore/referencia/versiones/#resolver-desde-github-packages).
+Consulta la [CLI](https://docs.keltam.com/kore/referencia/cli/#instalar) y las [credenciales de GitHub Packages](https://docs.keltam.com/kore/referencia/versiones/#resolver-desde-github-packages).
 
 Copia el bloque en tu terminal. En el editor, agrega las dos propiedades indicadas con tus credenciales de
 GitHub Packages. Conserva las demás propiedades del archivo.
 
 ```sh
 kore_goprivate="$(go env GOPRIVATE)"
-export GOPRIVATE="${kore_goprivate:+$kore_goprivate,}github.com/gucodero/kore"
+export GOPRIVATE="${kore_goprivate:+$kore_goprivate,}github.com/keltam-labs/kore"
 mkdir -p ~/.gradle
 # Agrega estas dos propiedades con tu usuario y un token clásico con read:packages:
-# gucodero.gpr.user=<usuario de GitHub>
-# gucodero.gpr.token=<token clásico de GitHub Packages>
+# keltam.gpr.user=<usuario de GitHub>
+# keltam.gpr.token=<token clásico de GitHub Packages>
 "${EDITOR:-vi}" ~/.gradle/gradle.properties
 
 kore_bin="$(go env GOBIN)"
@@ -30,7 +30,7 @@ if [ -z "$kore_bin" ]; then
   kore_bin="${kore_gopath%%:*}/bin"
 fi
 
-go install github.com/gucodero/kore/cli/cmd/kore@v0.1.0 &&
+go install github.com/keltam-labs/kore/cli/cmd/kore@v0.1.0 &&
   export PATH="$kore_bin:$PATH" &&
   kore init Notas --package com.ejemplo.notas &&
   cd Notas
@@ -80,7 +80,7 @@ codex mcp add kore -- kore mcp --dir "$PWD"
 
 Abre una sesión nueva en el cliente y comprueba que aparezca `kore_spec`. Tras validar el build, pídele al
 agente que consulte el spec con esa herramienta. Para operar una app en ejecución, sigue la
-[guía de MCP](https://gucodero.github.io/kore/guias/mcp/).
+[guía de MCP](https://docs.keltam.com/kore/guias/mcp/).
 
 ## 3. Genera la primera feature propia
 
@@ -112,7 +112,7 @@ Crea el archivo `Read.kt` en
 ```kotlin
 package com.ejemplo.notas.features.perfil.domain
 
-import com.gucodero.kore.UseCase
+import com.keltam.kore.UseCase
 
 @UseCase
 class Read {
@@ -127,11 +127,11 @@ Ejecuta el build desde la raíz. Fuera de macOS, agrega `-Pkore.ios=false`.
 ```
 
 Kore emite este diagnóstico de nombres para el caso de uso
-([kore-e7c78b507995](https://gucodero.github.io/kore/referencia/errores/#kore-e7c78b507995)).
+([kore-e7c78b507995](https://docs.keltam.com/kore/referencia/errores/#kore-e7c78b507995)).
 
 ```text
 [Kore] @UseCase com.ejemplo.notas.features.perfil.domain.Read debe llamarse <Base>UC
 ```
 
 Renombra la clase y el archivo a `ReadUC` y `ReadUC.kt`. Repite el build y comprueba que termina correctamente.
-Sigue con [Conceptos](https://gucodero.github.io/kore/guias/conceptos/) y la [referencia de anotaciones](https://gucodero.github.io/kore/referencia/anotaciones/).
+Sigue con [Conceptos](https://docs.keltam.com/kore/guias/conceptos/) y la [referencia de anotaciones](https://docs.keltam.com/kore/referencia/anotaciones/).

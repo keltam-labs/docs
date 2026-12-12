@@ -3,7 +3,7 @@
 Separa las reglas del dominio, los datos y las dependencias de infraestructura.
 
 Sigue el recorrido del repositorio al caso de uso y al ViewModel en la
-[guía de Resultado](https://gucodero.github.io/kore/guias/resultado/#del-repositorio-a-la-interfaz-de-usuario).
+[guía de Resultado](https://docs.keltam.com/kore/guias/resultado/#del-repositorio-a-la-interfaz-de-usuario).
 
 ## Casos de uso
 
@@ -13,13 +13,13 @@ Una clase `@UseCase` termina en `UC`, expone un solo `operator fun invoke` públ
 demás miembros declarados, salvo sobrescrituras. El procesador comprueba el nombre de los tipos del mismo
 paquete. Admite como máximo un parámetro de ese paquete y lo espera con el nombre de la base seguido de
 `Params`. Para el resultado espera la base seguida de `Result`, incluso dentro de envoltorios como
-`Output` o `Flow`. Consulta el [diagnóstico sobre el nombre de los casos de uso](https://gucodero.github.io/kore/referencia/errores/#kore-e7c78b507995).
+`Output` o `Flow`. Consulta el [diagnóstico sobre el nombre de los casos de uso](https://docs.keltam.com/kore/referencia/errores/#kore-e7c78b507995).
 
 ## Repositorios y fuentes de datos
 
 El repositorio implementa directamente la interfaz con el nombre de la clase sin `Impl`. Koin crea una
-`factory<NotesRepository>` que aplica la [cola](https://gucodero.github.io/kore/guias/coordinacion/) a las funciones elegibles.
-La firma del dominio puede expresar datos y errores con [Output](https://gucodero.github.io/kore/guias/resultado/).
+`factory<NotesRepository>` que aplica la [cola](https://docs.keltam.com/kore/guias/coordinacion/) a las funciones elegibles.
+La firma del dominio puede expresar datos y errores con [Output](https://docs.keltam.com/kore/guias/resultado/).
 
 Usa `@RemoteDS` para la fuente remota y `@LocalDS` para la local. Las clases llevan el mismo sufijo
 que su anotación y se registran como `factory` del tipo concreto. Una interfaz HTTP `@RemoteDS`
@@ -45,4 +45,4 @@ class ProductRemoteDS(@Named("products") private val request: Request)
 El generador pide los parámetros por nombre. Un parámetro nullable usa `getOrNull()` y `@Named` agrega
 el qualifier al pedido. Los parámetros con valor por defecto se omiten.
 
-Sigue con [Red](https://gucodero.github.io/kore/guias/red/) para ver cómo se registra `NotesRemoteDS`.
+Sigue con [Red](https://docs.keltam.com/kore/guias/red/) para ver cómo se registra `NotesRemoteDS`.

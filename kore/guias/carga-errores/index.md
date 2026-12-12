@@ -57,4 +57,4 @@ Kore reporta esos errores a `UncaughtIntentErrors` y sigue atendiendo intents. P
 `UncaughtIntentErrors.install { … }` instala un receptor global, y `uninstall()` lo retira.
 Una cancelación del intent se propaga sin reporte.
 
-Lee [Pruebas de ViewModel](https://gucodero.github.io/kore/guias/pruebas/) para verificar el fallo y la recuperación.
+Lee [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/) para verificar el fallo y la recuperación.

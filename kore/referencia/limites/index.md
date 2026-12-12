@@ -6,11 +6,11 @@ Consulta los límites de plataformas, generación, persistencia y pruebas.
 
 | Límite | Qué implica |
 | --- | --- |
-| Android con el plugin | Admite apps con Kotlin integrado de AGP 9 y módulos con Kotlin Multiplatform. Para los requisitos de runtime, consulta [Compatibilidad](https://gucodero.github.io/kore/referencia/versiones/#compatibilidad). |
+| Android con el plugin | Admite apps con Kotlin integrado de AGP 9 y módulos con Kotlin Multiplatform. Para los requisitos de runtime, consulta [Compatibilidad](https://docs.keltam.com/kore/referencia/versiones/#compatibilidad). |
 | iOS | Los binarios se publican para dispositivo ARM64 y simulador ARM64. Los builds iOS del repo requieren macOS. |
-| Repositorios | Las colas son no reentrantes y las llamadas sobre `this` evitan el envoltorio. Consulta [Coordinación](https://gucodero.github.io/kore/guias/coordinacion/). |
+| Repositorios | Las colas son no reentrantes y las llamadas sobre `this` evitan el envoltorio. Consulta [Coordinación](https://docs.keltam.com/kore/guias/coordinacion/). |
 | Fuentes HTTP | El contrato generado admite cuerpos JSON. Para multipart, formularios o streaming usa Ktor directamente en una clase `@RemoteDS`. |
-| Web | Los targets `js` y `wasmJs` apuntan al navegador. Si tus tests con Ktor fallan por `import.meta`, aplica el [ajuste de Karma](https://gucodero.github.io/kore/guias/pruebas/#karma-y-ktor-en-web). |
+| Web | Los targets `js` y `wasmJs` apuntan al navegador. Si tus tests con Ktor fallan por `import.meta`, aplica el [ajuste de Karma](https://docs.keltam.com/kore/guias/pruebas/#karma-y-ktor-en-web). |
 | Capas | El procesador comprueba la forma y los nombres de las declaraciones. |
 
 ## Estado y concurrencia
@@ -20,11 +20,11 @@ Consulta los límites de plataformas, generación, persistencia y pruebas.
 - Las mutaciones del ViewModel van en el `main` de su `DispatcherProvider`. En Desktop, el runtime
   trae `kotlinx-coroutines-swing` para usar el hilo de eventos de Swing.
 - La carga global de cada ViewModel es un booleano. Para operaciones simultáneas, representa por separado
-  la [carga de cada recurso](https://gucodero.github.io/kore/guias/carga-errores/).
-- Los efectos se consumen una sola vez. Las [señales](https://gucodero.github.io/kore/guias/senales/) se descartan si nadie escucha.
+  la [carga de cada recurso](https://docs.keltam.com/kore/guias/carga-errores/).
+- Los efectos se consumen una sola vez. Las [señales](https://docs.keltam.com/kore/guias/senales/) se descartan si nadie escucha.
 
 ## Pruebas
 
 `runKoreTest` cambia el proveedor global de Kore para el test. Ejecuta en serie los tests del mismo proceso
 que cambien ese proveedor. El código que usa `Dispatchers.Main` directamente requiere su propia
-configuración de test. Consulta [Pruebas de ViewModel](https://gucodero.github.io/kore/guias/pruebas/).
+configuración de test. Consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/).

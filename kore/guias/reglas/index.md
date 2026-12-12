@@ -7,12 +7,12 @@ Una instrucción en `AGENTS.md` ayuda al agente a elegir una estructura. El plug
 declarada o inferida. En el bloque `kore { ... }`, configura `moduleCheck` con `KoreModuleCheck.Strict`
 (falla ante infracciones y es el valor por defecto), `KoreModuleCheck.Warn` (avisa) o
 `KoreModuleCheck.Off` (omite la validación). Consulta la
-[referencia del plugin](https://gucodero.github.io/kore/referencia/plugin/#capas-y-comprobaci%C3%B3n-de-m%C3%B3dulos).
+[referencia del plugin](https://docs.keltam.com/kore/referencia/plugin/#capas-y-comprobaci%C3%B3n-de-m%C3%B3dulos).
 
 - En esa comprobación, un proyecto con capa reconocida **debe** respetar las dependencias permitidas hacia otras capas.
 - Bajo el mismo alcance, el dominio **no debe** depender de proyectos de datos ni de UI.
 - Una clase con `@UseCase` **debe** llevar el sufijo `UC` y exponer un único `operator fun invoke` público.
 - Un intent de un ViewModel **debe** estar cubierto por una sola acción compatible.
 
-Consulta [Multimódulo](https://gucodero.github.io/kore/guias/multimodulo/) para configurar los límites entre módulos y
-[Diagnósticos](https://gucodero.github.io/kore/referencia/errores/) para ubicar el mensaje y su corrección.
+Consulta [Multimódulo](https://docs.keltam.com/kore/guias/multimodulo/) para configurar los límites entre módulos y
+[Diagnósticos](https://docs.keltam.com/kore/referencia/errores/) para ubicar el mensaje y su corrección.

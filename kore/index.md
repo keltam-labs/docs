@@ -4,7 +4,7 @@ Kore 0.1.0 · Kotlin y Compose Multiplatform
 
 KSP genera el despacho de intents, los registros de Koin, las implementaciones de RemoteDS y las colas durante el build, fuera del control de versiones. El plugin y el procesador validan capas, nombres y contratos al compilar. La CLI crea la estructura y `kore mcp` le permite al agente consultarla.
 
-[Inicio rápido](https://gucodero.github.io/kore/inicio-rapido/) · [Conectar el MCP](https://gucodero.github.io/kore/inicio-rapido/#2-conecta-kore-mcp)
+[Inicio rápido](https://docs.keltam.com/kore/inicio-rapido/) · [Conectar el MCP](https://docs.keltam.com/kore/inicio-rapido/#2-conecta-kore-mcp)
 
 Validación
 
@@ -16,7 +16,7 @@ en cada compilación. Por ejemplo, una clase con `@UseCase` debe llevar el sufij
 ```kotlin
 package app.products
 
-import com.gucodero.kore.UseCase
+import com.keltam.kore.UseCase
 
 @UseCase
 class Read {
@@ -28,7 +28,7 @@ class Read {
 [Kore] @UseCase app.products.Read debe llamarse <Base>UC
 ```
 
-Renombra la clase a `ReadUC`. Consulta la [regla kore-e7c78b507995](https://gucodero.github.io/kore/referencia/errores/#kore-e7c78b507995).
+Renombra la clase a `ReadUC`. Consulta la [regla kore-e7c78b507995](https://docs.keltam.com/kore/referencia/errores/#kore-e7c78b507995).
 
 Pilares
 
@@ -63,7 +63,7 @@ Flujo
 
    Gradle y KSP comprueban la estructura y los contratos.
 
-[Cómo se ve un ViewModel mínimo](https://gucodero.github.io/kore/muestra/)
+[Cómo se ve un ViewModel mínimo](https://docs.keltam.com/kore/muestra/)
 
 Empezar
 
@@ -71,8 +71,8 @@ Empezar
 
 Configura primero el acceso privado. El inicio rápido incluye las credenciales y la conexión al MCP.
 
-[Ir al inicio rápido](https://gucodero.github.io/kore/inicio-rapido/)
+[Ir al inicio rápido](https://docs.keltam.com/kore/inicio-rapido/)
 
 ```sh
-go install github.com/gucodero/kore/cli/cmd/kore@v0.1.0
+go install github.com/keltam-labs/kore/cli/cmd/kore@v0.1.0
 ```

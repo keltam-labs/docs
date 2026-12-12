@@ -2,7 +2,7 @@
 
 Configura las opciones del procesador en KSP.
 
-El plugin `com.gucodero.kore` pasa estas opciones. Si configuras KSP a mano, usa `ksp { arg("clave", "valor") }`.
+El plugin `com.keltam.kore` pasa estas opciones. Si configuras KSP a mano, usa `ksp { arg("clave", "valor") }`.
 
 | Opción | Qué hace | Valor con el plugin |
 | --- | --- | --- |
@@ -27,19 +27,19 @@ Sin el plugin de Kore, aplica KSP y agrega el procesador a la configuración del
 ```kotlin
 dependencies {
     // JVM
-    add("ksp", "com.gucodero.kore:kore-compiler:0.1.0")
+    add("ksp", "com.keltam.kore:kore-compiler:0.1.0")
 }
 ```
 
 ```kotlin
 dependencies {
     // Multiplataforma
-    add("kspCommonMainMetadata", "com.gucodero.kore:kore-compiler:0.1.0")
+    add("kspCommonMainMetadata", "com.keltam.kore:kore-compiler:0.1.0")
 }
 ```
 
 Agrega también `kore` a `implementation` en JVM o a las dependencias de `commonMain` en
 multiplataforma. En multiplataforma, agrega las fuentes generadas a `commonMain` y conecta
-las tareas, tal como hace el [plugin](https://gucodero.github.io/kore/referencia/plugin/).
+las tareas, tal como hace el [plugin](https://docs.keltam.com/kore/referencia/plugin/).
 
-Consulta [Archivos generados](https://gucodero.github.io/kore/referencia/archivos-generados/) y [Errores del procesador](https://gucodero.github.io/kore/referencia/errores/).
+Consulta [Archivos generados](https://docs.keltam.com/kore/referencia/archivos-generados/) y [Errores del procesador](https://docs.keltam.com/kore/referencia/errores/).

@@ -1182,4 +1182,4 @@ Carga y errores
 
 0 de 13 completados
 
-[Paso 8SeñalesPide a otra pantalla que recargue sus datos con AppSignal.](https://gucodero.github.io/kore/tutorial/08-senales/)
+[Paso 8SeñalesPide a otra pantalla que recargue sus datos con AppSignal.](https://docs.keltam.com/kore/tutorial/08-senales/)

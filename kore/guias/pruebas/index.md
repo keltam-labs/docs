@@ -109,7 +109,7 @@ $ ./gradlew :samples:desktop:feature:notes:test
 
 `fakeHttpClient` de `kore-test` permite comprobar la petición, los mappers y el
 `NetworkOutput` de una interfaz `@RemoteDS` sin abrir una conexión. El test instancia
-la implementación generada y cierra el cliente. Consulta [Pruebas de red](https://gucodero.github.io/kore/guias/red/#pruebas).
+la implementación generada y cierra el cliente. Consulta [Pruebas de red](https://docs.keltam.com/kore/guias/red/#pruebas).
 
 ## Karma y Ktor en Web
 
