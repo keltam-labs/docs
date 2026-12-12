@@ -7,3 +7,7 @@ Guías públicas de los productos de Keltam, servidas con GitHub Pages en https:
 
 Cada producto reemplaza solo su carpeta desde su propio CI, con una clave de despliegue de este repo. La portada
 (`index.html`) y la raíz se editan aquí.
+
+## Licencia
+
+Consulta la [licencia privativa](LICENSE).
