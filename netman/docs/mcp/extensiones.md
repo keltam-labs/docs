@@ -1,0 +1,147 @@
+# Herramientas, recursos y prompts propios
+
+Declara operaciones MCP con métodos de Go y directivas de netman.
+
+## 1. Crea el receptor
+
+Desde la raíz de la aplicación, crea el receptor con `netman new mcp`. Si la feature es nueva, créala primero con `netman new feature orders`.
+
+```sh
+netman new mcp -dry-run orders Orders
+netman new mcp orders Orders
+```
+
+El comando escribe `internal/orders/api/orders_mcp.go`. La regla `*MCP` de Newman que instala `netman init` cubre esos structs en `internal/*/api` con `lifetime: auto`. Si hace falta una regla para el receptor nuevo, `netman new mcp` actualiza `newman.yaml`.
+
+```go
+// OrdersMCP serves tools, resources and prompts for orders.
+type OrdersMCP struct{}
+```
+
+## 2. Declara una herramienta
+
+`//netman:tool` publica el método como `orders_review`. El nombre se deriva del receptor y el método. Netman genera los esquemas a partir de los tipos de entrada y salida. `readonly` equivale a `readonly=true`.
+
+```go
+type ReviewIn struct {
+  // SKU identifies the item to review.
+  SKU string `json:"sku" validate:"required"`
+}
+
+
+type ReviewOut struct {
+  Available bool `json:"available"`
+  Total     int  `json:"total"`
+}
+
+
+// Review checks stock and previews an order.
+//
+//netman:tool readonly destructive=false
+func (*OrdersMCP) Review(_ context.Context, in ReviewIn) (ReviewOut, error) {
+  if in.SKU == "A42" {
+    return ReviewOut{Available: true, Total: 25}, nil
+  }
+  return ReviewOut{}, nil
+}
+```
+
+## 3. Publica un recurso con URI fija
+
+El cliente lee el estado de la tienda en `orders://shop/status`. El recurso devuelve JSON por defecto.
+
+```go
+// Status gives the current store status.
+//
+//netman:resource orders://shop/status
+func (*OrdersMCP) Status(context.Context) (map[string]bool, error) {
+  return map[string]bool{"open": true}, nil
+}
+```
+
+## 4. Publica una plantilla de recurso
+
+Cada variable de la URI ocupa un segmento entero y corresponde a un campo `string` con el mismo nombre JSON. Por ejemplo, el cliente puede leer `orders://shop/stock/A42`.
+
+```go
+type StockIn struct {
+  // SKU identifies the stock item.
+  SKU string `json:"sku"`
+}
+
+
+// Stock describes the available stock for one item.
+//
+//netman:resource orders://shop/stock/{sku} mime=text/plain
+func (*OrdersMCP) Stock(_ context.Context, in StockIn) (string, error) {
+  return "Stock for " + in.SKU, nil
+}
+```
+
+## 5. Declara un prompt
+
+`//netman:prompt` publica `orders_summary`. Los argumentos `string` son obligatorios y los campos `*string` son opcionales.
+
+```go
+type SummaryIn struct {
+  // SKU identifies the order item to summarize.
+  SKU string `json:"sku"`
+  // Tone optionally sets the summary tone.
+  Tone *string `json:"tone"`
+}
+
+
+// Summary drafts a prompt for summarizing an item.
+//
+//netman:prompt
+func (*OrdersMCP) Summary(ctx context.Context, in SummaryIn) (string, error) {
+  p, _ := mcp.PrincipalFromContext(ctx)
+  text := "Summarize " + in.SKU + " for " + p.Actor + " at " + p.Tenant + "."
+  if in.Tone != nil {
+    text += " Tone: " + *in.Tone
+  }
+  return text, nil
+}
+```
+
+## 6. Configura la política y usa el principal
+
+Monta Streamable HTTP con `//netman:mcp /mcp` en el comentario del paquete de salida. Configura `Authenticate` y `Authorize` en `NetmanMCP`. El ejemplo permite a ambos actores usar las operaciones propias y reserva `orders_create` para el comprador.
+
+```go
+func NetmanMCP(m *netmanmcp.Config) error {
+  const create = "OrdersControllerCreate"
+  m.Authenticate = authenticate
+  m.Authorize = func(_ context.Context, p netmanmcp.Principal, op netmanmcp.Operation) bool {
+    return p.Tenant == "shop" && (op.Kind != "route" || op.ID == create && p.Actor == "buyer")
+  }
+  if err := m.SetTenantSelectors(create, netmanmcp.TenantSelector{Group: "path", Keys: []string{"tenant"}}); err != nil {
+    return err
+  }
+  return m.SetDestructiveHint(create, false)
+}
+```
+
+`Authorize` se aplica al listado y al uso de cada operación. En una lectura de recurso, el ID identifica la URI fija o el patrón y `Target` contiene la URI concreta en forma canónica. Por ejemplo, `orders://shop/stock/%41%34%32` se autoriza con el mismo `Target` que `orders://shop/stock/A42`. Usa los argumentos o el `Target` para comprobar el acceso al objeto. El receptor recibe los segmentos decodificados y puede consultar el actor y el tenant verificados con `mcp.PrincipalFromContext(ctx)`. Newman abre un scope por llamada autorizada y validada.
+
+## 7. Comprueba los errores de argumentos
+
+Una herramienta devuelve `isError: true` con un objeto JSON en el bloque de texto. Una clave desconocida como `skuu` devuelve `http_400` con `#/skuu` en `recovery.fields`. Si falla una regla de tagman, devuelve `http_422` con el puntero y los detalles de la regla. Los recursos y prompts devuelven `-32602` con el objeto en `error.data`. Escribe mensajes de validadores sin valores recibidos ni datos internos. `MapProblem` puede redactar el texto enviado por MCP.
+
+## 8. Regenera y prueba
+
+En la aplicación, ejecuta `go generate ./...`. Revisa `mcpOperations` con `netman -inspect ./...` y comprueba los archivos generados con `netman -check ./...`.
+
+Arranca la API de tu aplicación y conecta un cliente por Streamable HTTP a `/mcp` con `Authorization: Bearer demo-buyer` o `Authorization: Bearer demo-reviewer`. Lista las operaciones, llama a `orders_review` y pide `orders_summary` con `{"sku":"A42"}`. Lee `orders://shop/status` y `orders://shop/stock/A42`. Comprueba que solo el comprador puede invocar `orders_create`.
+
+Para servir esos receptores en otro proceso del módulo, configura el [MCP propio en memoria](https://docs.keltam.com/netman/docs/mcp/propio/).
+
+## Registro en Go
+
+Para esquemas escritos a mano o handlers dinámicos, registra las operaciones en `NetmanMCP` con `AddTool`, `AddResource`, `AddResourceTemplate` o `AddPrompt`. Devuelve los errores de registro y configura la autorización de cada herramienta añadida con `AddTool`, además de `Config.Authorize`. Por ejemplo, con un descriptor de recurso del SDK y su handler ya definidos, la última línea del hook puede ser:
+
+```go
+return m.AddResource(resource, readResource)
+```
+
+**Siguiente:** [Escrituras con confirmación](https://docs.keltam.com/netman/docs/mcp/escrituras/).

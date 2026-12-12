@@ -1,0 +1,830 @@
+<!DOCTYPE html><html lang="es" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Runtime (paquete netman) | netman</title><link rel="canonical" href="https://docs.keltam.com/netman/docs/referencia/runtime/"/><link rel="sitemap" href="/netman/sitemap-index.xml"/><link rel="shortcut icon" href="/netman/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="Runtime (paquete netman)"/><meta property="og:type" content="article"/><meta property="og:url" content="https://docs.keltam.com/netman/docs/referencia/runtime/"/><meta property="og:locale" content="es"/><meta property="og:description" content="Lo que exporta el paquete netman: errores, Config, Guard, Middleware, el servidor, el arranque con netman.Run y la API del código generado."/><meta property="og:site_name" content="netman"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Lo que exporta el paquete netman: errores, Config, Guard, Middleware, el servidor, el arranque con netman.Run y la API del código generado."/><meta name="theme-color" content="#0b0d17"/><script>
+	(() => {
+		let stored = null;
+		try {
+			stored = localStorage.getItem('starlight-theme');
+			if (stored === null) {
+				stored = 'dark';
+				localStorage.setItem('starlight-theme', 'dark');
+			}
+		} catch {
+			stored = 'dark';
+		}
+		const theme =
+			stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><noscript><style>
+		starlight-tabs > [role="tabpanel"][hidden],
+		.nm-playground [data-panel][hidden],
+		.nm-playground [data-response][hidden] {
+			display: block !important;
+		}
+		.nm-playground [data-placeholder],
+		.nm-playground .nm-pg-list,
+		.nm-playground .nm-pg-actions,
+		.nd-controls,
+		.nm-quiz-actions {
+			display: none !important;
+		}
+	</style></noscript><link rel="stylesheet" href="/netman/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/netman/_astro/common.DZiFvmtr.css"><style>@layer starlight.components{.card-grid[data-astro-cid-7qmvx3iy]{grid-template-columns:100%;gap:1rem;display:grid}.card-grid[data-astro-cid-7qmvx3iy]>*{margin-top:0!important}@media (width>=50rem){.card-grid[data-astro-cid-7qmvx3iy]{grid-template-columns:1fr 1fr;gap:1.5rem}.stagger[data-astro-cid-7qmvx3iy]{--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger[data-astro-cid-7qmvx3iy]>:nth-child(2n){transform:translateY(var(--stagger-height))}}}
+@layer starlight.components{.card[data-astro-cid-oag6qnet]{--sl-card-border:var(--sl-color-purple);--sl-card-bg:var(--sl-color-purple-low);border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-black);flex-direction:column;gap:clamp(.5rem,.125rem + 1vw,1rem);padding:clamp(1rem,.125rem + 3vw,2.5rem)}.card[data-astro-cid-oag6qnet]:nth-child(4n+1){--sl-card-border:var(--sl-color-orange);--sl-card-bg:var(--sl-color-orange-low)}.card[data-astro-cid-oag6qnet]:nth-child(4n+3){--sl-card-border:var(--sl-color-green);--sl-card-bg:var(--sl-color-green-low)}.card[data-astro-cid-oag6qnet]:nth-child(4n+4){--sl-card-border:var(--sl-color-red);--sl-card-bg:var(--sl-color-red-low)}.card[data-astro-cid-oag6qnet]:nth-child(4n+5){--sl-card-border:var(--sl-color-blue);--sl-card-bg:var(--sl-color-blue-low)}.title[data-astro-cid-oag6qnet]{font-weight:600;font-size:var(--sl-text-h4);color:var(--sl-color-white);line-height:var(--sl-line-height-headings);align-items:center;gap:1rem}.card[data-astro-cid-oag6qnet] .icon[data-astro-cid-oag6qnet]{border:1px solid var(--sl-card-border);background-color:var(--sl-card-bg);border-radius:.25rem;flex-shrink:0;padding:.2em}.card[data-astro-cid-oag6qnet] .body[data-astro-cid-oag6qnet]{font-size:clamp(var(--sl-text-sm), calc(.5rem + 1vw), var(--sl-text-body));margin:0}}
+@layer starlight.components.icon{svg[data-astro-cid-hkc32dio]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs[data-astro-cid-scn3uvmv]{display:block}.tablist-wrapper[data-astro-cid-scn3uvmv]{overflow-x:auto}[data-astro-cid-scn3uvmv][role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab[data-astro-cid-scn3uvmv]{display:flex}.tab[data-astro-cid-scn3uvmv]>[data-astro-cid-scn3uvmv][role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab[data-astro-cid-scn3uvmv] [data-astro-cid-scn3uvmv][role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper[data-astro-cid-scn3uvmv]~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-link-card[data-astro-cid-zaaezwya]{border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a[data-astro-cid-zaaezwya]{line-height:var(--sl-line-height-headings);text-decoration:none}a[data-astro-cid-zaaezwya]:before{content:"";position:absolute;inset:0}.stack[data-astro-cid-zaaezwya]{flex-direction:column;gap:.5rem}.title[data-astro-cid-zaaezwya]{color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description[data-astro-cid-zaaezwya]{color:var(--sl-color-gray-3);line-height:1.5}.icon[data-astro-cid-zaaezwya]{color:var(--sl-color-gray-3)}.sl-link-card[data-astro-cid-zaaezwya]:hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card[data-astro-cid-zaaezwya]:hover .icon[data-astro-cid-zaaezwya]{color:var(--sl-color-white)}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+@layer starlight.components{starlight-file-tree[data-astro-cid-a2hqddox]{--x-space:1.5rem;--y-space:.125rem;--y-pad:0;border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-gray-6);font-size:var(--sl-text-xs);font-family:var(--__sl-font-mono);padding:1rem;display:block;overflow-x:auto}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details{padding:0;background:0 0;border:0;padding-inline-start:var(--x-space)}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary{padding:var(--y-pad) .625rem;color:var(--sl-color-white);border:0;max-width:100%;margin-inline-start:calc(-1 * var(--x-space));font-weight:400}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary::marker,starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary::-webkit-details-marker{color:var(--sl-color-gray-3)}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary:hover,starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary:hover .tree-icon{cursor:pointer;color:var(--sl-color-text-accent);fill:currentColor}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary:hover~ul{border-color:var(--sl-color-gray-4)}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary:hover .highlight .tree-icon{color:var(--sl-color-text-invert);fill:currentColor}starlight-file-tree[data-astro-cid-a2hqddox] ul{border-inline-start:1px solid var(--sl-color-gray-5);margin-inline-start:.5rem;padding:0;padding-inline-start:.125rem;list-style:none}starlight-file-tree[data-astro-cid-a2hqddox]>ul{border:0;margin:0;padding:0}starlight-file-tree[data-astro-cid-a2hqddox] li{margin:var(--y-space) 0;padding:var(--y-pad) 0}starlight-file-tree[data-astro-cid-a2hqddox] .file{color:var(--sl-color-white);margin-inline-start:calc(var(--x-space) - .125rem)}starlight-file-tree[data-astro-cid-a2hqddox] .tree-entry{flex-wrap:wrap;align-items:flex-start;max-width:calc(100% - 1rem);display:inline-flex}@media (width>=30em){starlight-file-tree[data-astro-cid-a2hqddox] .tree-entry{flex-wrap:nowrap}}starlight-file-tree[data-astro-cid-a2hqddox] .tree-entry>:first-child{flex-shrink:0}starlight-file-tree[data-astro-cid-a2hqddox] .empty{color:var(--sl-color-gray-3);padding-inline-start:.375rem}starlight-file-tree[data-astro-cid-a2hqddox] .comment{color:var(--sl-color-gray-3);min-width:12rem;max-width:24rem;padding-inline-start:1.625rem}starlight-file-tree[data-astro-cid-a2hqddox] .highlight{color:var(--sl-color-text-invert);background-color:var(--sl-color-text-accent);border-radius:.25rem;padding-inline-end:.5rem;display:inline-block}starlight-file-tree[data-astro-cid-a2hqddox] svg{fill:var(--sl-color-gray-3);vertical-align:middle;width:.875rem;height:.875rem;margin-inline:.25rem .375rem;display:inline;overflow:visible}starlight-file-tree[data-astro-cid-a2hqddox] .highlight svg.tree-icon{fill:currentColor}}
+</style><script type="module" src="/netman/_astro/page.cNngjUgL.js"></script><style>.nm-tutorial-code[data-astro-cid-a7k3g6so]{margin-block:1.5rem}.nm-tutorial-code[data-astro-cid-a7k3g6so] .expressive-code{margin:0}
+</style></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Ir al contenido</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/netman/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt="netman" src="/netman/_astro/gopher-logo.BSglOBQE.svg" width="240" height="280" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>netman</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Buscar&quot;,&quot;clear_search&quot;:&quot;Limpiar&quot;,&quot;load_more&quot;:&quot;Cargar más resultados&quot;,&quot;search_label&quot;:&quot;Buscar página&quot;,&quot;filters_label&quot;:&quot;Filtros&quot;,&quot;zero_results&quot;:&quot;Ningún resultado para: [SEARCH_TERM]&quot;,&quot;many_results&quot;:&quot;[COUNT] resultados para: [SEARCH_TERM]&quot;,&quot;one_result&quot;:&quot;[COUNT] resultado para: [SEARCH_TERM]&quot;,&quot;alt_search&quot;:&quot;Ningún resultado para [SEARCH_TERM]. Mostrando resultados para: [DIFFERENT_TERM]&quot;,&quot;search_suggestion&quot;:&quot;Ningún resultado para [SEARCH_TERM]. Prueba alguna de estas búsquedas:&quot;,&quot;searching&quot;:&quot;Buscando [SEARCH_TERM]...&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Buscar" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Buscar</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Buscar" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancelar</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/netman/_astro/Search.astro_astro_type_script_index_0_lang.2_siDc1_.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Seleccionar tema</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Oscuro</option><option value="light" data-astro-cid-2z5xp7gb>Claro</option><option value="auto" selected data-astro-cid-2z5xp7gb>Automático</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Primario" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menú</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module" src="/netman/_astro/Sidebar.astro_astro_type_script_index_0_lang.v2m0YKvv.js"></script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0ttkmo5" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/quickstart/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Inicio rápido</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Conceptos</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Conceptos</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/estructura/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Estructura por features y capas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/peticion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Flujo de una petición</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/mcp/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tres usos de MCP</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Directivas y generación</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/directivas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Directivas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/directivas/generacion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Generar la aplicación</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reglas y diagnósticos</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/reglas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reglas ejecutables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/reglas/diagnosticos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Diagnósticos</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/cli/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CLI</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>MCP</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/desarrollo/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP de desarrollo</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Introducción</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/exponer-rutas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Exponer rutas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/autenticacion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Autenticación y autorización</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/ajustar-herramientas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Ajustar las herramientas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/extensiones/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Herramientas, recursos y prompts propios</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/escrituras/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Escrituras con confirmación</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/errores-y-limites/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Errores y límites</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/propio/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP propio en memoria</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/catalogo/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Catálogo</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Tutorial</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Qué vas a construir</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/01-instalacion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>1. Instalación y primer proyecto</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/02-controller/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>2. Tu primer controller</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/03-parametros/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>3. Parámetros de la petición</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/04-cuerpo/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>4. Cuerpo JSON y status</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/05-validacion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>5. Validación con tagman</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/06-errores/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>6. Errores con RFC 9457</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/07-servicios/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>7. Capas, repositorios y casos de uso</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/08-guards/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>8. Guards</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/09-middlewares/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>9. Middlewares</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/10-configuracion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>10. Configuración: NetmanConfig y prefijos</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/11-pruebas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>11. Pruebas con netmanClient</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/12-openapi/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>12. OpenAPI</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/13-produccion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>13. A producción</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/14-mcp-propio/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>14. MCP propio</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/modulo-de-referencia/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Módulo de referencia</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Referencia</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/conceptos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Conceptos y decisiones</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/estructura/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Estructura</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/peticion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>La petición: In</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/modulos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Módulos e inyección: newman.yaml</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/guards-middlewares/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Guards y middlewares</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/configuracion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Servidor y NetmanConfig</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/errores/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Errores y validación</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/pruebas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Pruebas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/openapi/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>OpenAPI</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/proyecto-existente/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>En un módulo que ya existe</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/runtime/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Runtime (paquete netman)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/gen/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>gen como librería</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/json/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Salida JSON</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/dev/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>netman dev</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/limites/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Límites</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/versiones/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Versiones y actualización</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/licencia/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Licencia y soporte</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/agentes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Para agentes</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Seleccionar tema</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Oscuro</option><option value="light" data-astro-cid-2z5xp7gb>Claro</option><option value="auto" selected data-astro-cid-2z5xp7gb>Automático</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>En esta página<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sinopsis</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#resumen" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Resumen</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#arranque" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Arranque</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#run" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Run</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#runmcp" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>RunMCP</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#run-en-las-pruebas" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Run en las pruebas</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#errores" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Errores</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#problem" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Problem</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#constructores" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Constructores</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#la-causa-y-el-log" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>La causa y el log</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#invalidparam" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>InvalidParam</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#servidor" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Servidor</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#config" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Config</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#handler" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Handler</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#la-línea-de-log" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>La línea de log</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#requestid" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>RequestID</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#serve" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Serve</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#guards-y-middlewares" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Guards y middlewares</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#guard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Guard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#wrapper" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Wrapper</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#middleware" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Middleware</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#writeerror" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>WriteError</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#writejson" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>WriteJSON</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#el-socket-de-netman-dev" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>El socket de netman dev</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#api-del-código-generado" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>API del código generado</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#errores-al-leer-un-cuerpo-json" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Errores al leer un cuerpo JSON</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ver-también" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Ver también</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/netman/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">En esta página</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sinopsis</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#resumen" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Resumen</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#arranque" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Arranque</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#run" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Run</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#runmcp" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>RunMCP</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#run-en-las-pruebas" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Run en las pruebas</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#errores" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Errores</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#problem" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Problem</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#constructores" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Constructores</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#la-causa-y-el-log" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>La causa y el log</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#invalidparam" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>InvalidParam</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#servidor" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Servidor</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#config" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Config</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#handler" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Handler</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#la-línea-de-log" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>La línea de log</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#requestid" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>RequestID</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#serve" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Serve</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#guards-y-middlewares" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Guards y middlewares</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#guard" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Guard</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#wrapper" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Wrapper</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#middleware" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Middleware</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#writeerror" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>WriteError</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#writejson" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>WriteJSON</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#el-socket-de-netman-dev" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>El socket de netman dev</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#api-del-código-generado" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>API del código generado</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#errores-al-leer-un-cuerpo-json" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Errores al leer un cuerpo JSON</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ver-también" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Ver también</span></a></li></ul></nav></starlight-toc><script type="module" src="/netman/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="es" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><p class="nm-eyebrow" data-astro-cid-xrbnetbz>Referencia</p><h1 id="_top" data-astro-cid-bebwqqxs>Runtime (paquete netman)</h1><p class="nm-lead" data-astro-cid-xrbnetbz>Lo que exporta el paquete netman: errores, Config, Guard, Middleware, el servidor, el arranque con netman.Run y la API del código generado.</p><a class="nm-markdown-link" href="/netman/docs/referencia/runtime.md" data-astro-cid-xrbnetbz>Ver como Markdown</a></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content">
+<p>El paquete <code dir="auto">github.com/keltam-labs/netman</code> es lo que usan tus handlers y el
+código generado. Esta página lista toda su API pública, con los valores por
+defecto y para quién es cada pieza.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/netman/_astro/ec.vnlig.css"><script type="module" src="/netman/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#FFA657;--1:#953800">github.com/keltam-labs/netman</span><span style="--0:#A5D6FF;--1:#0A3069">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="import &quot;github.com/keltam-labs/netman&quot;"><div></div></button></div></figure></div>
+<p>Solo depende de la librería estándar y del runtime de tagman: las
+dependencias del generador no llegan a tu binario.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="resumen">Resumen</h2><a class="sl-anchor-link" href="#resumen"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Resumen»</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th>Clase</th>
+<th>Para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#run"><code dir="auto">Run</code></a></td>
+<td>función</td>
+<td><code dir="auto">main</code>: <code dir="auto">func main() { netman.Run() }</code></td>
+</tr>
+<tr>
+<td><a href="#runmcp"><code dir="auto">RunMCP</code></a></td>
+<td>función</td>
+<td><code dir="auto">main</code> del servidor MCP generado</td>
+</tr>
+<tr>
+<td><a href="#problem"><code dir="auto">Problem</code></a></td>
+<td>tipo</td>
+<td>aplicación</td>
+</tr>
+<tr>
+<td><a href="#constructores"><code dir="auto">NotFound</code>, <code dir="auto">BadRequest</code>, <code dir="auto">Unauthorized</code>, <code dir="auto">Forbidden</code>, <code dir="auto">Conflict</code>, <code dir="auto">Unprocessable</code>, <code dir="auto">TooManyRequests</code>, <code dir="auto">NewProblem</code></a></td>
+<td>funciones</td>
+<td>aplicación</td>
+</tr>
+<tr>
+<td><a href="#invalidparam"><code dir="auto">InvalidParam</code></a></td>
+<td>tipo</td>
+<td>aplicación (lo trae un <code dir="auto">Problem</code> de 400 o 422)</td>
+</tr>
+<tr>
+<td><a href="#config"><code dir="auto">Config</code></a></td>
+<td>tipo</td>
+<td>aplicación (<code dir="auto">NetmanConfig</code>)</td>
+</tr>
+<tr>
+<td><a href="#guard"><code dir="auto">Guard</code></a></td>
+<td>interfaz</td>
+<td>aplicación</td>
+</tr>
+<tr>
+<td><a href="#wrapper"><code dir="auto">Wrapper</code></a></td>
+<td>interfaz</td>
+<td>aplicación</td>
+</tr>
+<tr>
+<td><a href="#middleware"><code dir="auto">Middleware</code></a></td>
+<td>tipo función</td>
+<td>aplicación</td>
+</tr>
+<tr>
+<td><a href="#requestid"><code dir="auto">RequestID</code></a></td>
+<td>función</td>
+<td>aplicación</td>
+</tr>
+<tr>
+<td><a href="#handler"><code dir="auto">Handler</code></a></td>
+<td>función</td>
+<td>pruebas, otros servidores y código generado</td>
+</tr>
+<tr>
+<td><a href="#serve"><code dir="auto">Serve</code></a></td>
+<td>función</td>
+<td>otros programas</td>
+</tr>
+<tr>
+<td><a href="#writeerror"><code dir="auto">WriteError</code></a></td>
+<td>función</td>
+<td>middlewares y código generado</td>
+</tr>
+<tr>
+<td><a href="#writejson"><code dir="auto">WriteJSON</code></a></td>
+<td>función</td>
+<td>utilidad</td>
+</tr>
+<tr>
+<td><a href="#api-del-c%C3%B3digo-generado"><code dir="auto">Param</code>, <code dir="auto">Invalid</code>, <code dir="auto">BadParam</code>, <code dir="auto">DecodeJSON</code>, <code dir="auto">Respond</code></a></td>
+<td>tipo y funciones</td>
+<td>código generado</td>
+</tr>
+<tr>
+<td><a href="#api-del-c%C3%B3digo-generado"><code dir="auto">App</code>, <code dir="auto">Register</code>, <code dir="auto">RegisterMCP</code></a></td>
+<td>tipo y funciones</td>
+<td>código generado</td>
+</tr>
+<tr>
+<td><a href="#el-socket-de-netman-dev"><code dir="auto">ListenerEnv</code>, <code dir="auto">ParentEnv</code></a></td>
+<td>constantes</td>
+<td><code dir="auto">netman dev</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="arranque">Arranque</h2><a class="sl-anchor-link" href="#arranque"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Arranque»</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="run"><code dir="auto">Run</code></h3><a class="sl-anchor-link" href="#run"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Run»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">Run</span><span style="--0:#E6EDF3;--1:#1F2328">()</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="func Run()"><div></div></button></div></figure></div>
+<p><code dir="auto">main</code> es una línea, que compila antes de generar:</p>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">cmd/server/main.go</span></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">// Command server is an HTTP API built with netman.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">//</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">package</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">main</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#FFA657;--1:#953800">github.com/keltam-labs/netman</span><span style="--0:#A5D6FF;--1:#0A3069">"</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">main</span><span style="--0:#E6EDF3;--1:#1F2328">() { netman.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Run</span><span style="--0:#E6EDF3;--1:#1F2328">() }</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="// Command server is an HTTP API built with netman.////go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...package mainimport &quot;github.com/keltam-labs/netman&quot;func main() { netman.Run() }"><div></div></button></div></figure></div>
+<p><code dir="auto">Run</code> prepara los módulos de inicio, aplica <code dir="auto">NetmanConfig</code> y sirve
+las rutas con sus middlewares. Al recibir SIGINT o SIGTERM, apaga el
+servidor de forma ordenada, cierra los módulos y termina el proceso.</p>
+<table>
+<thead>
+<tr>
+<th>Código de salida</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">0</code></td>
+<td>tras un apagado ordenado</td>
+</tr>
+<tr>
+<td><code dir="auto">1</code></td>
+<td>algo falla, con el motivo en el log (nivel <code dir="auto">ERROR</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>El motivo va al logger por defecto de <code dir="auto">slog</code>, salvo
+<code dir="auto">netman: the server stopped</code>, que va al <code dir="auto">Logger</code> de la <code dir="auto">Config</code>
+(<code dir="auto">slog.Default()</code> si es <code dir="auto">nil</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Cuándo</th>
+<th>Mensaje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>falla el inicio de un módulo</td>
+<td><code dir="auto">netman: starting the application</code></td>
+</tr>
+<tr>
+<td>falla la configuración del servidor</td>
+<td><code dir="auto">netman: configuring the server</code></td>
+</tr>
+<tr>
+<td>falla la preparación de un middleware</td>
+<td><code dir="auto">netman: building the router</code></td>
+</tr>
+<tr>
+<td><code dir="auto">Compose</code> devuelve un error o un handler <code dir="auto">nil</code> (salida 1)</td>
+<td><code dir="auto">netman: composing the server handler</code></td>
+</tr>
+<tr>
+<td>el servidor termina con error</td>
+<td><code dir="auto">netman: the server stopped</code></td>
+</tr>
+<tr>
+<td>falla el cierre de un módulo (también tras un apagado ordenado)</td>
+<td><code dir="auto">netman: closing the application</code></td>
+</tr>
+<tr>
+<td>falta el registro generado de la aplicación</td>
+<td><code dir="auto">netman: no application is registered: netman_gen.go is missing or was generated by another version of netman; run go generate ./... in the package of main</code></td>
+</tr>
+</tbody>
+</table>
+<p>El último es lo que da un binario compilado sin los archivos generados:
+<code dir="auto">main</code> compila sin ellos, porque solo llama a <code dir="auto">netman.Run()</code>. Por eso los
+generados van al repo y CI corre <code dir="auto">netman -check ./...</code>, que lo detecta antes
+(ver <a href="/netman/docs/referencia/versiones/#-check-en-ci">Versiones</a>).</p>
+<aside aria-label="Los defer de main no corren" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg class="starlight-aside__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Los defer de main no corren</p><div class="starlight-aside__content"><p>Como <code dir="auto">Run</code> sale del proceso, los <code dir="auto">defer</code> de quien lo llama no corren, y no
+hay código después de <code dir="auto">netman.Run()</code>. Lo que hay que cerrar va en un módulo
+de newman, que <code dir="auto">Run</code> cierra al apagar. Si no
+alcanza, <a href="#serve"><code dir="auto">Serve</code></a> sirve <code dir="auto">netmanHandler()</code> sin salir del proceso.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="runmcp"><code dir="auto">RunMCP</code></h3><a class="sl-anchor-link" href="#runmcp"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «RunMCP»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">RunMCP</span><span style="--0:#E6EDF3;--1:#1F2328">()</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="func RunMCP()"><div></div></button></div></figure></div>
+<p><code dir="auto">RunMCP</code> arranca la aplicación MCP que el código generado registra con
+<code dir="auto">RegisterMCP</code>. Sigue el mismo ciclo de arranque, servicio y apagado que
+<code dir="auto">Run</code>. La aplicación registrada requiere <code dir="auto">Compose</code>, que recibe el handler
+de la API y devuelve el handler que se va a servir. Si <code dir="auto">Addr</code> está vacío,
+escucha en <code dir="auto">127.0.0.1:8081</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="run-en-las-pruebas"><code dir="auto">Run</code> en las pruebas</h3><a class="sl-anchor-link" href="#run-en-las-pruebas"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Run en las pruebas»</span></a></div>
+<p>Una prueba que llama a <code dir="auto">main()</code>, o a <code dir="auto">Run</code> con una aplicación registrada, no
+termina: se queda sirviendo hasta el <code dir="auto">-timeout</code> de <code dir="auto">go test</code> o, si la
+aplicación no arranca, sale del proceso de pruebas. Las rutas se prueban con
+<code dir="auto">newNetmanClient()</code> o con <code dir="auto">netmanHandler()</code> (ver
+<a href="/netman/docs/guias/pruebas/">Pruebas</a>).</p>
+<p>Para probar cómo arranca la aplicación (que sale con 1 si falla
+<code dir="auto">NetmanConfig</code>, por ejemplo), la prueba corre el binario de pruebas en un
+proceso hijo que llama a <code dir="auto">main()</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">TestMain</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">m</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">*</span><span style="--0:#FFA657;--1:#953800">testing</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">M</span><span style="--0:#E6EDF3;--1:#1F2328">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">if</span><span style="--0:#E6EDF3;--1:#1F2328"> os.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Getenv</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"APP_RUN_MAIN"</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FF7B72;--1:#CA212D">==</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#A5D6FF;--1:#0A3069">"1"</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D2A8FF;--1:#7A4BD1">main</span><span style="--0:#E6EDF3;--1:#1F2328">() </span><span style="--0:#8B949E;--1:#616972">// no devuelve: netman.Run() sale del proceso</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">os.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Exit</span><span style="--0:#E6EDF3;--1:#1F2328">(m.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Run</span><span style="--0:#E6EDF3;--1:#1F2328">())</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">TestStart</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">t</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">*</span><span style="--0:#FFA657;--1:#953800">testing</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">T</span><span style="--0:#E6EDF3;--1:#1F2328">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#8B949E;--1:#616972">// Si la aplicación arranca, sirve hasta que el plazo la mata.</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">ctx, cancel </span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#E6EDF3;--1:#1F2328"> context.</span><span style="--0:#D2A8FF;--1:#7A4BD1">WithTimeout</span><span style="--0:#E6EDF3;--1:#1F2328">(context.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Background</span><span style="--0:#E6EDF3;--1:#1F2328">(), time.Minute)</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">defer</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">cancel</span><span style="--0:#E6EDF3;--1:#1F2328">()</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">cmd </span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#E6EDF3;--1:#1F2328"> exec.</span><span style="--0:#D2A8FF;--1:#7A4BD1">CommandContext</span><span style="--0:#E6EDF3;--1:#1F2328">(ctx, os.Args[</span><span style="--0:#79C0FF;--1:#0550AE">0</span><span style="--0:#E6EDF3;--1:#1F2328">], </span><span style="--0:#A5D6FF;--1:#0A3069">"-test.run=^$"</span><span style="--0:#E6EDF3;--1:#1F2328">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#8B949E;--1:#616972">// APP_MAX_BODY=x es un valor que NetmanConfig rechaza.</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">cmd.Env </span><span style="--0:#FF7B72;--1:#CA212D">=</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">append</span><span style="--0:#E6EDF3;--1:#1F2328">(os.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Environ</span><span style="--0:#E6EDF3;--1:#1F2328">(), </span><span style="--0:#A5D6FF;--1:#0A3069">"APP_RUN_MAIN=1"</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#A5D6FF;--1:#0A3069">"PORT=0"</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#A5D6FF;--1:#0A3069">"APP_MAX_BODY=x"</span><span style="--0:#E6EDF3;--1:#1F2328">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">out, err </span><span style="--0:#FF7B72;--1:#CA212D">:=</span><span style="--0:#E6EDF3;--1:#1F2328"> cmd.</span><span style="--0:#D2A8FF;--1:#7A4BD1">CombinedOutput</span><span style="--0:#E6EDF3;--1:#1F2328">()</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">if</span><span style="--0:#E6EDF3;--1:#1F2328"> ctx.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Err</span><span style="--0:#E6EDF3;--1:#1F2328">() </span><span style="--0:#FF7B72;--1:#CA212D">!=</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#79C0FF;--1:#0550AE">nil</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">t.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Fatalf</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"main no salió: </span><span style="--0:#FF7B72;--1:#CA212D">%v\n%s</span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#E6EDF3;--1:#1F2328">, err, out)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">var</span><span style="--0:#E6EDF3;--1:#1F2328"> exit </span><span style="--0:#FF7B72;--1:#CA212D">*</span><span style="--0:#FFA657;--1:#953800">exec</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">ExitError</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">if</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">!</span><span style="--0:#E6EDF3;--1:#1F2328">errors.</span><span style="--0:#D2A8FF;--1:#7A4BD1">As</span><span style="--0:#E6EDF3;--1:#1F2328">(err, </span><span style="--0:#FF7B72;--1:#CA212D">&amp;</span><span style="--0:#E6EDF3;--1:#1F2328">exit) </span><span style="--0:#FF7B72;--1:#CA212D">||</span><span style="--0:#E6EDF3;--1:#1F2328"> exit.</span><span style="--0:#D2A8FF;--1:#7A4BD1">ExitCode</span><span style="--0:#E6EDF3;--1:#1F2328">() </span><span style="--0:#FF7B72;--1:#CA212D">!=</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#79C0FF;--1:#0550AE">1</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">||</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">!</span><span style="--0:#E6EDF3;--1:#1F2328">bytes.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Contains</span><span style="--0:#E6EDF3;--1:#1F2328">(out, []</span><span style="--0:#FF7B72;--1:#CA212D">byte</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"netman: configuring the server"</span><span style="--0:#E6EDF3;--1:#1F2328">)) {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">t.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Errorf</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#FF7B72;--1:#CA212D">%v\n%s</span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#E6EDF3;--1:#1F2328">, err, out)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="func TestMain(m *testing.M) {  if os.Getenv(&quot;APP_RUN_MAIN&quot;) == &quot;1&quot; {    main() // no devuelve: netman.Run() sale del proceso  }  os.Exit(m.Run())}func TestStart(t *testing.T) {  // Si la aplicación arranca, sirve hasta que el plazo la mata.  ctx, cancel := context.WithTimeout(context.Background(), time.Minute)  defer cancel()  cmd := exec.CommandContext(ctx, os.Args[0], &quot;-test.run=^$&quot;)  // APP_MAX_BODY=x es un valor que NetmanConfig rechaza.  cmd.Env = append(os.Environ(), &quot;APP_RUN_MAIN=1&quot;, &quot;PORT=0&quot;, &quot;APP_MAX_BODY=x&quot;)  out, err := cmd.CombinedOutput()  if ctx.Err() != nil {    t.Fatalf(&quot;main no salió: %v\n%s&quot;, err, out)  }  var exit *exec.ExitError  if !errors.As(err, &amp;exit) || exit.ExitCode() != 1 || !bytes.Contains(out, []byte(&quot;netman: configuring the server&quot;)) {    t.Errorf(&quot;%v\n%s&quot;, err, out)  }}"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="errores">Errores</h2><a class="sl-anchor-link" href="#errores"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Errores»</span></a></div>
+<p>Un handler devuelve un <code dir="auto">*netman.Problem</code> para un error que el cliente debe
+ver. Se responde en RFC 9457, con <code dir="auto">Content-Type: application/problem+json</code> y
+<code dir="auto">X-Content-Type-Options: nosniff</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">{</span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#A5D6FF;--1:#0A3069">"about:blank"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span><span style="--0:#7EE787;--1:#116329">"title"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#A5D6FF;--1:#0A3069">"Not Found"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span><span style="--0:#7EE787;--1:#116329">"status"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#79C0FF;--1:#0550AE">404</span><span style="--0:#E6EDF3;--1:#1F2328">,</span><span style="--0:#7EE787;--1:#116329">"detail"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#A5D6FF;--1:#0A3069">"user 7 does not exist"</span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="{&quot;type&quot;:&quot;about:blank&quot;,&quot;title&quot;:&quot;Not Found&quot;,&quot;status&quot;:404,&quot;detail&quot;:&quot;user 7 does not exist&quot;}"><div></div></button></div></figure></div>
+<p>Cualquier otro error es un 500 sin detalles para el cliente, con el error en
+el log:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">{</span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#A5D6FF;--1:#0A3069">"about:blank"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span><span style="--0:#7EE787;--1:#116329">"title"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#A5D6FF;--1:#0A3069">"Internal Server Error"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span><span style="--0:#7EE787;--1:#116329">"status"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#79C0FF;--1:#0550AE">500</span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="{&quot;type&quot;:&quot;about:blank&quot;,&quot;title&quot;:&quot;Internal Server Error&quot;,&quot;status&quot;:500}"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="problem"><code dir="auto">Problem</code></h3><a class="sl-anchor-link" href="#problem"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Problem»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">type</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">Problem</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">struct</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">Status </span><span style="--0:#FF7B72;--1:#CA212D">int</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">Type   </span><span style="--0:#FF7B72;--1:#CA212D">string</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">Title  </span><span style="--0:#FF7B72;--1:#CA212D">string</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">Detail </span><span style="--0:#FF7B72;--1:#CA212D">string</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">Errors []</span><span style="--0:#FFA657;--1:#953800">InvalidParam</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">Cause  </span><span style="--0:#FF7B72;--1:#CA212D">error</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="type Problem struct {  Status int  Type   string  Title  string  Detail string  Errors []InvalidParam  Cause  error}"><div></div></button></div></figure></div>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>JSON</th>
+<th>Por defecto</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Status</code></td>
+<td><code dir="auto">status</code></td>
+<td>—</td>
+<td>el status HTTP, de 400 a 599; con cualquier otro, o sin él, la respuesta es un 500</td>
+</tr>
+<tr>
+<td><code dir="auto">Type</code></td>
+<td><code dir="auto">type</code></td>
+<td><code dir="auto">"about:blank"</code></td>
+<td>una URI que identifica la clase de problema</td>
+</tr>
+<tr>
+<td><code dir="auto">Title</code></td>
+<td><code dir="auto">title</code></td>
+<td>el texto del status (<code dir="auto">"Not Found"</code>)</td>
+<td>resumen corto de la clase de problema</td>
+</tr>
+<tr>
+<td><code dir="auto">Detail</code></td>
+<td><code dir="auto">detail</code></td>
+<td>se omite si está vacío</td>
+<td>qué pasó esta vez, para el cliente</td>
+</tr>
+<tr>
+<td><code dir="auto">Errors</code></td>
+<td><code dir="auto">errors</code></td>
+<td>se omite si está vacío</td>
+<td>las partes de la petición que no valen, para un 400 o un 422</td>
+</tr>
+<tr>
+<td><code dir="auto">Cause</code></td>
+<td>—</td>
+<td>—</td>
+<td>el error detrás del problema: va al log, nunca al cliente</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">(*Problem) Error() string</code></td>
+<td><code dir="auto">"404 Not Found: user 7 does not exist"</code>, con <code dir="auto">": " + causa</code> si hay <code dir="auto">Cause</code></td>
+</tr>
+<tr>
+<td><code dir="auto">(*Problem) Unwrap() error</code></td>
+<td>devuelve <code dir="auto">Cause</code>, para <code dir="auto">errors.Is</code> y <code dir="auto">errors.As</code></td>
+</tr>
+<tr>
+<td><code dir="auto">(*Problem) WithCause(cause error) *Problem</code></td>
+<td>una <strong>copia</strong> del problema con la causa</td>
+</tr>
+<tr>
+<td><code dir="auto">(Problem) MarshalJSON() ([]byte, error)</code></td>
+<td>el cuerpo de la respuesta; con receptor valor, para que un <code dir="auto">Problem</code> en un slice o un map se escriba igual, sin <code dir="auto">Cause</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="constructores">Constructores</h3><a class="sl-anchor-link" href="#constructores"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Constructores»</span></a></div>
+<p>Todos reciben <code dir="auto">format</code> y <code dir="auto">args</code>, como <code dir="auto">fmt.Sprintf</code>, para <code dir="auto">Detail</code>, y
+devuelven un <code dir="auto">*Problem</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">BadRequest(format, args...)</code></td>
+<td>400: la petición está mal formada</td>
+</tr>
+<tr>
+<td><code dir="auto">Unauthorized(format, args...)</code></td>
+<td>401: la petición no trae credenciales válidas</td>
+</tr>
+<tr>
+<td><code dir="auto">Forbidden(format, args...)</code></td>
+<td>403: las credenciales no permiten la petición</td>
+</tr>
+<tr>
+<td><code dir="auto">NotFound(format, args...)</code></td>
+<td>404: lo que nombra la petición no existe</td>
+</tr>
+<tr>
+<td><code dir="auto">Conflict(format, args...)</code></td>
+<td>409: choca con el estado actual, como un duplicado</td>
+</tr>
+<tr>
+<td><code dir="auto">Unprocessable(format, args...)</code></td>
+<td>422: bien formada, pero su contenido no vale, más allá de lo que revisan los tags <code dir="auto">validate</code></td>
+</tr>
+<tr>
+<td><code dir="auto">TooManyRequests(format, args...)</code></td>
+<td>429: el cliente mandó demasiadas peticiones</td>
+</tr>
+<tr>
+<td><code dir="auto">NewProblem(status, format, args...)</code></td>
+<td>el status que se le dé</td>
+</tr>
+</tbody>
+</table>
+<p>El tutorial usa los dos estilos: <code dir="auto">netman.Conflict(...)</code> con una causa, y un
+<code dir="auto">*netman.Problem</code> propio con <code dir="auto">Type</code> y <code dir="auto">Title</code>:</p>
+<div class="nm-tutorial-code" data-astro-cid-a7k3g6so><div class="expressive-code"><link rel="stylesheet" href="/netman/_astro/ec.vnlig.css"><script type="module" src="/netman/_astro/ec.0vx5m.js"></script><figure class="frame has-title not-content"><figcaption class="header"><span class="title">internal/tasks/api/problems.go</span></figcaption><pre data-language="go"><code><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">1</div></div><div class="code"><span style="--0:#FF7B72;--1:#CA212D">package</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">api</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">2</div></div><div class="code">
+</div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">3</div></div><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> (</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">4</div></div><div class="code"><span class="indent">  </span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#FFA657;--1:#953800">errors</span><span style="--0:#A5D6FF;--1:#0A3069">"</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">5</div></div><div class="code"><span class="indent">  </span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#FFA657;--1:#953800">net/http</span><span style="--0:#A5D6FF;--1:#0A3069">"</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">6</div></div><div class="code">
+</div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">7</div></div><div class="code"><span class="indent">  </span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#FFA657;--1:#953800">example.com/tareas/internal/tasks/domain</span><span style="--0:#A5D6FF;--1:#0A3069">"</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">8</div></div><div class="code">
+</div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">9</div></div><div class="code"><span class="indent">  </span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#FFA657;--1:#953800">github.com/keltam-labs/netman</span><span style="--0:#A5D6FF;--1:#0A3069">"</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">10</div></div><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">)</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">11</div></div><div class="code">
+</div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">12</div></div><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">problem</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">err</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">error</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FF7B72;--1:#CA212D">error</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">13</div></div><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">var</span><span style="--0:#E6EDF3;--1:#1F2328"> missing </span><span style="--0:#FF7B72;--1:#CA212D">*</span><span style="--0:#FFA657;--1:#953800">domain</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">TaskNotFoundError</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">14</div></div><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">var</span><span style="--0:#E6EDF3;--1:#1F2328"> pending </span><span style="--0:#FF7B72;--1:#CA212D">*</span><span style="--0:#FFA657;--1:#953800">domain</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">TaskNotDoneError</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">15</div></div><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">var</span><span style="--0:#E6EDF3;--1:#1F2328"> taken </span><span style="--0:#FF7B72;--1:#CA212D">*</span><span style="--0:#FFA657;--1:#953800">domain</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">TitleTakenError</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">16</div></div><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">switch</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">17</div></div><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">case</span><span style="--0:#E6EDF3;--1:#1F2328"> errors.</span><span style="--0:#D2A8FF;--1:#7A4BD1">As</span><span style="--0:#E6EDF3;--1:#1F2328">(err, </span><span style="--0:#FF7B72;--1:#CA212D">&#x26;</span><span style="--0:#E6EDF3;--1:#1F2328">missing):</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">18</div></div><div class="code"><span class="indent">    </span><span style="--0:#FF7B72;--1:#CA212D">return</span><span style="--0:#E6EDF3;--1:#1F2328"> netman.</span><span style="--0:#D2A8FF;--1:#7A4BD1">NotFound</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#FF7B72;--1:#CA212D">%s</span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#E6EDF3;--1:#1F2328">, missing)</span></div></div><div class="ec-line highlight mark"><div class="gutter"><div class="ln" aria-hidden="true">19</div></div><div class="code"><span class="indent">  </span><span style="--0:#ff8a83;--1:#981922">case</span><span style="--0:#E6EDF3;--1:#1F2328"> errors.</span><span style="--0:#D2A8FF;--1:#5c389d">As</span><span style="--0:#E6EDF3;--1:#1F2328">(err, </span><span style="--0:#ff8a83;--1:#981922">&#x26;</span><span style="--0:#E6EDF3;--1:#1F2328">pending):</span></div></div><div class="ec-line highlight mark"><div class="gutter"><div class="ln" aria-hidden="true">20</div></div><div class="code"><span class="indent">    </span><span style="--0:#ff8a83;--1:#981922">return</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#ff8a83;--1:#981922">&#x26;</span><span style="--0:#FFA657;--1:#873300">netman</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#873300">Problem</span><span style="--0:#E6EDF3;--1:#1F2328">{</span></div></div><div class="ec-line highlight mark"><div class="gutter"><div class="ln" aria-hidden="true">21</div></div><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">      </span></span><span style="--0:#E6EDF3;--1:#1F2328">Status: http.StatusConflict,</span></div></div><div class="ec-line highlight mark"><div class="gutter"><div class="ln" aria-hidden="true">22</div></div><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">      </span></span><span style="--0:#E6EDF3;--1:#1F2328">Type:   </span><span style="--0:#A5D6FF;--1:#0A3069">"https://example.com/problems/task-not-done"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line highlight mark"><div class="gutter"><div class="ln" aria-hidden="true">23</div></div><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">      </span></span><span style="--0:#E6EDF3;--1:#1F2328">Title:  </span><span style="--0:#A5D6FF;--1:#0A3069">"Task not done"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line highlight mark"><div class="gutter"><div class="ln" aria-hidden="true">24</div></div><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">      </span></span><span style="--0:#E6EDF3;--1:#1F2328">Detail: pending.</span><span style="--0:#D2A8FF;--1:#5c389d">Error</span><span style="--0:#E6EDF3;--1:#1F2328">(),</span></div></div><div class="ec-line highlight mark"><div class="gutter"><div class="ln" aria-hidden="true">25</div></div><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div><div class="ec-line highlight mark"><div class="gutter"><div class="ln" aria-hidden="true">26</div></div><div class="code"><span class="indent">  </span><span style="--0:#ff8a83;--1:#981922">case</span><span style="--0:#E6EDF3;--1:#1F2328"> errors.</span><span style="--0:#D2A8FF;--1:#5c389d">As</span><span style="--0:#E6EDF3;--1:#1F2328">(err, </span><span style="--0:#ff8a83;--1:#981922">&#x26;</span><span style="--0:#E6EDF3;--1:#1F2328">taken):</span></div></div><div class="ec-line highlight mark"><div class="gutter"><div class="ln" aria-hidden="true">27</div></div><div class="code"><span class="indent">    </span><span style="--0:#ff8a83;--1:#981922">return</span><span style="--0:#E6EDF3;--1:#1F2328"> netman.</span><span style="--0:#D2A8FF;--1:#5c389d">Conflict</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"a task titled </span><span style="--0:#ff8a83;--1:#981922">%q</span><span style="--0:#A5D6FF;--1:#0A3069"> already exists"</span><span style="--0:#E6EDF3;--1:#1F2328">, taken.Title).</span><span style="--0:#D2A8FF;--1:#5c389d">WithCause</span><span style="--0:#E6EDF3;--1:#1F2328">(err)</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">28</div></div><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">default</span><span style="--0:#E6EDF3;--1:#1F2328">:</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">29</div></div><div class="code"><span class="indent">    </span><span style="--0:#FF7B72;--1:#CA212D">return</span><span style="--0:#E6EDF3;--1:#1F2328"> err</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">30</div></div><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div><div class="ec-line"><div class="gutter"><div class="ln" aria-hidden="true">31</div></div><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="package apiimport (  &#x22;errors&#x22;  &#x22;net/http&#x22;  &#x22;example.com/tareas/internal/tasks/domain&#x22;  &#x22;github.com/keltam-labs/netman&#x22;)func problem(err error) error {  var missing *domain.TaskNotFoundError  var pending *domain.TaskNotDoneError  var taken *domain.TitleTakenError  switch {  case errors.As(err, &#x26;missing):    return netman.NotFound(&#x22;%s&#x22;, missing)  case errors.As(err, &#x26;pending):    return &#x26;netman.Problem{      Status: http.StatusConflict,      Type:   &#x22;https://example.com/problems/task-not-done&#x22;,      Title:  &#x22;Task not done&#x22;,      Detail: pending.Error(),    }  case errors.As(err, &#x26;taken):    return netman.Conflict(&#x22;a task titled %q already exists&#x22;, taken.Title).WithCause(err)  default:    return err  }}"><div></div></button></div></figure></div></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="la-causa-y-el-log">La causa y el log</h3><a class="sl-anchor-link" href="#la-causa-y-el-log"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «La causa y el log»</span></a></div>
+<ul>
+<li>La causa queda en la línea de log de la petición, en el atributo <code dir="auto">err</code>.</li>
+<li>Un 4xx con causa sigue en nivel <code dir="auto">INFO</code>, y de su error el log toma hasta
+1 KiB, porque puede citar lo que mandó el cliente.</li>
+<li>Un 5xx, o cualquier error que no es un <code dir="auto">*Problem</code>, va en nivel <code dir="auto">ERROR</code>, con
+el error completo.</li>
+</ul>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">2026/12/06 10:44:35 INFO request method=POST path=/tasks status=409 duration=402.333µs bytes=113 id=ac28e7a161986c117a8c37aad8e2b005 err="409 Conflict: a task titled \"Comprar café\" already exists: task 3 has title \"Comprar café\": title taken"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="2026/12/06 10:44:35 INFO request method=POST path=/tasks status=409 duration=402.333µs bytes=113 id=ac28e7a161986c117a8c37aad8e2b005 err=&quot;409 Conflict: a task titled \&quot;Comprar café\&quot; already exists: task 3 has title \&quot;Comprar café\&quot;: title taken&quot;"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="invalidparam"><code dir="auto">InvalidParam</code></h3><a class="sl-anchor-link" href="#invalidparam"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «InvalidParam»</span></a></div>
+<p>Una parte de la petición que no vale: un campo del cuerpo JSON, en
+<code dir="auto">Pointer</code>, o un parámetro de path, query, cabeceras o cookies, llamado
+<code dir="auto">Name</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>JSON</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">In</code></td>
+<td><code dir="auto">in</code></td>
+<td><code dir="auto">"body"</code>, <code dir="auto">"path"</code>, <code dir="auto">"query"</code>, <code dir="auto">"header"</code> o <code dir="auto">"cookie"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">Name</code></td>
+<td><code dir="auto">name</code> (opcional)</td>
+<td>el nombre del parámetro</td>
+</tr>
+<tr>
+<td><code dir="auto">Pointer</code></td>
+<td><code dir="auto">pointer</code> (opcional)</td>
+<td>en el cuerpo, un JSON Pointer: <code dir="auto">"#/items/2/sku"</code>, o <code dir="auto">"#"</code> para el cuerpo entero</td>
+</tr>
+<tr>
+<td><code dir="auto">Rule</code></td>
+<td><code dir="auto">rule</code> (opcional)</td>
+<td>la regla de tagman que falló</td>
+</tr>
+<tr>
+<td><code dir="auto">Params</code></td>
+<td><code dir="auto">params</code> (opcional)</td>
+<td>los parámetros de la regla</td>
+</tr>
+<tr>
+<td><code dir="auto">Detail</code></td>
+<td><code dir="auto">detail</code></td>
+<td>qué está mal</td>
+</tr>
+</tbody>
+</table>
+<p>El <code dir="auto">Pointer</code> es exacto para un valor que no pasa su validación. Para uno que
+no se puede leer es el que da <code dir="auto">encoding/json</code>, sin índices de arreglo ni
+claves de map (<code dir="auto">"#/items/sku"</code>), y para un campo que la petición no acepta,
+solo su nombre (<code dir="auto">"#/sku"</code>).</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="servidor">Servidor</h2><a class="sl-anchor-link" href="#servidor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Servidor»</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="config"><code dir="auto">Config</code></h3><a class="sl-anchor-link" href="#config"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Config»</span></a></div>
+<p>El valor cero de <code dir="auto">Config</code> sirve en <code dir="auto">:8080</code>, o en el puerto de <code dir="auto">$PORT</code>, con
+estos valores por defecto. En el límite y en los timeouts, <strong>0 es el valor por
+defecto y un negativo es ninguno</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Con 0 o vacío</th>
+<th>Con un negativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Addr</code></td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">":$PORT"</code>, o <code dir="auto">":8080"</code> sin <code dir="auto">$PORT</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">MaxBodyBytes</code></td>
+<td><code dir="auto">int64</code></td>
+<td>1 MiB; uno mayor es un 413</td>
+<td>sin límite</td>
+</tr>
+<tr>
+<td><code dir="auto">ReadHeaderTimeout</code></td>
+<td><code dir="auto">time.Duration</code></td>
+<td>5 s</td>
+<td>sin timeout</td>
+</tr>
+<tr>
+<td><code dir="auto">ReadTimeout</code></td>
+<td><code dir="auto">time.Duration</code></td>
+<td>30 s</td>
+<td>sin timeout</td>
+</tr>
+<tr>
+<td><code dir="auto">WriteTimeout</code></td>
+<td><code dir="auto">time.Duration</code></td>
+<td>30 s</td>
+<td>sin timeout</td>
+</tr>
+<tr>
+<td><code dir="auto">IdleTimeout</code></td>
+<td><code dir="auto">time.Duration</code></td>
+<td>2 min</td>
+<td>sin timeout</td>
+</tr>
+<tr>
+<td><code dir="auto">ShutdownTimeout</code></td>
+<td><code dir="auto">time.Duration</code></td>
+<td>10 s: lo que espera a las peticiones en curso al apagarse</td>
+<td>espera sin plazo</td>
+</tr>
+<tr>
+<td><code dir="auto">Logger</code></td>
+<td><code dir="auto">*slog.Logger</code></td>
+<td><code dir="auto">slog.Default()</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">Middlewares</code></td>
+<td><code dir="auto">[]Middleware</code></td>
+<td>ninguno</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code dir="auto">Middlewares</code> envuelve todas las rutas, el primero por fuera, dentro del
+request ID, del log y del recover de <code dir="auto">Handler</code>, y por fuera de los
+middlewares de cada controller y de cada ruta.</li>
+<li>Con <code dir="auto">netman dev</code>, el servidor atiende en el socket heredado y <code dir="auto">Addr</code> no se
+usa.</li>
+</ul>
+<p>La app declara <code dir="auto">NetmanConfig</code> en <code dir="auto">cmd/server/config.go</code>. Los campos que
+omite conservan su valor por defecto.</p>
+<p>Consulta <a href="/netman/docs/guias/configuracion/#netmanconfig">el ejemplo de configuración</a>
+en <code dir="auto">cmd/server/config.go</code>.</p>
+<p>Más en <a href="/netman/docs/guias/configuracion/">Servidor y NetmanConfig</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="handler"><code dir="auto">Handler</code></h3><a class="sl-anchor-link" href="#handler"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Handler»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">Handler</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">cfg</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">Config</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FFA657;--1:#953800">h</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="func Handler(cfg Config, h http.Handler) http.Handler"><div></div></button></div></figure></div>
+<p>Envuelve <code dir="auto">h</code> con lo que atraviesa cada petición de netman, del más externo al
+más interno:</p>
+<ol>
+<li>el request ID (<code dir="auto">X-Request-ID</code> en la respuesta);</li>
+<li>la línea de log de la petición;</li>
+<li>el recover de un panic, que responde un 500;</li>
+<li>el límite del cuerpo (<code dir="auto">MaxBodyBytes</code>);</li>
+<li><code dir="auto">cfg.Middlewares</code>.</li>
+</ol>
+<p><code dir="auto">Serve</code> lo aplica. Está exportado para las pruebas y para otros servidores:
+<code dir="auto">netman.Handler(netman.Config{}, netmanHandler())</code>. El tutorial lo usa para
+ver las cabeceras de los middlewares:</p>
+<p>Consulta <a href="/netman/docs/guias/pruebas/#cabeceras-netmanhandler-y-httptest">la prueba de cabeceras</a>
+en <code dir="auto">cmd/server</code>.</p>
+<p>Si el panic llega con la respuesta ya empezada, no puede ser un 500: el log lo
+registra como <code dir="auto">ERROR</code> con el status que se mandó, y <code dir="auto">Handler</code> hace panic con
+<code dir="auto">http.ErrAbortHandler</code>, así que el servidor corta la conexión, para que el
+cliente no tome por completa una respuesta a medias.</p>
+<p>El <code dir="auto">http.ResponseWriter</code> que reciben los middlewares y los handlers
+implementa <code dir="auto">http.Flusher</code> y <code dir="auto">FlushError</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="la-línea-de-log">La línea de log</h3><a class="sl-anchor-link" href="#la-línea-de-log"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «La línea de log»</span></a></div>
+<p>Una por petición, con el mensaje <code dir="auto">request</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Qué trae</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">method</code>, <code dir="auto">path</code></td>
+<td>el método y el path</td>
+</tr>
+<tr>
+<td><code dir="auto">status</code></td>
+<td>el status de la respuesta</td>
+</tr>
+<tr>
+<td><code dir="auto">duration</code></td>
+<td>lo que tardó</td>
+</tr>
+<tr>
+<td><code dir="auto">bytes</code></td>
+<td>los bytes del cuerpo de la respuesta</td>
+</tr>
+<tr>
+<td><code dir="auto">id</code></td>
+<td>el request ID</td>
+</tr>
+<tr>
+<td><code dir="auto">err</code></td>
+<td>el error de un 5xx, o la causa de un problema; solo si hay</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">INFO</code></td>
+<td>toda petición, también un 4xx con causa</td>
+</tr>
+<tr>
+<td><code dir="auto">ERROR</code></td>
+<td>un 5xx: un error que no es un <code dir="auto">*Problem</code>, un <code dir="auto">Problem</code> de 5xx o con un status fuera de 400–599, un panic</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="requestid"><code dir="auto">RequestID</code></h3><a class="sl-anchor-link" href="#requestid"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «RequestID»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">RequestID</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">ctx</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">context</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Context</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FF7B72;--1:#CA212D">string</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="func RequestID(ctx context.Context) string"><div></div></button></div></figure></div>
+<p>Devuelve el ID de la petición de <code dir="auto">ctx</code>. Es el <code dir="auto">X-Request-ID</code> que mandó el
+cliente si es seguro (hasta 128 bytes, de ASCII visible y sin espacios), o
+uno nuevo, de 16 bytes aleatorios en hexadecimal. La respuesta lo lleva en la
+misma cabecera. Es <code dir="auto">""</code> fuera de una petición que pasó por <code dir="auto">Handler</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="serve"><code dir="auto">Serve</code></h3><a class="sl-anchor-link" href="#serve"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Serve»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">Serve</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">ctx</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">context</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Context</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FFA657;--1:#953800">cfg</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">Config</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FFA657;--1:#953800">h</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FF7B72;--1:#CA212D">error</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="func Serve(ctx context.Context, cfg Config, h http.Handler) error"><div></div></button></div></figure></div>
+<p>Escucha en <code dir="auto">cfg.Addr</code>, o en el socket de <code dir="auto">netman dev</code>, y sirve <code dir="auto">h</code>
+envuelto por <code dir="auto">Handler</code> hasta que <code dir="auto">ctx</code> termina. Entonces deja de aceptar
+peticiones y espera hasta <code dir="auto">cfg.ShutdownTimeout</code> a las que están en curso:
+devuelve un error si no terminaron. Para servir sin salir del proceso (en otro programa, o con código
+que tiene que correr después del apagado), <code dir="auto">Serve</code> recibe el router
+generado: <code dir="auto">netman.Serve(ctx, cfg, netmanHandler())</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="guards-y-middlewares">Guards y middlewares</h2><a class="sl-anchor-link" href="#guards-y-middlewares"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Guards y middlewares»</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="guard"><code dir="auto">Guard</code></h3><a class="sl-anchor-link" href="#guard"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Guard»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">type</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">Guard</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">interface</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D2A8FF;--1:#7A4BD1">Allow</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">ctx</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">context</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Context</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FFA657;--1:#953800">r</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">*</span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Request</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FF7B72;--1:#CA212D">error</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="type Guard interface {  Allow(ctx context.Context, r *http.Request) error}"><div></div></button></div></figure></div>
+<p>Decide si una petición llega al handler. Se usa con <code dir="auto">//netman:use</code>; netman lo
+construye como módulo de newman, así que puede depender de services. Corre
+dentro del scope de la petición, antes de leer <code dir="auto">In</code>. <code dir="auto">Allow</code> devuelve <code dir="auto">nil</code>
+para dejar pasar, o el error con el que responder, normalmente
+<code dir="auto">Unauthorized</code> o <code dir="auto">Forbidden</code>.</p>
+<p>Consulta los ejemplos en <a href="/netman/docs/guias/guards-middlewares/">Guards y middlewares</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="wrapper"><code dir="auto">Wrapper</code></h3><a class="sl-anchor-link" href="#wrapper"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Wrapper»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">type</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">Wrapper</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">interface</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D2A8FF;--1:#7A4BD1">Wrap</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">next</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="type Wrapper interface {  Wrap(next http.Handler) http.Handler}"><div></div></button></div></figure></div>
+<p>Un middleware que es un módulo de newman, así que puede depender de
+services. netman lo construye una sola vez, al armar el router: tiene que ser
+singleton (<a href="/netman/docs/reglas/diagnosticos/#nt303">NT303</a>). <code dir="auto">Wrap</code> corre una
+vez por ruta, y el handler que devuelve, en cada petición. En
+<code dir="auto">Config.Middlewares</code> entra como su método: <code dir="auto">m.Wrap</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="middleware"><code dir="auto">Middleware</code></h3><a class="sl-anchor-link" href="#middleware"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Middleware»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">type</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">Middleware</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="type Middleware func(http.Handler) http.Handler"><div></div></button></div></figure></div>
+<p>Envuelve un handler: corre código antes y después de las peticiones que le
+llegan, o las responde él. Una función o variable de este tipo va en
+<code dir="auto">//netman:use</code>, como un <code dir="auto">Wrapper</code>, y en <code dir="auto">Config.Middlewares</code>. Así sirve
+cualquier middleware estándar de Go.</p>
+<p>Consulta los ejemplos en <a href="/netman/docs/guias/guards-middlewares/">Guards y middlewares</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="writeerror"><code dir="auto">WriteError</code></h3><a class="sl-anchor-link" href="#writeerror"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «WriteError»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">WriteError</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">w</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">ResponseWriter</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FFA657;--1:#953800">r</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">*</span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Request</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FFA657;--1:#953800">err</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">error</span><span style="--0:#E6EDF3;--1:#1F2328">)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="func WriteError(w http.ResponseWriter, r *http.Request, err error)"><div></div></button></div></figure></div>
+<p>Escribe <code dir="auto">err</code> como un problema: un <code dir="auto">*Problem</code> con su status, y cualquier otro
+error, o un <code dir="auto">Problem</code> con un status fuera de 400–599, como un 500 sin
+detalles. Registra el error en el log como se explica en
+<a href="#la-causa-y-el-log">La causa y el log</a>. Lo llama el código generado, y sirve
+para que un middleware responda con un problema propio:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">// RequireAccept responde 406 a quien pide HTML.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">RequireAccept</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">next</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#FF7B72;--1:#CA212D">return</span><span style="--0:#E6EDF3;--1:#1F2328"> http.</span><span style="--0:#D2A8FF;--1:#7A4BD1">HandlerFunc</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">w</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">ResponseWriter</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FFA657;--1:#953800">r</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">*</span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Request</span><span style="--0:#E6EDF3;--1:#1F2328">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF7B72;--1:#CA212D">if</span><span style="--0:#E6EDF3;--1:#1F2328"> r.Header.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Get</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#A5D6FF;--1:#0A3069">"Accept"</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FF7B72;--1:#CA212D">==</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#A5D6FF;--1:#0A3069">"text/html"</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">      </span></span><span style="--0:#E6EDF3;--1:#1F2328">netman.</span><span style="--0:#D2A8FF;--1:#7A4BD1">WriteError</span><span style="--0:#E6EDF3;--1:#1F2328">(w, r, </span><span style="--0:#FF7B72;--1:#CA212D">&amp;</span><span style="--0:#FFA657;--1:#953800">netman</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Problem</span><span style="--0:#E6EDF3;--1:#1F2328">{</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">        </span></span><span style="--0:#E6EDF3;--1:#1F2328">Status: http.StatusNotAcceptable,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">        </span></span><span style="--0:#E6EDF3;--1:#1F2328">Detail: </span><span style="--0:#A5D6FF;--1:#0A3069">"this API answers JSON"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">      </span></span><span style="--0:#E6EDF3;--1:#1F2328">})</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#FF7B72;--1:#CA212D">return</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">next.</span><span style="--0:#D2A8FF;--1:#7A4BD1">ServeHTTP</span><span style="--0:#E6EDF3;--1:#1F2328">(w, r)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">})</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="// RequireAccept responde 406 a quien pide HTML.func RequireAccept(next http.Handler) http.Handler {  return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {    if r.Header.Get(&quot;Accept&quot;) == &quot;text/html&quot; {      netman.WriteError(w, r, &amp;netman.Problem{        Status: http.StatusNotAcceptable,        Detail: &quot;this API answers JSON&quot;,      })      return    }    next.ServeHTTP(w, r)  })}"><div></div></button></div></figure></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">{</span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#A5D6FF;--1:#0A3069">"about:blank"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span><span style="--0:#7EE787;--1:#116329">"title"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#A5D6FF;--1:#0A3069">"Not Acceptable"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span><span style="--0:#7EE787;--1:#116329">"status"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#79C0FF;--1:#0550AE">406</span><span style="--0:#E6EDF3;--1:#1F2328">,</span><span style="--0:#7EE787;--1:#116329">"detail"</span><span style="--0:#E6EDF3;--1:#1F2328">:</span><span style="--0:#A5D6FF;--1:#0A3069">"this API answers JSON"</span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="{&quot;type&quot;:&quot;about:blank&quot;,&quot;title&quot;:&quot;Not Acceptable&quot;,&quot;status&quot;:406,&quot;detail&quot;:&quot;this API answers JSON&quot;}"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="writejson"><code dir="auto">WriteJSON</code></h3><a class="sl-anchor-link" href="#writejson"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «WriteJSON»</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">WriteJSON</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">w</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">ResponseWriter</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FFA657;--1:#953800">status</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">int</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FFA657;--1:#953800">v</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">any</span><span style="--0:#E6EDF3;--1:#1F2328">) </span><span style="--0:#FF7B72;--1:#CA212D">error</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="func WriteJSON(w http.ResponseWriter, status int, v any) error"><div></div></button></div></figure></div>
+<p>Escribe <code dir="auto">v</code> como el cuerpo JSON de una respuesta con <code dir="auto">status</code> y
+<code dir="auto">Content-Type: application/json</code>. Devuelve el error de codificar <code dir="auto">v</code>, antes de
+escribir nada, o el de escribir la respuesta, después de mandar el status.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="el-socket-de-netman-dev">El socket de <code dir="auto">netman dev</code></h2><a class="sl-anchor-link" href="#el-socket-de-netman-dev"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «El socket de netman dev»</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Valor</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ListenerEnv</code></td>
+<td><code dir="auto">"NETMAN_LISTENER_FD"</code></td>
+<td>el número de un descriptor abierto: el socket que <code dir="auto">netman dev</code> pasa a la app</td>
+</tr>
+<tr>
+<td><code dir="auto">ParentEnv</code></td>
+<td><code dir="auto">"NETMAN_PARENT_FD"</code></td>
+<td>el número de un descriptor abierto: el extremo de lectura de un pipe que <code dir="auto">netman dev</code> mantiene abierto y en el que nunca escribe</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Con <code dir="auto">NETMAN_LISTENER_FD</code>, <code dir="auto">Serve</code> atiende en ese socket en lugar de
+<code dir="auto">cfg.Addr</code>, para que las peticiones esperen mientras el proceso se
+reinicia. La primera llamada a <code dir="auto">Serve</code> toma el socket, cierra ese
+descriptor y borra la variable, para que los procesos que arranca la app no
+la vean: una llamada posterior escucha en su <code dir="auto">cfg.Addr</code>.</li>
+<li>Con <code dir="auto">NETMAN_PARENT_FD</code>, <code dir="auto">Serve</code> se apaga, como si su contexto terminara,
+cuando el pipe se cierra: cuando <code dir="auto">netman dev</code> termina, también si lo matan
+sin que pueda detener la app. Así la app no se queda con el socket.</li>
+<li>Un valor que no es un descriptor (un número menor que 3, o no un número) es
+un error de <code dir="auto">Serve</code>.</li>
+</ul>
+<p>Las pone <code dir="auto">netman dev</code>: no hace falta ponerlas a mano. Ver
+<a href="/netman/docs/referencia/dev/#el-socket-y-el-apagado">netman dev</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="api-del-código-generado">API del código generado</h2><a class="sl-anchor-link" href="#api-del-código-generado"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «API del código generado»</span></a></div>
+<p>Estos exportados son parte de la API pública. El código generado y el runtime
+usan la misma versión del módulo. Al actualizar netman, vuelve a generar con
+<code dir="auto">go generate ./...</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th>Firma</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Param</code></td>
+<td><code dir="auto">struct{ Field, In, Name string }</code></td>
+<td>Identifica el campo como lo nombra tagman en su ruta de validación (<code dir="auto">Field</code>), su origen (<code dir="auto">In</code>) y el nombre del parámetro HTTP (<code dir="auto">Name</code>).</td>
+</tr>
+<tr>
+<td><code dir="auto">Invalid</code></td>
+<td><code dir="auto">func(err error, params []Param) error</code></td>
+<td>Convierte un error de validación de tagman en un problema 422 con un <code dir="auto">InvalidParam</code> por infracción. Devuelve los demás errores tal cual.</td>
+</tr>
+<tr>
+<td><code dir="auto">BadParam</code></td>
+<td><code dir="auto">func(in, name, want string) *Problem</code></td>
+<td>Crea un problema 400 para un parámetro inválido, con su origen, nombre y el requisito que incumplió.</td>
+</tr>
+<tr>
+<td><code dir="auto">DecodeJSON</code></td>
+<td><code dir="auto">func(r *http.Request, v any) error</code></td>
+<td>Lee un solo valor JSON en <code dir="auto">v</code>, con las comprobaciones de la tabla siguiente.</td>
+</tr>
+<tr>
+<td><code dir="auto">Respond</code></td>
+<td><code dir="auto">func(w http.ResponseWriter, r *http.Request, status int, v any)</code></td>
+<td>Escribe una respuesta JSON con el status dado. Si falla la codificación, responde 500 mediante <code dir="auto">WriteError</code>. Si falla la escritura, registra el error en el log de la petición sin cambiar el nivel de la línea.</td>
+</tr>
+<tr>
+<td><a href="#writeerror"><code dir="auto">WriteError</code></a></td>
+<td><code dir="auto">func(w http.ResponseWriter, r *http.Request, err error)</code></td>
+<td>Escribe una respuesta Problem Details. Usa el status de un <code dir="auto">*Problem</code> válido o responde 500 sin detalles.</td>
+</tr>
+<tr>
+<td><code dir="auto">Register</code></td>
+<td><code dir="auto">func(app App)</code></td>
+<td>Registra la aplicación que sirve <code dir="auto">Run</code>. Hace panic si se repite el registro o falta una función obligatoria.</td>
+</tr>
+<tr>
+<td><code dir="auto">RegisterMCP</code></td>
+<td><code dir="auto">func(app App)</code></td>
+<td>Registra la aplicación que sirve <code dir="auto">RunMCP</code>. Aplica las mismas comprobaciones que <code dir="auto">Register</code> y requiere <code dir="auto">Compose</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">type</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">App</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FF7B72;--1:#CA212D">struct</span><span style="--0:#E6EDF3;--1:#1F2328"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">Start   </span><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328">() </span><span style="--0:#FF7B72;--1:#CA212D">error</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">Close   </span><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328">() </span><span style="--0:#FF7B72;--1:#CA212D">error</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">Config  </span><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328">() (</span><span style="--0:#FFA657;--1:#953800">Config</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FF7B72;--1:#CA212D">error</span><span style="--0:#E6EDF3;--1:#1F2328">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">Router  </span><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328">() (</span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FF7B72;--1:#CA212D">error</span><span style="--0:#E6EDF3;--1:#1F2328">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">Compose </span><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328">(</span><span style="--0:#FFA657;--1:#953800">api</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span><span style="--0:#E6EDF3;--1:#1F2328">) (</span><span style="--0:#FFA657;--1:#953800">http</span><span style="--0:#E6EDF3;--1:#1F2328">.</span><span style="--0:#FFA657;--1:#953800">Handler</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#FF7B72;--1:#CA212D">error</span><span style="--0:#E6EDF3;--1:#1F2328">)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="type App struct {    Start   func() error    Close   func() error    Config  func() (Config, error)    Router  func() (http.Handler, error)    Compose func(api http.Handler) (http.Handler, error)}"><div></div></button></div></figure></div>
+<p><code dir="auto">App</code> define las funciones que ejecutan <code dir="auto">Run</code> y <code dir="auto">RunMCP</code>. Llaman a <code dir="auto">Start</code>,
+<code dir="auto">Config</code> y <code dir="auto">Router</code> en ese orden. Si hay un <code dir="auto">Compose</code>, lo llaman con el
+handler de la API ya envuelto por <code dir="auto">Handler</code> y sirven el handler resultante.
+Llaman a <code dir="auto">Close</code> al apagar y también si falla cualquiera de los pasos de
+arranque. El código generado hace el registro en un <code dir="auto">init</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="errores-al-leer-un-cuerpo-json">Errores al leer un cuerpo JSON</h3><a class="sl-anchor-link" href="#errores-al-leer-un-cuerpo-json"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Errores al leer un cuerpo JSON»</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Content-Type</code> que no es <code dir="auto">application/json</code> ni termina en <code dir="auto">+json</code></td>
+<td>415: <code dir="auto">the body must be JSON, with Content-Type application/json</code></td>
+</tr>
+<tr>
+<td>sin <code dir="auto">Content-Type</code></td>
+<td>se lee como JSON</td>
+</tr>
+<tr>
+<td>un cuerpo mayor que <code dir="auto">MaxBodyBytes</code></td>
+<td>413</td>
+</tr>
+<tr>
+<td>JSON mal formado</td>
+<td>400</td>
+</tr>
+<tr>
+<td>más de un valor</td>
+<td>400: <code dir="auto">the body must hold one JSON value</code></td>
+</tr>
+<tr>
+<td>un campo que <code dir="auto">v</code> no tiene</td>
+<td>400, con el nombre del campo en <code dir="auto">pointer</code></td>
+</tr>
+<tr>
+<td>un valor del tipo equivocado</td>
+<td>400, con su <code dir="auto">pointer</code></td>
+</tr>
+<tr>
+<td>un valor que su tipo no sabe leer (su <code dir="auto">UnmarshalJSON</code> o <code dir="auto">UnmarshalText</code> falla)</td>
+<td>400</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="ver-también">Ver también</h2><a class="sl-anchor-link" href="#ver-también"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Ver también»</span></a></div>
+<div class="card-grid" data-astro-cid-7qmvx3iy><div class="sl-link-card" data-astro-cid-zaaezwya><span class="sl-flex stack" data-astro-cid-zaaezwya><a href="/netman/docs/guias/errores/" data-astro-cid-zaaezwya><span class="title" data-astro-cid-zaaezwya>Errores</span></a><span class="description" data-astro-cid-zaaezwya>Problem, WithCause y los 500 sin detalles, a fondo.</span></span><svg class="icon rtl:flip" data-astro-cid-zaaezwya="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.333em;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg></div><div class="sl-link-card" data-astro-cid-zaaezwya><span class="sl-flex stack" data-astro-cid-zaaezwya><a href="/netman/docs/guias/guards-middlewares/" data-astro-cid-zaaezwya><span class="title" data-astro-cid-zaaezwya>Guards y middlewares</span></a><span class="description" data-astro-cid-zaaezwya>Guard, Wrapper y Middleware con //netman:use.</span></span><svg class="icon rtl:flip" data-astro-cid-zaaezwya="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.333em;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg></div><div class="sl-link-card" data-astro-cid-zaaezwya><span class="sl-flex stack" data-astro-cid-zaaezwya><a href="/netman/docs/guias/configuracion/" data-astro-cid-zaaezwya><span class="title" data-astro-cid-zaaezwya>Configuración</span></a><span class="description" data-astro-cid-zaaezwya>NetmanConfig y los valores de Config.</span></span><svg class="icon rtl:flip" data-astro-cid-zaaezwya="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.333em;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg></div><div class="sl-link-card" data-astro-cid-zaaezwya><span class="sl-flex stack" data-astro-cid-zaaezwya><a href="/netman/docs/tutorial/06-errores/" data-astro-cid-zaaezwya><span class="title" data-astro-cid-zaaezwya>Tutorial: errores</span></a><span class="description" data-astro-cid-zaaezwya>netman.NotFound, Conflict y un Problem propio en la app de tareas.</span></span><svg class="icon rtl:flip" data-astro-cid-zaaezwya="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.333em;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg></div></div></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/netman/docs/guias/proyecto-existente/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Página anterior<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>En un módulo que ya existe</span></span></a><a href="/netman/docs/referencia/gen/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Siguiente página<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>gen como librería</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

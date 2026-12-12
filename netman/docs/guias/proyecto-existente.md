@@ -1,0 +1,166 @@
+# En un módulo que ya existe
+
+Agregar netman a un módulo de Go sin netman init: go get -tool, newman.yaml, main con netman.Run() y el primer go generate.
+
+En esta guía agregas netman a un módulo de Go que ya tiene código, sin `netman init`. Al terminar tendrás las mismas piezas que deja `netman init`: el generador declarado en `go.mod`, `newman.yaml`, el paquete de `main` con `func main() { netman.Run() }`, y el código generado.
+
+## Por qué a mano
+
+`netman init` comprueba sus destinos y rechaza una entrada existente. Puedes integrar netman en tu módulo y conservar la organización que ya tiene. Para una aplicación nueva, consulta el árbol de [Estructura](https://docs.keltam.com/netman/docs/guias/estructura/).
+
+## Antes de instalar
+
+Con la suscripción recibes acceso de lectura al repositorio privado `github.com/keltam-labs/netman`. Configura Go antes de descargar el módulo:
+
+```sh
+go env -w GOPRIVATE=github.com/keltam-labs/netman
+```
+
+Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/keltam-labs/*'`. Si ya tienes otros patrones en `GOPRIVATE`, conserva esos valores y separa los patrones con comas. Configura la autenticación de Git para `github.com` con SSH (redirige las URL HTTPS de GitHub a SSH) o con un token con acceso de lectura en `~/.netrc`.
+
+## Los pasos
+
+1. **Agrega netman y declara su generador como herramienta del módulo.**
+
+   **Terminal**
+
+   ```
+   $ go get -tool github.com/keltam-labs/netman/cmd/netman@v0.1.0
+   ```
+
+   `go get` trae netman con el newman y el tagman que requiere, y agrega a `go.mod` la línea `tool github.com/keltam-labs/netman/cmd/netman` ([más abajo](https://docs.keltam.com/netman/docs/guias/proyecto-existente/#la-l%C3%ADnea-tool-de-gomod) por qué importa). netman requiere Go 1.26 o superior.
+2. **Escribe el `newman.yaml` junto a `go.mod`.** Empieza con una regla para los controllers y agrega otras al incorporar sus módulos:
+
+   ```yaml
+   version: 1
+   rules:
+     - structs: "*Controller"
+       lifetime: auto
+   ```
+
+   newman lo busca desde el directorio de `main` hacia arriba, hasta la raíz del módulo. Ver [Módulos e inyección](https://docs.keltam.com/netman/docs/guias/modulos/).
+3. **Prepara el paquete de `main`.** Pon la línea `//go:generate` y escribe `main` como `func main() { netman.Run() }`. Si `main.go` está en la raíz, el patrón `./...` alcanza todos los paquetes del módulo:
+
+   ```go
+   //go:generate go run github.com/keltam-labs/netman/cmd/netman ./...
+   package main
+
+   import "github.com/keltam-labs/netman"
+
+   func main() { netman.Run() }
+   ```
+
+   No escribas nada más: `NewmanScope`, lo que trae cada petición, lo declara netman en `netman_scope_gen.go`, y `netman_gen.go` registra la aplicación que corre `netman.Run()`. `main` compila antes de generar, porque solo llama a `netman.Run()`.
+
+   netman genera en ese paquete, el paquete `main` que llama a `netman.Run`, también si corre desde la raíz del módulo con `main` en `cmd/app`. Entonces los patrones del `//go:generate` tienen que cubrir los paquetes de los controllers: ver [Paquetes fuera de los patrones](https://docs.keltam.com/netman/docs/guias/proyecto-existente/#paquetes-fuera-de-los-patrones).
+4. **Genera el código y ordena `go.mod`.** Desde la raíz del módulo:
+
+   **Terminal**
+
+   ```
+   $ go generate ./...
+   $ go mod tidy
+   ```
+
+   `go mod tidy` deja netman y newman como dependencias directas, porque el código generado los importa. tagman queda indirecto mientras ningún paquete tenga tags `validate`.
+5. **Sube los archivos generados al repo y corre `netman -check ./...` en CI.** `main` compila sin ellos, porque solo llama a `netman.Run()`: un build que no los tiene da un binario que sale con 1 al arrancar (`netman: no application is registered`), y `-check` es lo que lo detecta antes.
+
+Sin rutas todavía, la primera generación avisa dos veces y genera igual. Salida real en un módulo con un solo paquete `util`:
+
+```plaintext
+newman.yaml:4:5: newman: warning: rule structs: "*Controller" of newman.yaml matches no type of the scanned packages (NM603)
+netman: warning: no method has a //netman:get, post, put, patch or delete directive; the application answers 404 to every request (NT006)
+netman: written newman_gen.go
+netman: written netman_gen.go
+netman: written openapi.json
+netman: written netman_gen_test.go
+netman: written netman_scope_gen.go
+```
+
+Los dos avisos desaparecen con el primer controller y su primera ruta: sigue con [Tu primer controller](https://docs.keltam.com/netman/docs/tutorial/02-controller/).
+
+Punto de control
+
+- `go.mod` tiene la línea `tool github.com/keltam-labs/netman/cmd/netman`.
+- `go generate ./...` termina sin errores (los avisos NM603 y NT006 son normales sin rutas).
+- Junto a `main.go` están `netman_gen.go`, `netman_gen_test.go`, `netman_scope_gen.go`, `newman_gen.go` y `openapi.json`.
+
+`go build ./... && go test ./...`
+
+## La línea `tool` de go.mod
+
+**Sin la línea `tool`, `go mod tidy` quita de `go.sum` las dependencias del generador**, y `go run github.com/keltam-labs/netman/cmd/netman` falla con `missing go.sum entry`. Con ella, `go mod tidy` las conserva, y las dependencias del generador no llegan a tu binario.
+
+### Si ya requieres netman
+
+Si `go.mod` ya requiere netman pero le falta la línea `tool`, declárala con la versión que ya requiere. Sustituye `VERSION` por la versión de `go.mod`:
+
+**Terminal**
+
+```
+$ go get -tool github.com/keltam-labs/netman/cmd/netman@VERSION
+```
+
+Sin `@versión`, `go get` además sube netman a la última versión, y hay que volver a generar con `go generate ./...`.
+
+netman fija en su `go.mod` el newman y el tagman con los que se probó, y corre sus generadores con las versiones del `go.mod` de tu aplicación. No subas newman ni tagman por su cuenta: sube netman y vuelve a generar. Ver [Versiones y actualización](https://docs.keltam.com/netman/docs/referencia/versiones/).
+
+## Lo que puede chocar con tu código
+
+Un módulo que ya existe puede tener nombres o archivos que netman usa.
+
+### NewmanApplication
+
+Si ya usabas newman, tu `main` puede declarar `NewmanApplication`. Una app de netman no la declara: su entrada es `netman.Run()` (NT004). Salida real:
+
+```plaintext
+app.go:3:6: netman: a netman application has no NewmanApplication: netman.Run() is its entry point; write main as func main() { netman.Run() } (NT004)
+```
+
+Por la misma razón, tu código no llama a `netman.Register` ni usa `netman.App`, que son del código generado: `netman_gen.go` ya registra la aplicación, y usarlos en el paquete de `main` o en sus pruebas es un error (NT014). Ver [Nombres reservados](https://docs.keltam.com/netman/docs/directivas/generacion/#nombres-reservados).
+
+### Nombres reservados
+
+Los identificadores `serve`, `newNetmanClient` y los que empiezan con `netman` están reservados en el paquete de `main`, también en sus pruebas (NT005). Real, con `func netmanEditor()` en `main_test.go`:
+
+```plaintext
+main_test.go:17:6: netman: netmanEditor is reserved for code generated by netman; rename it (NT005)
+```
+
+### Un openapi.json propio
+
+netman escribe `openapi.json` en el paquete de `main`. Si ahí ya hay un `openapi.json` que netman no generó, es de la aplicación: netman no genera nada y lo informa (NT009), para que lo muevas o le cambies el nombre. El diagnóstico empieza así:
+
+```plaintext
+openapi.json: netman: openapi.json was not generated by netman, which writes the description of the API there; move it or rename it (NT009)
+```
+
+### NewmanScope
+
+netman declara `NewmanScope` en `netman_scope_gen.go`. Si tu código también lo declara, la generación se detiene con NT010 en el paquete de salida o NT013 en otro paquete.
+
+### Paquetes fuera de los patrones
+
+Cuando `//go:generate` pasa `./...`, netman analiza los paquetes bajo el directorio de `main`. Si un paquete del módulo con directivas `//netman` queda fuera de los patrones, y los analizados lo importan o está bajo el directorio actual, netman genera igual y lo avisa (NT008): sus rutas no se sirven.
+
+En un módulo con `main` en `cmd/app` y los controllers en `internal/...`, `./...` desde `cmd/app` no cubre los controllers. `main` no los importa y no están bajo su directorio, así que netman no los ve y **NT008 no sale**: los únicos avisos son NM603 y NT006, la generación termina bien y la app responde 404 a todo. Haz que los patrones del `//go:generate` cubran los paquetes de los controllers, por ejemplo desde `cmd/app`:
+
+```go
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...
+```
+
+O corre netman desde la raíz del módulo: el paquete de salida es el paquete `main` que llama a `netman.Run`, así que `go run github.com/keltam-labs/netman/cmd/netman ./...` desde la raíz genera en `cmd/app`, y `netman -check ./...` en CI corre también desde ahí.
+
+## Lo que init escribe y aquí no
+
+`netman init` escribe además `cmd/server/main_test.go`, que prueba la ruta de ejemplo con el cliente generado, y `AGENTS.md`, con los comandos y las reglas para un agente. No hacen falta para que la app funcione. Cómo escribir las pruebas está en [Pruebas](https://docs.keltam.com/netman/docs/guias/pruebas/), y el contenido de `AGENTS.md`, en [Para agentes](https://docs.keltam.com/netman/docs/referencia/agentes/).
+
+## Ver también
+
+[Tutorial: instalación y primer proyecto](https://docs.keltam.com/netman/docs/tutorial/01-instalacion/)Lo que escribe netman init en un directorio vacío.
+
+[Tutorial: tu primer controller](https://docs.keltam.com/netman/docs/tutorial/02-controller/)El siguiente paso: una ruta propia.
+
+[Generar la aplicación](https://docs.keltam.com/netman/docs/directivas/generacion/)Qué hace go generate y qué archivos escribe.
+
+[Referencia: CLI](https://docs.keltam.com/netman/docs/cli/)netman init, netman dev y los flags del generador.

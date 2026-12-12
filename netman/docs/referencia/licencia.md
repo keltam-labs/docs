@@ -1,0 +1,11 @@
+# Licencia y soporte
+
+Qué incluye la suscripción comercial de netman y cómo solicitar acceso y soporte.
+
+netman es software propietario. La suscripción comercial incluye acceso de lectura al repositorio privado, actualizaciones y soporte según las condiciones contratadas. Puedes distribuir el código generado dentro de tus aplicaciones y los binarios que lo incorporan, conforme a la licencia.
+
+Para consultar las condiciones de la suscripción, solicitar acceso o pedir soporte, escribe a [hello@keltam.com](mailto:hello@keltam.com).
+
+Si ya tienes acceso, sigue el paso de [instalación](https://docs.keltam.com/netman/docs/tutorial/01-instalacion/#antes-de-empezar).
+
+El gopher del logo y de la ilustración está basado en el Go Gopher de Renée French, con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

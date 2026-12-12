@@ -1,0 +1,1107 @@
+<!DOCTYPE html><html lang="es" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>OpenAPI | netman</title><link rel="canonical" href="https://docs.keltam.com/netman/docs/guias/openapi/"/><link rel="sitemap" href="/netman/sitemap-index.xml"/><link rel="shortcut icon" href="/netman/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="OpenAPI"/><meta property="og:type" content="article"/><meta property="og:url" content="https://docs.keltam.com/netman/docs/guias/openapi/"/><meta property="og:locale" content="es"/><meta property="og:description" content="openapi.json generado desde tus tipos, comentarios y reglas: info, operaciones, esquemas, reglas de tagman y cómo servirlo."/><meta property="og:site_name" content="netman"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="openapi.json generado desde tus tipos, comentarios y reglas: info, operaciones, esquemas, reglas de tagman y cómo servirlo."/><meta name="theme-color" content="#0b0d17"/><script>
+	(() => {
+		let stored = null;
+		try {
+			stored = localStorage.getItem('starlight-theme');
+			if (stored === null) {
+				stored = 'dark';
+				localStorage.setItem('starlight-theme', 'dark');
+			}
+		} catch {
+			stored = 'dark';
+		}
+		const theme =
+			stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><noscript><style>
+		starlight-tabs > [role="tabpanel"][hidden],
+		.nm-playground [data-panel][hidden],
+		.nm-playground [data-response][hidden] {
+			display: block !important;
+		}
+		.nm-playground [data-placeholder],
+		.nm-playground .nm-pg-list,
+		.nm-playground .nm-pg-actions,
+		.nd-controls,
+		.nm-quiz-actions {
+			display: none !important;
+		}
+	</style></noscript><link rel="stylesheet" href="/netman/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/netman/_astro/common.DZiFvmtr.css"><style>@layer starlight.components{.card-grid[data-astro-cid-7qmvx3iy]{grid-template-columns:100%;gap:1rem;display:grid}.card-grid[data-astro-cid-7qmvx3iy]>*{margin-top:0!important}@media (width>=50rem){.card-grid[data-astro-cid-7qmvx3iy]{grid-template-columns:1fr 1fr;gap:1.5rem}.stagger[data-astro-cid-7qmvx3iy]{--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger[data-astro-cid-7qmvx3iy]>:nth-child(2n){transform:translateY(var(--stagger-height))}}}
+@layer starlight.components{.card[data-astro-cid-oag6qnet]{--sl-card-border:var(--sl-color-purple);--sl-card-bg:var(--sl-color-purple-low);border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-black);flex-direction:column;gap:clamp(.5rem,.125rem + 1vw,1rem);padding:clamp(1rem,.125rem + 3vw,2.5rem)}.card[data-astro-cid-oag6qnet]:nth-child(4n+1){--sl-card-border:var(--sl-color-orange);--sl-card-bg:var(--sl-color-orange-low)}.card[data-astro-cid-oag6qnet]:nth-child(4n+3){--sl-card-border:var(--sl-color-green);--sl-card-bg:var(--sl-color-green-low)}.card[data-astro-cid-oag6qnet]:nth-child(4n+4){--sl-card-border:var(--sl-color-red);--sl-card-bg:var(--sl-color-red-low)}.card[data-astro-cid-oag6qnet]:nth-child(4n+5){--sl-card-border:var(--sl-color-blue);--sl-card-bg:var(--sl-color-blue-low)}.title[data-astro-cid-oag6qnet]{font-weight:600;font-size:var(--sl-text-h4);color:var(--sl-color-white);line-height:var(--sl-line-height-headings);align-items:center;gap:1rem}.card[data-astro-cid-oag6qnet] .icon[data-astro-cid-oag6qnet]{border:1px solid var(--sl-card-border);background-color:var(--sl-card-bg);border-radius:.25rem;flex-shrink:0;padding:.2em}.card[data-astro-cid-oag6qnet] .body[data-astro-cid-oag6qnet]{font-size:clamp(var(--sl-text-sm), calc(.5rem + 1vw), var(--sl-text-body));margin:0}}
+@layer starlight.components.icon{svg[data-astro-cid-hkc32dio]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs[data-astro-cid-scn3uvmv]{display:block}.tablist-wrapper[data-astro-cid-scn3uvmv]{overflow-x:auto}[data-astro-cid-scn3uvmv][role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab[data-astro-cid-scn3uvmv]{display:flex}.tab[data-astro-cid-scn3uvmv]>[data-astro-cid-scn3uvmv][role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab[data-astro-cid-scn3uvmv] [data-astro-cid-scn3uvmv][role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper[data-astro-cid-scn3uvmv]~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-link-card[data-astro-cid-zaaezwya]{border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a[data-astro-cid-zaaezwya]{line-height:var(--sl-line-height-headings);text-decoration:none}a[data-astro-cid-zaaezwya]:before{content:"";position:absolute;inset:0}.stack[data-astro-cid-zaaezwya]{flex-direction:column;gap:.5rem}.title[data-astro-cid-zaaezwya]{color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description[data-astro-cid-zaaezwya]{color:var(--sl-color-gray-3);line-height:1.5}.icon[data-astro-cid-zaaezwya]{color:var(--sl-color-gray-3)}.sl-link-card[data-astro-cid-zaaezwya]:hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card[data-astro-cid-zaaezwya]:hover .icon[data-astro-cid-zaaezwya]{color:var(--sl-color-white)}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+@layer starlight.components{starlight-file-tree[data-astro-cid-a2hqddox]{--x-space:1.5rem;--y-space:.125rem;--y-pad:0;border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-gray-6);font-size:var(--sl-text-xs);font-family:var(--__sl-font-mono);padding:1rem;display:block;overflow-x:auto}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details{padding:0;background:0 0;border:0;padding-inline-start:var(--x-space)}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary{padding:var(--y-pad) .625rem;color:var(--sl-color-white);border:0;max-width:100%;margin-inline-start:calc(-1 * var(--x-space));font-weight:400}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary::marker,starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary::-webkit-details-marker{color:var(--sl-color-gray-3)}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary:hover,starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary:hover .tree-icon{cursor:pointer;color:var(--sl-color-text-accent);fill:currentColor}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary:hover~ul{border-color:var(--sl-color-gray-4)}starlight-file-tree[data-astro-cid-a2hqddox] .directory>details>summary:hover .highlight .tree-icon{color:var(--sl-color-text-invert);fill:currentColor}starlight-file-tree[data-astro-cid-a2hqddox] ul{border-inline-start:1px solid var(--sl-color-gray-5);margin-inline-start:.5rem;padding:0;padding-inline-start:.125rem;list-style:none}starlight-file-tree[data-astro-cid-a2hqddox]>ul{border:0;margin:0;padding:0}starlight-file-tree[data-astro-cid-a2hqddox] li{margin:var(--y-space) 0;padding:var(--y-pad) 0}starlight-file-tree[data-astro-cid-a2hqddox] .file{color:var(--sl-color-white);margin-inline-start:calc(var(--x-space) - .125rem)}starlight-file-tree[data-astro-cid-a2hqddox] .tree-entry{flex-wrap:wrap;align-items:flex-start;max-width:calc(100% - 1rem);display:inline-flex}@media (width>=30em){starlight-file-tree[data-astro-cid-a2hqddox] .tree-entry{flex-wrap:nowrap}}starlight-file-tree[data-astro-cid-a2hqddox] .tree-entry>:first-child{flex-shrink:0}starlight-file-tree[data-astro-cid-a2hqddox] .empty{color:var(--sl-color-gray-3);padding-inline-start:.375rem}starlight-file-tree[data-astro-cid-a2hqddox] .comment{color:var(--sl-color-gray-3);min-width:12rem;max-width:24rem;padding-inline-start:1.625rem}starlight-file-tree[data-astro-cid-a2hqddox] .highlight{color:var(--sl-color-text-invert);background-color:var(--sl-color-text-accent);border-radius:.25rem;padding-inline-end:.5rem;display:inline-block}starlight-file-tree[data-astro-cid-a2hqddox] svg{fill:var(--sl-color-gray-3);vertical-align:middle;width:.875rem;height:.875rem;margin-inline:.25rem .375rem;display:inline;overflow:visible}starlight-file-tree[data-astro-cid-a2hqddox] .highlight svg.tree-icon{fill:currentColor}}
+</style><script type="module" src="/netman/_astro/page.cNngjUgL.js"></script><style>.nm-terminal[data-astro-cid-kenkipkp]{border:1px solid var(--nm-border);background:#0d1117;border-radius:.75rem;margin:1.5rem 0;overflow:hidden;box-shadow:0 18px 40px -24px #0009}[data-theme=light] .nm-terminal[data-astro-cid-kenkipkp]{background:#10142a;border-color:#2a3050}.nm-term-bar[data-astro-cid-kenkipkp]{background:#161b22;border-bottom:1px solid #262c36;align-items:center;gap:.75rem;padding:.5rem .75rem;display:flex}[data-theme=light] .nm-term-bar[data-astro-cid-kenkipkp]{background:#181d36;border-bottom-color:#2a3050}.nm-term-dots[data-astro-cid-kenkipkp]{gap:.35rem;display:inline-flex}.nm-term-dots[data-astro-cid-kenkipkp] i[data-astro-cid-kenkipkp]{background:#ff5f57;border-radius:50%;block-size:.7rem;inline-size:.7rem}.nm-term-dots[data-astro-cid-kenkipkp] i[data-astro-cid-kenkipkp]:nth-child(2){background:#febc2e}.nm-term-dots[data-astro-cid-kenkipkp] i[data-astro-cid-kenkipkp]:nth-child(3){background:#28c840}.nm-term-title[data-astro-cid-kenkipkp]{font-size:var(--sl-text-xs);color:#aab1d6;font-family:var(--__sl-font-mono);flex:1}.nm-term-copy[data-astro-cid-kenkipkp]{font:inherit;font-size:var(--sl-text-2xs);color:#d5d9f0;cursor:pointer;background:#ffffff0f;border:1px solid #ffffff24;border-radius:.4rem;align-items:center;gap:.35rem;padding:.25rem .55rem;font-weight:600;display:inline-flex}.nm-term-copy[data-astro-cid-kenkipkp]:hover{border-color:#9a86ff}.nm-term-copy[data-astro-cid-kenkipkp][data-copied]{color:#4ade80;border-color:#4ade80}.nm-term-body[data-astro-cid-kenkipkp]{font-family:var(--__sl-font-mono);font-size:var(--sl-text-sm);color:#e8eaf6;white-space:pre;margin:0;padding:.9rem 1rem;line-height:1.65;overflow-x:auto}.nm-term-prompt[data-astro-cid-kenkipkp]{color:#79d0e6;user-select:none}.nm-term-cmd[data-astro-cid-kenkipkp]{color:#fff}.nm-term-output[data-astro-cid-kenkipkp]{color:#aab1d6}
+</style><link rel="stylesheet" href="/netman/_astro/RequestPlayground.CvY9EF25.css"></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Ir al contenido</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/netman/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt="netman" src="/netman/_astro/gopher-logo.BSglOBQE.svg" width="240" height="280" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>netman</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Buscar&quot;,&quot;clear_search&quot;:&quot;Limpiar&quot;,&quot;load_more&quot;:&quot;Cargar más resultados&quot;,&quot;search_label&quot;:&quot;Buscar página&quot;,&quot;filters_label&quot;:&quot;Filtros&quot;,&quot;zero_results&quot;:&quot;Ningún resultado para: [SEARCH_TERM]&quot;,&quot;many_results&quot;:&quot;[COUNT] resultados para: [SEARCH_TERM]&quot;,&quot;one_result&quot;:&quot;[COUNT] resultado para: [SEARCH_TERM]&quot;,&quot;alt_search&quot;:&quot;Ningún resultado para [SEARCH_TERM]. Mostrando resultados para: [DIFFERENT_TERM]&quot;,&quot;search_suggestion&quot;:&quot;Ningún resultado para [SEARCH_TERM]. Prueba alguna de estas búsquedas:&quot;,&quot;searching&quot;:&quot;Buscando [SEARCH_TERM]...&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Buscar" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Buscar</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Buscar" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancelar</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/netman/_astro/Search.astro_astro_type_script_index_0_lang.2_siDc1_.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Seleccionar tema</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Oscuro</option><option value="light" data-astro-cid-2z5xp7gb>Claro</option><option value="auto" selected data-astro-cid-2z5xp7gb>Automático</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Primario" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menú</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module" src="/netman/_astro/Sidebar.astro_astro_type_script_index_0_lang.v2m0YKvv.js"></script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0ttkmo5" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/quickstart/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Inicio rápido</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Conceptos</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Conceptos</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/estructura/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Estructura por features y capas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/peticion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Flujo de una petición</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/mcp/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tres usos de MCP</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Directivas y generación</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/directivas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Directivas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/directivas/generacion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Generar la aplicación</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reglas y diagnósticos</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/conceptos/reglas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reglas ejecutables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/reglas/diagnosticos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Diagnósticos</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/cli/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CLI</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>MCP</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/desarrollo/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP de desarrollo</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Introducción</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/exponer-rutas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Exponer rutas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/autenticacion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Autenticación y autorización</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/ajustar-herramientas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Ajustar las herramientas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/extensiones/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Herramientas, recursos y prompts propios</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/escrituras/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Escrituras con confirmación</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/errores-y-limites/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Errores y límites</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/propio/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP propio en memoria</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/mcp/catalogo/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Catálogo</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Tutorial</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Qué vas a construir</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/01-instalacion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>1. Instalación y primer proyecto</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/02-controller/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>2. Tu primer controller</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/03-parametros/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>3. Parámetros de la petición</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/04-cuerpo/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>4. Cuerpo JSON y status</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/05-validacion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>5. Validación con tagman</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/06-errores/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>6. Errores con RFC 9457</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/07-servicios/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>7. Capas, repositorios y casos de uso</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/08-guards/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>8. Guards</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/09-middlewares/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>9. Middlewares</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/10-configuracion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>10. Configuración: NetmanConfig y prefijos</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/11-pruebas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>11. Pruebas con netmanClient</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/12-openapi/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>12. OpenAPI</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/13-produccion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>13. A producción</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/tutorial/14-mcp-propio/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>14. MCP propio</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/modulo-de-referencia/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Módulo de referencia</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Referencia</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/conceptos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Conceptos y decisiones</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/estructura/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Estructura</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/peticion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>La petición: In</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/modulos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Módulos e inyección: newman.yaml</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/guards-middlewares/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Guards y middlewares</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/configuracion/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Servidor y NetmanConfig</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/errores/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Errores y validación</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/pruebas/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Pruebas</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/openapi/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>OpenAPI</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/guias/proyecto-existente/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>En un módulo que ya existe</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/runtime/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Runtime (paquete netman)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/gen/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>gen como librería</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/json/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Salida JSON</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/dev/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>netman dev</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/limites/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Límites</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/versiones/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Versiones y actualización</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/licencia/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Licencia y soporte</span></a></li><li data-astro-cid-rmhv4bp6><a href="/netman/docs/referencia/agentes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Para agentes</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Seleccionar tema</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Oscuro</option><option value="light" data-astro-cid-2z5xp7gb>Claro</option><option value="auto" selected data-astro-cid-2z5xp7gb>Automático</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>En esta página<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sinopsis</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#el-archivo" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>El archivo</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#la-marca-x-generator" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>La marca x-generator</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#info-el-comentario-del-paquete-de-main" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>info: el comentario del paquete de main</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#servir-el-archivo" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Servir el archivo</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#las-operaciones" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Las operaciones</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#paths-path-y-" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Paths: {path...} y {$}</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#parámetros" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Parámetros</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#respuestas" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Respuestas</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#los-esquemas" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Los esquemas</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#componentes" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Componentes</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#las-reglas-de-tagman-en-json-schema" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Las reglas de tagman en JSON Schema</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#errores-frecuentes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Errores frecuentes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ver-también" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Ver también</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/netman/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">En esta página</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sinopsis</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#el-archivo" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>El archivo</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#la-marca-x-generator" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>La marca x-generator</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#info-el-comentario-del-paquete-de-main" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>info: el comentario del paquete de main</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#servir-el-archivo" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Servir el archivo</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#las-operaciones" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Las operaciones</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#paths-path-y-" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Paths: {path...} y {$}</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#parámetros" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Parámetros</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#respuestas" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Respuestas</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#los-esquemas" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Los esquemas</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#componentes" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Componentes</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#las-reglas-de-tagman-en-json-schema" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Las reglas de tagman en JSON Schema</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#errores-frecuentes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Errores frecuentes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ver-también" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Ver también</span></a></li></ul></nav></starlight-toc><script type="module" src="/netman/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="es" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><p class="nm-eyebrow" data-astro-cid-xrbnetbz>Guía</p><h1 id="_top" data-astro-cid-bebwqqxs>OpenAPI</h1><p class="nm-lead" data-astro-cid-xrbnetbz>openapi.json generado desde tus tipos, comentarios y reglas: info, operaciones, esquemas, reglas de tagman y cómo servirlo.</p><a class="nm-markdown-link" href="/netman/docs/guias/openapi.md" data-astro-cid-xrbnetbz>Ver como Markdown</a></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content">
+<p>Con esta guía vas a entender el <code dir="auto">openapi.json</code> que netman genera para tu API:
+de dónde sale cada parte, cómo pasan tus tipos y tus reglas <code dir="auto">validate</code> a JSON
+Schema, cómo servirlo y cómo mantenerlo al día. No escribes nada aparte: el
+documento sale de tu código.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="el-archivo">El archivo</h2><a class="sl-anchor-link" href="#el-archivo"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «El archivo»</span></a></div>
+<p><code dir="auto">openapi.json</code> describe la API en <strong>OpenAPI 3.1</strong>. netman lo escribe en el
+directorio del paquete de <code dir="auto">main</code> que llama a <code dir="auto">netman.Run()</code> (el
+<a href="/netman/docs/directivas/generacion/#el-paquete-de-salida">paquete de salida</a>), junto a
+<code dir="auto">netman_gen.go</code>. En la app de <code dir="auto">init</code>, su ruta es
+<code dir="auto">cmd/server/openapi.json</code>:</p>
+<ul>
+<li><strong>Se versiona en el repo</strong>, como los demás archivos generados. Así el
+cambio de la API se ve en el mismo diff que el cambio del código.</li>
+<li><strong><code dir="auto">netman -check</code> en CI falla si quedó desactualizado</strong>: si alguien cambió
+un handler y no generó.</li>
+</ul>
+<figure class="nm-terminal not-content nm-ui" data-astro-cid-kenkipkp><figcaption class="nm-term-bar" data-astro-cid-kenkipkp><span class="nm-term-dots" aria-hidden="true" data-astro-cid-kenkipkp><i data-astro-cid-kenkipkp></i><i data-astro-cid-kenkipkp></i><i data-astro-cid-kenkipkp></i></span><span class="nm-term-title" data-astro-cid-kenkipkp>Una ruta cambiada sin generar</span><button type="button" class="nm-term-copy" data-nm-copy="netman -check ./..." aria-label="Copiar el comando" data-astro-cid-kenkipkp><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" data-astro-cid-kenkipkp><path fill="currentColor" d="M8 3h9a2 2 0 0 1 2 2v11h-2V5H8V3Zm-3 4h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v10h9V9H5Z" data-astro-cid-kenkipkp></path></svg><span data-nm-copy-label data-astro-cid-kenkipkp>Copiar</span></button></figcaption><pre class="nm-term-body" tabindex="0" data-astro-cid-kenkipkp><span class="nm-term-line" data-astro-cid-kenkipkp><span class="nm-term-prompt" aria-hidden="true" data-astro-cid-kenkipkp>$ </span><span class="nm-term-cmd" data-astro-cid-kenkipkp>netman -check ./...</span>
+</span><span class="nm-term-output" data-astro-cid-kenkipkp>netman: cmd/server/netman_gen.go is out-of-date; run go generate
+netman: cmd/server/openapi.json is out-of-date; run go generate
+netman: cmd/server/netman_gen_test.go is out-of-date; run go generate</span></pre></figure><script type="module" src="/netman/_astro/Terminal.astro_astro_type_script_index_0_lang.D3QchKgu.js"></script>
+<aside aria-label="No lo edites a mano" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg class="starlight-aside__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>No lo edites a mano</p><div class="starlight-aside__content"><p><code dir="auto">openapi.json</code> es de netman: para cambiarlo, cambia el código (un tipo, un
+comentario, una regla) y genera. La próxima generación reescribe lo que
+edites, y <code dir="auto">-check</code> lo da por desactualizado.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="la-marca-x-generator">La marca <code dir="auto">x-generator</code></h3><a class="sl-anchor-link" href="#la-marca-x-generator"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «La marca x-generator»</span></a></div>
+<p>El archivo es de netman, y lo dice su marca en la raíz del documento:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/netman/_astro/ec.vnlig.css"><script type="module" src="/netman/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#A5D6FF;--1:#0A3069">"x-generator"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"netman"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="&quot;x-generator&quot;: &quot;netman&quot;"><div></div></button></div></figure></div>
+<p>netman <strong>solo reemplaza un <code dir="auto">openapi.json</code> que generó él</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>El <code dir="auto">openapi.json</code> que encuentra</th>
+<th>Qué hace netman</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tiene la marca</td>
+<td>lo reemplaza</td>
+</tr>
+<tr>
+<td>no tiene la marca, pero coincide con el formato sin marca de netman</td>
+<td>lo reemplaza, y le pone la marca</td>
+</tr>
+<tr>
+<td>cualquier otro</td>
+<td>no genera nada y lo informa (<strong>NT009</strong>)</td>
+</tr>
+</tbody>
+</table>
+<p>El formato sin marca se reconoce por su contenido: en la raíz
+tiene <code dir="auto">openapi</code>, <code dir="auto">info</code>, <code dir="auto">paths</code> y <code dir="auto">components</code>, y nada más; su <code dir="auto">openapi</code> es
+<code dir="auto">"3.1.0"</code>; y su <code dir="auto">components.schemas.Problem</code> es el esquema de
+<code dir="auto">netman.Problem</code>, que netman escribe igual en todos sus documentos. No hace
+falta que tenga al lado su <code dir="auto">netman_gen.go</code>.</p>
+<p>Cualquier otro <code dir="auto">openapi.json</code> donde va el de netman es de la aplicación,
+<strong>también si está junto a un <code dir="auto">netman_gen.go</code> generado</strong>. netman no lo toca:
+falla con NT009 para que lo muevas o le cambies el nombre.</p>
+<ul>
+<li>Si es uno que netman generó y alguien editó, bórralo: netman lo vuelve a
+escribir.</li>
+<li>Cuando netman borra un <code dir="auto">netman_gen.go</code> que quedó en otro paquete, borra el
+<code dir="auto">openapi.json</code> de al lado solo si lo generó él, con la misma regla. El de
+la aplicación se queda donde está.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="info-el-comentario-del-paquete-de-main"><code dir="auto">info</code>: el comentario del paquete de <code dir="auto">main</code></h2><a class="sl-anchor-link" href="#info-el-comentario-del-paquete-de-main"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «info: el comentario del paquete de main»</span></a></div>
+<p>El comentario del paquete de <code dir="auto">cmd/server/main.go</code> da <code dir="auto">info</code>. Su texto es la descripción, y
+tres directivas dan el título, la versión y, si quieres, la ruta en la que se
+sirve el archivo:</p>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">cmd/server/main.go</span></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">// Tareas tracks tasks. It lists, creates, updates, and deletes them.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">// Write operations require an editor token in the Authorization header.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">//</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">//netman:title Tareas API</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">//netman:version 1.0.0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">//netman:openapi /openapi.json</span></div></div><div class="ec-line"><div class="code"><span style="--0:#8B949E;--1:#616972">//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">package</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">main</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#A5D6FF;--1:#0A3069">"</span><span style="--0:#FFA657;--1:#953800">github.com/keltam-labs/netman</span><span style="--0:#A5D6FF;--1:#0A3069">"</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">func</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#D2A8FF;--1:#7A4BD1">main</span><span style="--0:#E6EDF3;--1:#1F2328">() { netman.</span><span style="--0:#D2A8FF;--1:#7A4BD1">Run</span><span style="--0:#E6EDF3;--1:#1F2328">() }</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="// Tareas tracks tasks. It lists, creates, updates, and deletes them.// Write operations require an editor token in the Authorization header.////netman:title Tareas API//netman:version 1.0.0//netman:openapi /openapi.json//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...package mainimport &quot;github.com/keltam-labs/netman&quot;func main() { netman.Run() }"><div></div></button></div></figure></div>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Da</th>
+<th>Sin ella</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">//netman:title Tareas API</code></td>
+<td><code dir="auto">info.title</code></td>
+<td>el último elemento de la ruta del paquete de <code dir="auto">main</code></td>
+</tr>
+<tr>
+<td><code dir="auto">//netman:version 1.0.0</code></td>
+<td><code dir="auto">info.version</code></td>
+<td><code dir="auto">0.0.0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">//netman:openapi /openapi.json</code></td>
+<td>la ruta en la que la app sirve el archivo</td>
+<td>la app no lo sirve</td>
+</tr>
+<tr>
+<td>el texto del comentario</td>
+<td><code dir="auto">info.description</code></td>
+<td>sin descripción</td>
+</tr>
+</tbody>
+</table>
+<p>Así queda <code dir="auto">info</code> en la app del tutorial:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#A5D6FF;--1:#0A3069">"info"</span><span style="--0:#E6EDF3;--1:#1F2328">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"description"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"Tareas es una API para llevar una lista de tareas: las lista, las crea, las</span><span style="--0:#FF7B72;--1:#CA212D">\n</span><span style="--0:#A5D6FF;--1:#0A3069">cambia y las borra. Para escribir hace falta el token de un editor en la</span><span style="--0:#FF7B72;--1:#CA212D">\n</span><span style="--0:#A5D6FF;--1:#0A3069">cabecera Authorization."</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"title"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"Tareas API"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"version"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"1.0.0"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="&quot;info&quot;: {  &quot;description&quot;: &quot;Tareas es una API para llevar una lista de tareas: las lista, las crea, las\ncambia y las borra. Para escribir hace falta el token de un editor en la\ncabecera Authorization.&quot;,  &quot;title&quot;: &quot;Tareas API&quot;,  &quot;version&quot;: &quot;1.0.0&quot;}"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="servir-el-archivo">Servir el archivo</h3><a class="sl-anchor-link" href="#servir-el-archivo"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Servir el archivo»</span></a></div>
+<p>Con <code dir="auto">//netman:openapi /openapi.json</code>, la app responde <code dir="auto">GET /openapi.json</code> con
+el mismo archivo. Va como una constante en <code dir="auto">netman_gen.go</code>, así que el binario
+no necesita leerlo del disco.</p>
+<ul>
+<li>
+<p>Pasa por los middlewares de
+<a href="/netman/docs/guias/configuracion/#middlewares-globales"><code dir="auto">NetmanConfig</code></a>, que
+pueden protegerlo (por ejemplo, pedir un token).</p>
+</li>
+<li>
+<p>Si su ruta choca con una de tus rutas, es <strong>NT103</strong>. Real, con
+<code dir="auto">//netman:openapi /tasks</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">cmd/server/main.go:7:1: netman: //netman:openapi /tasks conflicts with a route: GET /tasks matches the same requests as GET /tasks (NT103)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e6edf3;--1:#1f2328">  </span></span><span style="--0:#e6edf3;--1:#1f2328">openapi.json is served at GET /tasks; choose another path</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="cmd/server/main.go:7:1: netman: //netman:openapi /tasks conflicts with a route: GET /tasks matches the same requests as GET /tasks (NT103)  openapi.json is served at GET /tasks; choose another path"><div></div></button></div></figure></div>
+</li>
+</ul>
+<section class="nm-playground nm-card not-content nm-ui" data-nm-playground aria-label="GET /openapi.json: peticiones grabadas del paso 12-openapi" data-astro-cid-jlclur2c><header class="nm-pg-head" data-astro-cid-jlclur2c><div class="nm-pg-title" data-astro-cid-jlclur2c><span class="nm-pg-dot" aria-hidden="true" data-astro-cid-jlclur2c></span><strong data-astro-cid-jlclur2c>GET /openapi.json</strong></div><p class="nm-pg-note" data-astro-cid-jlclur2c>Respuestas <strong data-astro-cid-jlclur2c>reales</strong>, grabadas de la app del paso <code data-astro-cid-jlclur2c>12-openapi</code> con<code data-astro-cid-jlclur2c>npm run record</code>. Aquí no corre ningún servidor: para probar en vivo, arranca la app con <code data-astro-cid-jlclur2c>netman dev</code> y usa el <code data-astro-cid-jlclur2c>curl</code>.</p></header><fieldset class="nm-pg-list" data-astro-cid-jlclur2c><legend class="nm-visually-hidden" data-astro-cid-jlclur2c>Elige una petición</legend><label class="nm-pg-item" data-astro-cid-jlclur2c><input type="radio" name="pg-12-openapi-q8oke9" value="pg-12-openapi-q8oke9-0" checked data-astro-cid-jlclur2c><span class="nm-method m-get" data-astro-cid-jlclur2c>GET</span><span class="nm-pg-item-text" data-astro-cid-jlclur2c><span class="nm-pg-item-label" data-astro-cid-jlclur2c>Pedir openapi.json</span><span class="nm-pg-item-path" data-astro-cid-jlclur2c>/openapi.json</span></span></label></fieldset><div class="nm-pg-panel" data-panel="pg-12-openapi-q8oke9-0" data-astro-cid-jlclur2c><div class="nm-pg-block" data-astro-cid-jlclur2c><div class="nm-pg-block-head" data-astro-cid-jlclur2c><span class="nm-pg-kicker" data-astro-cid-jlclur2c>Petición</span></div><div class="nm-pg-line" data-astro-cid-jlclur2c><span class="nm-method m-get" data-astro-cid-jlclur2c>GET</span><code class="nm-pg-path" data-astro-cid-jlclur2c>/openapi.json</code></div><p class="nm-pg-desc" data-astro-cid-jlclur2c>Con //netman:openapi /openapi.json la app sirve el mismo archivo que está en el repositorio: título y versión de las directivas, descripción del comentario del paquete, y un esquema por tipo con las reglas de tagman.</p></div><div class="nm-pg-actions" data-astro-cid-jlclur2c><button type="button" class="nm-btn nm-btn-primary" data-send data-astro-cid-jlclur2c><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" data-astro-cid-jlclur2c><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" data-astro-cid-jlclur2c></path></svg><span data-send-label data-astro-cid-jlclur2c>Enviar</span></button><div class="nm-pg-wire" aria-hidden="true" data-astro-cid-jlclur2c><span class="nm-pg-packet" data-astro-cid-jlclur2c></span></div></div><div class="nm-pg-block nm-pg-response" data-response hidden data-astro-cid-jlclur2c><div class="nm-pg-block-head" data-astro-cid-jlclur2c><span class="nm-pg-kicker" data-astro-cid-jlclur2c>Respuesta grabada</span></div><div class="nm-pg-line" data-astro-cid-jlclur2c><span class="nm-status s2" data-astro-cid-jlclur2c>200 OK</span></div><dl class="nm-pg-headers" data-astro-cid-jlclur2c><div data-astro-cid-jlclur2c><dt data-astro-cid-jlclur2c>content-type:</dt><dd data-astro-cid-jlclur2c>application/json</dd></div><div data-astro-cid-jlclur2c><dt data-astro-cid-jlclur2c>x-content-type-options:</dt><dd data-astro-cid-jlclur2c>nosniff</dd></div><div data-astro-cid-jlclur2c><dt data-astro-cid-jlclur2c>x-frame-options:</dt><dd data-astro-cid-jlclur2c>DENY</dd></div></dl><pre class="nm-pg-json" tabindex="0" data-astro-cid-jlclur2c><code data-astro-cid-jlclur2c><span class="j-punct">{</span>
+  <span class="j-key">&quot;components&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+    <span class="j-key">&quot;schemas&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+      <span class="j-key">&quot;CreateTaskBody&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+        <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;CreateTaskBody es la tarea nueva.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;properties&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;priority&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;allOf&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+              <span class="j-punct">{</span>
+                <span class="j-key">&quot;anyOf&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+                  <span class="j-punct">{</span>
+                    <span class="j-key">&quot;const&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;&quot;</span>
+                  <span class="j-punct">}</span><span class="j-punct">,</span>
+                  <span class="j-punct">{</span>
+                    <span class="j-key">&quot;enum&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+                      <span class="j-str">&quot;low&quot;</span><span class="j-punct">,</span>
+                      <span class="j-str">&quot;normal&quot;</span><span class="j-punct">,</span>
+                      <span class="j-str">&quot;high&quot;</span>
+                    <span class="j-punct">]</span>
+                  <span class="j-punct">}</span>
+                <span class="j-punct">]</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">]</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;tags&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;items&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;maxLength&quot;</span><span class="j-punct">:</span> <span class="j-num">20</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;minLength&quot;</span><span class="j-punct">:</span> <span class="j-num">1</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;maxItems&quot;</span><span class="j-punct">:</span> <span class="j-num">5</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;array&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;title&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;maxLength&quot;</span><span class="j-punct">:</span> <span class="j-num">100</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;minLength&quot;</span><span class="j-punct">:</span> <span class="j-num">1</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;required&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-str">&quot;title&quot;</span>
+        <span class="j-punct">]</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;object&quot;</span>
+      <span class="j-punct">}</span><span class="j-punct">,</span>
+      <span class="j-key">&quot;Problem&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+        <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;A problem of RFC 9457 (application/problem+json).&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;properties&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;detail&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;What happened in this request.&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;errors&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The values of the request that are wrong, one per field.&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;items&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;properties&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;detail&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;What is wrong with the value.&quot;</span><span class="j-punct">,</span>
+                  <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+                <span class="j-punct">}</span><span class="j-punct">,</span>
+                <span class="j-key">&quot;in&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;enum&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+                    <span class="j-str">&quot;body&quot;</span><span class="j-punct">,</span>
+                    <span class="j-str">&quot;path&quot;</span><span class="j-punct">,</span>
+                    <span class="j-str">&quot;query&quot;</span><span class="j-punct">,</span>
+                    <span class="j-str">&quot;header&quot;</span><span class="j-punct">,</span>
+                    <span class="j-str">&quot;cookie&quot;</span>
+                  <span class="j-punct">]</span><span class="j-punct">,</span>
+                  <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+                <span class="j-punct">}</span><span class="j-punct">,</span>
+                <span class="j-key">&quot;name&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The name of the parameter, outside the body.&quot;</span><span class="j-punct">,</span>
+                  <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+                <span class="j-punct">}</span><span class="j-punct">,</span>
+                <span class="j-key">&quot;params&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The parameters of the rule, as [\&quot;1\&quot;].&quot;</span><span class="j-punct">,</span>
+                  <span class="j-key">&quot;items&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                    <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+                  <span class="j-punct">}</span><span class="j-punct">,</span>
+                  <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;array&quot;</span>
+                <span class="j-punct">}</span><span class="j-punct">,</span>
+                <span class="j-key">&quot;pointer&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;A JSON Pointer to the value in the body, as #/items/2/sku.&quot;</span><span class="j-punct">,</span>
+                  <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+                <span class="j-punct">}</span><span class="j-punct">,</span>
+                <span class="j-key">&quot;rule&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The rule of tagman that failed, as min.&quot;</span><span class="j-punct">,</span>
+                  <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;required&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+                <span class="j-str">&quot;in&quot;</span><span class="j-punct">,</span>
+                <span class="j-str">&quot;detail&quot;</span>
+              <span class="j-punct">]</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;object&quot;</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;array&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;status&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The HTTP status.&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;integer&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;title&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;A short summary of the kind of problem.&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Identifies the kind of problem; about:blank when the status says it all.&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;format&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;uri-reference&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;required&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-str">&quot;type&quot;</span><span class="j-punct">,</span>
+          <span class="j-str">&quot;title&quot;</span><span class="j-punct">,</span>
+          <span class="j-str">&quot;status&quot;</span>
+        <span class="j-punct">]</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;object&quot;</span>
+      <span class="j-punct">}</span><span class="j-punct">,</span>
+      <span class="j-key">&quot;Task&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+        <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Task es una tarea de la lista.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;properties&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;done&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;boolean&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;id&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;format&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;int64&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;integer&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;priority&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;tags&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;items&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;array&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;title&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;object&quot;</span>
+      <span class="j-punct">}</span><span class="j-punct">,</span>
+      <span class="j-key">&quot;UpdateTaskBody&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+        <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;UpdateTaskBody tiene punteros: un campo que no viene en el JSON queda en\nnil, y la tarea lo conserva. Las reglas valen para lo que apuntan, cuando\nviene.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;properties&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;done&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+              <span class="j-str">&quot;boolean&quot;</span><span class="j-punct">,</span>
+              <span class="j-str">&quot;null&quot;</span>
+            <span class="j-punct">]</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;priority&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;allOf&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+              <span class="j-punct">{</span>
+                <span class="j-key">&quot;anyOf&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+                  <span class="j-punct">{</span>
+                    <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;null&quot;</span>
+                  <span class="j-punct">}</span><span class="j-punct">,</span>
+                  <span class="j-punct">{</span>
+                    <span class="j-key">&quot;enum&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+                      <span class="j-str">&quot;low&quot;</span><span class="j-punct">,</span>
+                      <span class="j-str">&quot;normal&quot;</span><span class="j-punct">,</span>
+                      <span class="j-str">&quot;high&quot;</span>
+                    <span class="j-punct">]</span>
+                  <span class="j-punct">}</span>
+                <span class="j-punct">]</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">]</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+              <span class="j-str">&quot;string&quot;</span><span class="j-punct">,</span>
+              <span class="j-str">&quot;null&quot;</span>
+            <span class="j-punct">]</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;title&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;maxLength&quot;</span><span class="j-punct">:</span> <span class="j-num">100</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;minLength&quot;</span><span class="j-punct">:</span> <span class="j-num">1</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+              <span class="j-str">&quot;string&quot;</span><span class="j-punct">,</span>
+              <span class="j-str">&quot;null&quot;</span>
+            <span class="j-punct">]</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;object&quot;</span>
+      <span class="j-punct">}</span>
+    <span class="j-punct">}</span>
+  <span class="j-punct">}</span><span class="j-punct">,</span>
+  <span class="j-key">&quot;info&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+    <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Tareas es una API para llevar una lista de tareas: las lista, las crea, las\ncambia y las borra. Para escribir hace falta el token de un editor en la\ncabecera Authorization.&quot;</span><span class="j-punct">,</span>
+    <span class="j-key">&quot;title&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Tareas API&quot;</span><span class="j-punct">,</span>
+    <span class="j-key">&quot;version&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;1.0.0&quot;</span>
+  <span class="j-punct">}</span><span class="j-punct">,</span>
+  <span class="j-key">&quot;openapi&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;3.1.0&quot;</span><span class="j-punct">,</span>
+  <span class="j-key">&quot;paths&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+    <span class="j-key">&quot;/tasks&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+      <span class="j-key">&quot;get&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+        <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;List devuelve las tareas pendientes, ordenadas por id.\n\nCon ?done=true devuelve las completadas. Cada ?tag deja solo las que\ntienen esa etiqueta, y la cabecera X-Limit dice cuántas devolver, hasta 50.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;operationId&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;TasksControllerList&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;parameters&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-punct">{</span>
+            <span class="j-key">&quot;in&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;query&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;name&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;done&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;boolean&quot;</span>
+            <span class="j-punct">}</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-punct">{</span>
+            <span class="j-key">&quot;in&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;query&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;name&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;tag&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;items&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;string&quot;</span>
+              <span class="j-punct">}</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;array&quot;</span>
+            <span class="j-punct">}</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-punct">{</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Limit indica cuántas tareas devolver como máximo. Con 0 se devuelven todas.&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;in&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;header&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;name&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;X-Limit&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;format&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;int64&quot;</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;maximum&quot;</span><span class="j-punct">:</span> <span class="j-num">50</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;minimum&quot;</span><span class="j-punct">:</span> <span class="j-num">0</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;integer&quot;</span>
+            <span class="j-punct">}</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">]</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;responses&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;200&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;items&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                    <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Task&quot;</span>
+                  <span class="j-punct">}</span><span class="j-punct">,</span>
+                  <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;array&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;OK&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;400&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;A parameter or the body cannot be read&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;422&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The request has invalid values&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;default&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;An error: the status and the problem say which&quot;</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;summary&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;List devuelve las tareas pendientes, ordenadas por id.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;tags&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-str">&quot;Tasks&quot;</span>
+        <span class="j-punct">]</span>
+      <span class="j-punct">}</span><span class="j-punct">,</span>
+      <span class="j-key">&quot;post&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+        <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Create agrega una tarea.\n\nSin priority, la tarea es normal. Dos tareas no pueden tener el mismo\ntítulo.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;operationId&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;TasksControllerCreate&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;requestBody&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;application/json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/CreateTaskBody&quot;</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;required&quot;</span><span class="j-punct">:</span> <span class="j-lit">true</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;responses&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;201&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Task&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Created&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;400&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;A parameter or the body cannot be read&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;413&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The body is too large&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;415&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The body is not JSON&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;422&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The request has invalid values&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;default&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;An error: the status and the problem say which&quot;</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;summary&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Create agrega una tarea.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;tags&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-str">&quot;Tasks&quot;</span>
+        <span class="j-punct">]</span>
+      <span class="j-punct">}</span>
+    <span class="j-punct">}</span><span class="j-punct">,</span>
+    <span class="j-key">&quot;/tasks/{id}&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+      <span class="j-key">&quot;delete&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+        <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Delete borra una tarea completada.\n\nUna tarea pendiente no se borra: la respuesta es un 409 de tipo\nhttps://example.com/problems/task-not-done.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;operationId&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;TasksControllerDelete&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;parameters&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-punct">{</span>
+            <span class="j-key">&quot;in&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;path&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;name&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;id&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;required&quot;</span><span class="j-punct">:</span> <span class="j-lit">true</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;format&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;int64&quot;</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;minimum&quot;</span><span class="j-punct">:</span> <span class="j-num">1</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;integer&quot;</span>
+            <span class="j-punct">}</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">]</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;responses&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;204&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;No Content&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;400&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;A parameter or the body cannot be read&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;422&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The request has invalid values&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;default&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;An error: the status and the problem say which&quot;</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;summary&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Delete borra una tarea completada.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;tags&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-str">&quot;Tasks&quot;</span>
+        <span class="j-punct">]</span>
+      <span class="j-punct">}</span><span class="j-punct">,</span>
+      <span class="j-key">&quot;get&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+        <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Get devuelve una tarea por su id.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;operationId&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;TasksControllerGet&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;parameters&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-punct">{</span>
+            <span class="j-key">&quot;in&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;path&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;name&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;id&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;required&quot;</span><span class="j-punct">:</span> <span class="j-lit">true</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;format&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;int64&quot;</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;minimum&quot;</span><span class="j-punct">:</span> <span class="j-num">1</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;integer&quot;</span>
+            <span class="j-punct">}</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">]</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;responses&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;200&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Task&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;OK&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;400&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;A parameter or the body cannot be read&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;422&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The request has invalid values&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;default&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;An error: the status and the problem say which&quot;</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;summary&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Get devuelve una tarea por su id.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;tags&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-str">&quot;Tasks&quot;</span>
+        <span class="j-punct">]</span>
+      <span class="j-punct">}</span><span class="j-punct">,</span>
+      <span class="j-key">&quot;patch&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+        <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Update cambia una tarea.\n\nSolo cambian los campos que trae el cuerpo.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;operationId&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;TasksControllerUpdate&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;parameters&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-punct">{</span>
+            <span class="j-key">&quot;in&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;path&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;name&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;id&quot;</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;required&quot;</span><span class="j-punct">:</span> <span class="j-lit">true</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;format&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;int64&quot;</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;minimum&quot;</span><span class="j-punct">:</span> <span class="j-num">1</span><span class="j-punct">,</span>
+              <span class="j-key">&quot;type&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;integer&quot;</span>
+            <span class="j-punct">}</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">]</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;requestBody&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;application/json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/UpdateTaskBody&quot;</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;required&quot;</span><span class="j-punct">:</span> <span class="j-lit">true</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;responses&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+          <span class="j-key">&quot;200&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Task&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;OK&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;400&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;A parameter or the body cannot be read&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;413&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The body is too large&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;415&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The body is not JSON&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;422&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;The request has invalid values&quot;</span>
+          <span class="j-punct">}</span><span class="j-punct">,</span>
+          <span class="j-key">&quot;default&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+            <span class="j-key">&quot;content&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+              <span class="j-key">&quot;application/problem+json&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                <span class="j-key">&quot;schema&quot;</span><span class="j-punct">:</span> <span class="j-punct">{</span>
+                  <span class="j-key">&quot;$ref&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;#/components/schemas/Problem&quot;</span>
+                <span class="j-punct">}</span>
+              <span class="j-punct">}</span>
+            <span class="j-punct">}</span><span class="j-punct">,</span>
+            <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;An error: the status and the problem say which&quot;</span>
+          <span class="j-punct">}</span>
+        <span class="j-punct">}</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;summary&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Update cambia una tarea.&quot;</span><span class="j-punct">,</span>
+        <span class="j-key">&quot;tags&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+          <span class="j-str">&quot;Tasks&quot;</span>
+        <span class="j-punct">]</span>
+      <span class="j-punct">}</span>
+    <span class="j-punct">}</span>
+  <span class="j-punct">}</span><span class="j-punct">,</span>
+  <span class="j-key">&quot;tags&quot;</span><span class="j-punct">:</span> <span class="j-punct">[</span>
+    <span class="j-punct">{</span>
+      <span class="j-key">&quot;description&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;TasksController atiende las rutas de las tareas.&quot;</span><span class="j-punct">,</span>
+      <span class="j-key">&quot;name&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;Tasks&quot;</span>
+    <span class="j-punct">}</span>
+  <span class="j-punct">]</span><span class="j-punct">,</span>
+  <span class="j-key">&quot;x-generator&quot;</span><span class="j-punct">:</span> <span class="j-str">&quot;netman&quot;</span>
+<span class="j-punct">}</span></code></pre></div><p class="nm-pg-placeholder" data-placeholder data-astro-cid-jlclur2c>Pulsa <strong data-astro-cid-jlclur2c>Enviar</strong> para ver la respuesta.</p><details class="nm-pg-curl" data-astro-cid-jlclur2c><summary data-astro-cid-jlclur2c>Equivalente con curl</summary><div class="nm-pg-curl-box" data-astro-cid-jlclur2c><pre id="pg-12-openapi-q8oke9-0-curl" data-astro-cid-jlclur2c>curl -i 'http://localhost:8080/openapi.json'</pre><button type="button" class="nm-btn nm-btn-small" data-nm-copy="curl -i 'http://localhost:8080/openapi.json'" data-astro-cid-jlclur2c><span data-nm-copy-label data-astro-cid-jlclur2c>Copiar</span></button></div></details></div><p class="nm-visually-hidden" aria-live="polite" data-live data-astro-cid-jlclur2c></p></section><script type="module" src="/netman/_astro/RequestPlayground.astro_astro_type_script_index_0_lang.C7Iy4Ezn.js"></script>
+<div class="sl-heading-wrapper level-h2"><h2 id="las-operaciones">Las operaciones</h2><a class="sl-anchor-link" href="#las-operaciones"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Las operaciones»</span></a></div>
+<p>Cada ruta es una operación:</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>De dónde sale</th>
+<th>En el tutorial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">operationId</code></td>
+<td><code dir="auto">ControllerMétodo</code></td>
+<td><code dir="auto">TasksControllerList</code></td>
+</tr>
+<tr>
+<td><code dir="auto">tags</code></td>
+<td>el controller sin <code dir="auto">Controller</code></td>
+<td><code dir="auto">Tasks</code></td>
+</tr>
+<tr>
+<td><code dir="auto">summary</code></td>
+<td>la primera oración del comentario del handler</td>
+<td><code dir="auto">List devuelve las tareas pendientes, ordenadas por id.</code></td>
+</tr>
+<tr>
+<td><code dir="auto">description</code></td>
+<td>el comentario entero del handler, sin sus directivas</td>
+<td>la oración y el párrafo que sigue</td>
+</tr>
+</tbody>
+</table>
+<p>El <code dir="auto">operationId</code> es también el nombre del método del
+<a href="/netman/docs/guias/pruebas/">cliente de pruebas</a>. netman no quita el nombre del
+método del comentario: escríbelo pensando en quien lee la documentación.</p>
+<p>Escribe el resumen y la descripción junto al handler, en el controller
+de <code dir="auto">internal/&lt;feature&gt;/api</code>. El comentario del tipo del controller describe
+el tag. Si dos controllers comparten un tag y lo describen con textos
+distintos, <strong>NT108</strong> avisa y OpenAPI conserva la primera descripción.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="paths-path-y-">Paths: <code dir="auto">{path...}</code> y <code dir="auto">{$}</code></h3><a class="sl-anchor-link" href="#paths-path-y-"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Paths: {path...} y {$}»</span></a></div>
+<p>Las rutas de netman son patrones de <code dir="auto">net/http</code>, y OpenAPI no tiene ni
+<code dir="auto">{nombre...}</code> ni <code dir="auto">{$}</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Patrón de la ruta</th>
+<th>Path en OpenAPI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">/files/{path...}</code></td>
+<td><code dir="auto">/files/{path}</code></td>
+</tr>
+<tr>
+<td><code dir="auto">/items/{$}</code></td>
+<td><code dir="auto">/items/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Dos rutas que así quedan con el mismo path y el mismo método son <strong>una sola
+operación</strong>: <code dir="auto">openapi.json</code> describe la última, y netman avisa de la otra con
+<strong>NT107</strong>. Es un aviso: netman genera igual, y la app sirve las dos rutas.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="parámetros">Parámetros</h3><a class="sl-anchor-link" href="#parámetros"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Parámetros»</span></a></div>
+<p>Cada parámetro lleva el esquema de <strong>cómo lo lee netman</strong>:</p>
+<ul>
+<li>el de su tipo de base: <code dir="auto">integer</code> con su <code dir="auto">format</code>, <code dir="auto">boolean</code>, <code dir="auto">string</code>…;</li>
+<li>un slice, <code dir="auto">array</code> con sus <code dir="auto">items</code>;</li>
+<li><code dir="auto">string</code> si el tipo tiene <code dir="auto">UnmarshalText</code> (<code dir="auto">time.Time</code> es <code dir="auto">string</code> con
+<code dir="auto">format: date-time</code>). Entonces sus reglas <code dir="auto">validate</code> solo dicen si es
+obligatorio: hablan del valor que lee <code dir="auto">UnmarshalText</code>, no del texto.</li>
+</ul>
+<p>Un parámetro del path siempre es <code dir="auto">required</code>. Uno de la query, de una
+cabecera o de una cookie lo es si tiene la regla <code dir="auto">required</code>. Las demás reglas
+van en su esquema. El comentario de documentación encima del campo de <code dir="auto">In</code> da
+la descripción del parámetro, como en <code dir="auto">X-Limit</code> del tutorial:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"description"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"Limit indica cuántas tareas devolver como máximo. Con 0 se devuelven todas."</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"in"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"header"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"name"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"X-Limit"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"schema"</span><span style="--0:#E6EDF3;--1:#1F2328">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"format"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"int64"</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"maximum"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">50</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"minimum"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">0</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"integer"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="{  &quot;description&quot;: &quot;Limit indica cuántas tareas devolver como máximo. Con 0 se devuelven todas.&quot;,  &quot;in&quot;: &quot;header&quot;,  &quot;name&quot;: &quot;X-Limit&quot;,  &quot;schema&quot;: {    &quot;format&quot;: &quot;int64&quot;,    &quot;maximum&quot;: 50,    &quot;minimum&quot;: 0,    &quot;type&quot;: &quot;integer&quot;  }}"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="respuestas">Respuestas</h3><a class="sl-anchor-link" href="#respuestas"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Respuestas»</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Respuesta</th>
+<th>Cuándo va</th>
+<th>Esquema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>el status de la ruta (200, o el de <code dir="auto">//netman:status</code>)</td>
+<td>siempre</td>
+<td>el de <code dir="auto">Out</code>, en <code dir="auto">application/json</code>; un 204 no tiene contenido</td>
+</tr>
+<tr>
+<td><code dir="auto">400</code></td>
+<td>si la ruta lee parámetros o un cuerpo</td>
+<td><code dir="auto">Problem</code></td>
+</tr>
+<tr>
+<td><code dir="auto">413</code> y <code dir="auto">415</code></td>
+<td>si la ruta lee un cuerpo</td>
+<td><code dir="auto">Problem</code></td>
+</tr>
+<tr>
+<td><code dir="auto">422</code></td>
+<td>si la ruta tiene reglas <code dir="auto">validate</code></td>
+<td><code dir="auto">Problem</code></td>
+</tr>
+<tr>
+<td><code dir="auto">default</code></td>
+<td>siempre</td>
+<td><code dir="auto">Problem</code></td>
+</tr>
+</tbody>
+</table>
+<p>Las respuestas de error van en <code dir="auto">application/problem+json</code>, con el esquema
+<code dir="auto">Problem</code> de <code dir="auto">components</code>: el de <code dir="auto">netman.Problem</code>, igual en todos los
+documentos de netman.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="los-esquemas">Los esquemas</h2><a class="sl-anchor-link" href="#los-esquemas"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Los esquemas»</span></a></div>
+<p>El cuerpo y la respuesta llevan el esquema de su tipo Go <strong>como lo escribe
+<code dir="auto">encoding/json</code></strong>:</p>
+<table>
+<thead>
+<tr>
+<th>En Go</th>
+<th>En el esquema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>el tag <code dir="auto">json:"nombre"</code></td>
+<td>el nombre de la propiedad</td>
+</tr>
+<tr>
+<td>un campo con la opción <code dir="auto">string</code></td>
+<td><code dir="auto">string</code></td>
+</tr>
+<tr>
+<td>un campo embebido</td>
+<td>sus campos, promovidos; entre dos con el mismo nombre queda el menos profundo</td>
+</tr>
+<tr>
+<td>un puntero</td>
+<td>admite <code dir="auto">null</code></td>
+</tr>
+<tr>
+<td><code dir="auto">time.Time</code></td>
+<td><code dir="auto">string</code> con <code dir="auto">format: date-time</code></td>
+</tr>
+<tr>
+<td><code dir="auto">[]byte</code></td>
+<td><code dir="auto">string</code> en base64</td>
+</tr>
+<tr>
+<td>un slice o un map</td>
+<td><code dir="auto">array</code> u <code dir="auto">object</code></td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Nota" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg class="starlight-aside__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Nota</p><div class="starlight-aside__content"><p>Un slice o un map <code dir="auto">nil</code> se escribe en JSON como <code dir="auto">null</code>, y el esquema no lo
+dice: es <code dir="auto">array</code> u <code dir="auto">object</code>. Si tu cliente no espera <code dir="auto">null</code>, inicializa el
+slice (<code dir="auto">[]Task{}</code>), como hace el <code dir="auto">List</code> del tutorial.</p></div></aside>
+<p>El comentario de documentación encima de cada campo que se escribe en JSON
+describe su propiedad, incluso si el esquema tiene un <code dir="auto">$ref</code>. Se conservan los
+nombres y los párrafos. Las notas al final de la línea y las directivas se
+omiten.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="componentes">Componentes</h3><a class="sl-anchor-link" href="#componentes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Componentes»</span></a></div>
+<p>Cada struct con nombre es un componente de <code dir="auto">components.schemas</code>, y las
+operaciones lo nombran con <code dir="auto">$ref</code>. En el tutorial son <code dir="auto">Task</code>,
+<code dir="auto">CreateTaskBody</code>, <code dir="auto">UpdateTaskBody</code> y <code dir="auto">Problem</code>. El comentario de documentación encima del tipo
+describe el componente. En un bloque <code dir="auto">type (...)</code> se usa el comentario
+propio de cada tipo. netman recoge los comentarios de los DTO del módulo de
+la aplicación, incluidos los que se importan de otros paquetes. Los DTO de
+otros módulos aportan su esquema sin sus descripciones.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Componente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Page[User]</code></td>
+<td><code dir="auto">Page_User</code></td>
+</tr>
+<tr>
+<td><code dir="auto">Page[[]User]</code></td>
+<td><code dir="auto">Page_UserList</code></td>
+</tr>
+<tr>
+<td><code dir="auto">Page[*User]</code></td>
+<td><code dir="auto">Page_NullableUser</code></td>
+</tr>
+<tr>
+<td><code dir="auto">Page[map[string]User]</code></td>
+<td><code dir="auto">Page_MapOfUser</code></td>
+</tr>
+<tr>
+<td><code dir="auto">users.User</code> y <code dir="auto">other.User</code></td>
+<td><code dir="auto">User</code> el primero, <code dir="auto">OtherUser</code> el segundo</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Cada instancia de un <strong>tipo genérico</strong> es un componente distinto, con el
+nombre de sus argumentos.</li>
+<li>Dos tipos con el <strong>mismo nombre en paquetes distintos</strong> son dos
+componentes: el segundo lleva el nombre de su paquete delante.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="las-reglas-de-tagman-en-json-schema">Las reglas de tagman en JSON Schema</h2><a class="sl-anchor-link" href="#las-reglas-de-tagman-en-json-schema"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Las reglas de tagman en JSON Schema»</span></a></div>
+<p>Las reglas <code dir="auto">validate</code> de un campo pasan a su esquema, así que el documento
+dice lo mismo que la validación:</p>
+<table>
+<thead>
+<tr>
+<th>Regla de tagman</th>
+<th>JSON Schema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">required</code></td>
+<td>en <code dir="auto">required</code> del objeto; strings con <code dir="auto">minLength: 1</code>, slices con <code dir="auto">minItems: 1</code>, maps con <code dir="auto">minProperties: 1</code>, números con <code dir="auto">not: {const: 0}</code>, <code dir="auto">bool</code> con <code dir="auto">const: true</code>; un puntero deja de admitir <code dir="auto">null</code></td>
+</tr>
+<tr>
+<td><code dir="auto">min</code>, <code dir="auto">max</code>, <code dir="auto">len</code></td>
+<td><code dir="auto">minimum</code>/<code dir="auto">maximum</code>, <code dir="auto">minLength</code>/<code dir="auto">maxLength</code>, <code dir="auto">minItems</code>/<code dir="auto">maxItems</code> o <code dir="auto">minProperties</code>/<code dir="auto">maxProperties</code> según el tipo</td>
+</tr>
+<tr>
+<td><code dir="auto">gt</code>, <code dir="auto">gte</code>, <code dir="auto">lt</code>, <code dir="auto">lte</code></td>
+<td><code dir="auto">exclusiveMinimum</code>, <code dir="auto">minimum</code>, <code dir="auto">exclusiveMaximum</code>, <code dir="auto">maximum</code></td>
+</tr>
+<tr>
+<td><code dir="auto">eq</code>, <code dir="auto">ne</code>, <code dir="auto">oneof</code></td>
+<td><code dir="auto">const</code>, <code dir="auto">not: {const}</code>, <code dir="auto">enum</code></td>
+</tr>
+<tr>
+<td><code dir="auto">email</code>, <code dir="auto">url</code>, <code dir="auto">uuid</code>, <code dir="auto">ip</code></td>
+<td><code dir="auto">format</code>: <code dir="auto">email</code>, <code dir="auto">uri</code>, <code dir="auto">uuid</code>, <code dir="auto">ipv4</code>/<code dir="auto">ipv6</code></td>
+</tr>
+<tr>
+<td><code dir="auto">alpha</code>, <code dir="auto">alphanum</code>, <code dir="auto">numeric</code>, <code dir="auto">lowercase</code>, <code dir="auto">uppercase</code>, <code dir="auto">contains</code>, <code dir="auto">startswith</code>, <code dir="auto">endswith</code></td>
+<td><code dir="auto">pattern</code></td>
+</tr>
+<tr>
+<td><code dir="auto">dive</code></td>
+<td>las reglas siguientes van en <code dir="auto">items</code> o <code dir="auto">additionalProperties</code></td>
+</tr>
+<tr>
+<td><code dir="auto">omitempty</code></td>
+<td><code dir="auto">anyOf</code> entre el valor vacío y las reglas; el valor vacío de un puntero es <code dir="auto">null</code></td>
+</tr>
+<tr>
+<td>regla propia</td>
+<td><code dir="auto">x-tagman-rules: [{"rule": "cuit"}]</code>, con <code dir="auto">params</code> si los lleva</td>
+</tr>
+</tbody>
+</table>
+<p>Cómo se combinan:</p>
+<ul>
+<li><strong>Las reglas de un campo valen todas a la vez.</strong> De dos cotas queda la más
+estricta: <code dir="auto">min=3,required</code> es <code dir="auto">minLength: 3</code>.</li>
+<li><strong>Dos reglas con la misma palabra clave van en <code dir="auto">allOf</code>.</strong></li>
+<li><strong>Las reglas de lo que apunta un puntero no rechazan <code dir="auto">null</code></strong>: un puntero
+puede venir vacío. La excepción es <code dir="auto">required</code>, con la que el puntero deja
+de admitir <code dir="auto">null</code>.</li>
+<li><strong>Una regla de un tagman más nuevo</strong>, que netman todavía no conoce, sale en
+<code dir="auto">x-tagman-rules</code>, como una regla propia.</li>
+</ul>
+<p>Así quedan los dos cuerpos del tutorial:</p>
+<starlight-tabs data-astro-cid-scn3uvmv="true"><div class="tablist-wrapper not-content" data-astro-cid-scn3uvmv><ul role="tablist" data-astro-cid-scn3uvmv><li role="presentation" class="tab" data-astro-cid-scn3uvmv><a role="tab" href="#tab-panel-0-0" id="tab-0-0" aria-selected="true" tabindex="0" data-astro-cid-scn3uvmv>CreateTaskBody</a></li><li role="presentation" class="tab" data-astro-cid-scn3uvmv><a role="tab" href="#tab-panel-0-1" id="tab-0-1" aria-selected="false" tabindex="-1" data-astro-cid-scn3uvmv>UpdateTaskBody</a></li></ul></div><div id="tab-panel-0-0" aria-labelledby="tab-0-0" role="tabpanel"><p>Con <code dir="auto">required,max=100</code> en <code dir="auto">Title</code>, <code dir="auto">omitempty,oneof=low normal high</code> en
+<code dir="auto">Priority</code> y <code dir="auto">max=5,dive,required,max=20</code> en <code dir="auto">Tags</code>:</p><div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"description"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"CreateTaskBody es la tarea nueva."</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"properties"</span><span style="--0:#E6EDF3;--1:#1F2328">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"priority"</span><span style="--0:#E6EDF3;--1:#1F2328">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"allOf"</span><span style="--0:#E6EDF3;--1:#1F2328">: [{ </span><span style="--0:#7EE787;--1:#116329">"anyOf"</span><span style="--0:#E6EDF3;--1:#1F2328">: [{ </span><span style="--0:#7EE787;--1:#116329">"const"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">""</span><span style="--0:#E6EDF3;--1:#1F2328"> }, { </span><span style="--0:#7EE787;--1:#116329">"enum"</span><span style="--0:#E6EDF3;--1:#1F2328">: [</span><span style="--0:#A5D6FF;--1:#0A3069">"low"</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#A5D6FF;--1:#0A3069">"normal"</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#A5D6FF;--1:#0A3069">"high"</span><span style="--0:#E6EDF3;--1:#1F2328">] }] }],</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"string"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"tags"</span><span style="--0:#E6EDF3;--1:#1F2328">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"items"</span><span style="--0:#E6EDF3;--1:#1F2328">: { </span><span style="--0:#7EE787;--1:#116329">"maxLength"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">20</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"minLength"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">1</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"string"</span><span style="--0:#E6EDF3;--1:#1F2328"> },</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"maxItems"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">5</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"array"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"title"</span><span style="--0:#E6EDF3;--1:#1F2328">: { </span><span style="--0:#7EE787;--1:#116329">"maxLength"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">100</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"minLength"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">1</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"string"</span><span style="--0:#E6EDF3;--1:#1F2328"> }</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"required"</span><span style="--0:#E6EDF3;--1:#1F2328">: [</span><span style="--0:#A5D6FF;--1:#0A3069">"title"</span><span style="--0:#E6EDF3;--1:#1F2328">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"object"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="{  &#x22;description&#x22;: &#x22;CreateTaskBody es la tarea nueva.&#x22;,  &#x22;properties&#x22;: {    &#x22;priority&#x22;: {      &#x22;allOf&#x22;: [{ &#x22;anyOf&#x22;: [{ &#x22;const&#x22;: &#x22;&#x22; }, { &#x22;enum&#x22;: [&#x22;low&#x22;, &#x22;normal&#x22;, &#x22;high&#x22;] }] }],      &#x22;type&#x22;: &#x22;string&#x22;    },    &#x22;tags&#x22;: {      &#x22;items&#x22;: { &#x22;maxLength&#x22;: 20, &#x22;minLength&#x22;: 1, &#x22;type&#x22;: &#x22;string&#x22; },      &#x22;maxItems&#x22;: 5,      &#x22;type&#x22;: &#x22;array&#x22;    },    &#x22;title&#x22;: { &#x22;maxLength&#x22;: 100, &#x22;minLength&#x22;: 1, &#x22;type&#x22;: &#x22;string&#x22; }  },  &#x22;required&#x22;: [&#x22;title&#x22;],  &#x22;type&#x22;: &#x22;object&#x22;}"><div></div></button></div></figure></div></div><div id="tab-panel-0-1" aria-labelledby="tab-0-1" role="tabpanel" hidden><p>Punteros, con <code dir="auto">min=1,max=100</code> en <code dir="auto">Title</code> y <code dir="auto">oneof=low normal high</code> en
+<code dir="auto">Priority</code>: las reglas valen para lo que apuntan, y <code dir="auto">null</code> sigue valiendo.</p><div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"description"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"UpdateTaskBody tiene punteros: un campo que no viene en el JSON queda en</span><span style="--0:#FF7B72;--1:#CA212D">\n</span><span style="--0:#A5D6FF;--1:#0A3069">nil, y la tarea lo conserva. Las reglas valen para lo que apuntan, cuando</span><span style="--0:#FF7B72;--1:#CA212D">\n</span><span style="--0:#A5D6FF;--1:#0A3069">viene."</span><span style="--0:#E6EDF3;--1:#1F2328">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"properties"</span><span style="--0:#E6EDF3;--1:#1F2328">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"done"</span><span style="--0:#E6EDF3;--1:#1F2328">: { </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: [</span><span style="--0:#A5D6FF;--1:#0A3069">"boolean"</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#A5D6FF;--1:#0A3069">"null"</span><span style="--0:#E6EDF3;--1:#1F2328">] },</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"priority"</span><span style="--0:#E6EDF3;--1:#1F2328">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"allOf"</span><span style="--0:#E6EDF3;--1:#1F2328">: [{ </span><span style="--0:#7EE787;--1:#116329">"anyOf"</span><span style="--0:#E6EDF3;--1:#1F2328">: [{ </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"null"</span><span style="--0:#E6EDF3;--1:#1F2328"> }, { </span><span style="--0:#7EE787;--1:#116329">"enum"</span><span style="--0:#E6EDF3;--1:#1F2328">: [</span><span style="--0:#A5D6FF;--1:#0A3069">"low"</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#A5D6FF;--1:#0A3069">"normal"</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#A5D6FF;--1:#0A3069">"high"</span><span style="--0:#E6EDF3;--1:#1F2328">] }] }],</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: [</span><span style="--0:#A5D6FF;--1:#0A3069">"string"</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#A5D6FF;--1:#0A3069">"null"</span><span style="--0:#E6EDF3;--1:#1F2328">]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">    </span></span><span style="--0:#E6EDF3;--1:#1F2328">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7EE787;--1:#116329">"title"</span><span style="--0:#E6EDF3;--1:#1F2328">: { </span><span style="--0:#7EE787;--1:#116329">"maxLength"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">100</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"minLength"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#79C0FF;--1:#0550AE">1</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: [</span><span style="--0:#A5D6FF;--1:#0A3069">"string"</span><span style="--0:#E6EDF3;--1:#1F2328">, </span><span style="--0:#A5D6FF;--1:#0A3069">"null"</span><span style="--0:#E6EDF3;--1:#1F2328">] }</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#E6EDF3;--1:#1F2328">  </span></span><span style="--0:#E6EDF3;--1:#1F2328">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7EE787;--1:#116329">"type"</span><span style="--0:#E6EDF3;--1:#1F2328">: </span><span style="--0:#A5D6FF;--1:#0A3069">"object"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6EDF3;--1:#1F2328">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copiar al portapapeles" data-copied="¡Copiado!" data-code="{  &#x22;description&#x22;: &#x22;UpdateTaskBody tiene punteros: un campo que no viene en el JSON queda en\nnil, y la tarea lo conserva. Las reglas valen para lo que apuntan, cuando\nviene.&#x22;,  &#x22;properties&#x22;: {    &#x22;done&#x22;: { &#x22;type&#x22;: [&#x22;boolean&#x22;, &#x22;null&#x22;] },    &#x22;priority&#x22;: {      &#x22;allOf&#x22;: [{ &#x22;anyOf&#x22;: [{ &#x22;type&#x22;: &#x22;null&#x22; }, { &#x22;enum&#x22;: [&#x22;low&#x22;, &#x22;normal&#x22;, &#x22;high&#x22;] }] }],      &#x22;type&#x22;: [&#x22;string&#x22;, &#x22;null&#x22;]    },    &#x22;title&#x22;: { &#x22;maxLength&#x22;: 100, &#x22;minLength&#x22;: 1, &#x22;type&#x22;: [&#x22;string&#x22;, &#x22;null&#x22;] }  },  &#x22;type&#x22;: &#x22;object&#x22;}"><div></div></button></div></figure></div></div></starlight-tabs><script type="module">var e=class e extends HTMLElement{static#e=new Map;tabs;panels;#t;#n=`starlight-synced-tabs__`;constructor(){super();let t=this.querySelector(`[role="tablist"]`);if(this.tabs=[...t.querySelectorAll(`[role="tab"]`)],this.panels=[...this.querySelectorAll(`:scope > [role="tabpanel"]`)],this.#t=this.dataset.syncKey,this.#t){let t=e.#e.get(this.#t)??[];t.push(this),e.#e.set(this.#t,t)}this.tabs.forEach((e,n)=>{e.addEventListener(`click`,e=>{e.preventDefault();let r=t.querySelector(`[aria-selected="true"]`);e.currentTarget!==r&&this.switchTab(e.currentTarget,n)}),e.addEventListener(`keydown`,e=>{let t=this.tabs.indexOf(e.currentTarget),n=e.key===`ArrowLeft`?t-1:e.key===`ArrowRight`?t+1:e.key===`Home`?0:e.key===`End`?this.tabs.length-1:null;n!==null&&this.tabs[n]&&(e.preventDefault(),this.switchTab(this.tabs[n],n))})})}switchTab(t,n,r=!0){if(!t)return;let i=r?this.getBoundingClientRect().top:0;this.tabs.forEach(e=>{e.setAttribute(`aria-selected`,`false`),e.setAttribute(`tabindex`,`-1`)}),this.panels.forEach(e=>{e.hidden=!0});let a=this.panels[n];a&&(a.hidden=!1),t.removeAttribute(`tabindex`),t.setAttribute(`aria-selected`,`true`),r&&(t.focus(),e.#i(this,t),window.scrollTo({top:window.scrollY+(this.getBoundingClientRect().top-i),behavior:`instant`}))}#r(e){this.#t&&typeof localStorage<`u`&&localStorage.setItem(this.#n+this.#t,e)}static#i(t,n){let r=t.#t,i=e.#a(n);if(!r||!i)return;let a=e.#e.get(r);if(a){for(let n of a){if(n===t)continue;let r=n.tabs.findIndex(t=>e.#a(t)===i);r!==-1&&n.switchTab(n.tabs[r],r,!1)}t.#r(i)}}static#a(e){return e.textContent?.trim()}};customElements.define(`starlight-tabs`,e);</script>
+<div class="sl-heading-wrapper level-h2"><h2 id="errores-frecuentes">Errores frecuentes</h2><a class="sl-anchor-link" href="#errores-frecuentes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Errores frecuentes»</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Severidad</th>
+<th>Qué pasa</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/netman/docs/reglas/diagnosticos/#nt009">NT009</a></td>
+<td>error</td>
+<td>donde va <code dir="auto">openapi.json</code> hay un archivo que netman no generó</td>
+<td>muévelo o cámbiale el nombre; si es uno de netman editado, bórralo</td>
+</tr>
+<tr>
+<td><a href="/netman/docs/reglas/diagnosticos/#nt103">NT103</a></td>
+<td>error</td>
+<td>la ruta de <code dir="auto">//netman:openapi</code> choca con una ruta</td>
+<td>elige otra ruta para el archivo</td>
+</tr>
+<tr>
+<td><a href="/netman/docs/reglas/diagnosticos/#nt107">NT107</a></td>
+<td>aviso</td>
+<td>dos rutas son la misma operación en OpenAPI</td>
+<td><code dir="auto">openapi.json</code> describe solo la última; si quieres las dos, cambia una de las rutas</td>
+</tr>
+<tr>
+<td><a href="/netman/docs/reglas/diagnosticos/#nt108">NT108</a></td>
+<td>aviso</td>
+<td>dos controllers describen el mismo tag con textos distintos</td>
+<td>usa la misma descripción en ambos controllers</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="ver-también">Ver también</h2><a class="sl-anchor-link" href="#ver-también"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Ver también»</span></a></div>
+<ul>
+<li>Tutorial: <a href="/netman/docs/tutorial/12-openapi/">paso 12, OpenAPI</a> y
+<a href="/netman/docs/tutorial/13-produccion/">paso 13, A producción</a> (<code dir="auto">-check</code> en CI).</li>
+<li><a href="/netman/docs/directivas/">Directivas</a>: <code dir="auto">//netman:title</code>,
+<code dir="auto">//netman:version</code> y <code dir="auto">//netman:openapi</code>.</li>
+<li><a href="/netman/docs/guias/peticion/">La petición: In</a>: los parámetros y las reglas
+<code dir="auto">validate</code>.</li>
+<li><a href="/netman/docs/cli/">CLI</a>: <code dir="auto">-check</code>, <code dir="auto">-json</code> e <code dir="auto">-inspect</code>.</li>
+</ul></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/netman/docs/guias/pruebas/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Página anterior<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Pruebas</span></span></a><a href="/netman/docs/guias/proyecto-existente/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Siguiente página<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>En un módulo que ya existe</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

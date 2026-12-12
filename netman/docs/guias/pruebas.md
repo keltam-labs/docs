@@ -1,0 +1,255 @@
+# Pruebas
+
+El cliente generado netmanClient, los errores como *netman.Problem, newmanReplace para reemplazar módulos y netmanHandler con httptest.
+
+Con esta guía vas a probar tu API entera sin levantar un servidor: con el cliente tipado que genera netman llamas a cada ruta con su `In`, recibes su `Out` o su error, y reemplazas los módulos que quieras aislar.
+
+## Lo que genera netman
+
+Netman escribe `cmd/server/netman_gen_test.go` junto al `main` de la app. Pon en ese paquete las pruebas HTTP. Los casos de uso se prueban en `internal/<feature>/usecase` con repositorios falsos y las fuentes en `internal/<feature>/data/datasource` con pruebas de integración.
+
+| Nombre | Qué es |
+| --- | --- |
+| `netmanClient` | un cliente con un método por ruta |
+| `newNetmanClient()` | crea el cliente, con la configuración con la que arranca la app |
+| `c.Header` | un `http.Header` que va en cada petición del cliente |
+
+Al ser un `_test.go`, ni el cliente ni `httptest` llegan a tu binario. Y como es un archivo generado, se reescribe cada vez que cambias una ruta: no se edita.
+
+Además, las pruebas pueden usar funciones de los otros archivos generados:
+
+| Nombre | De | Qué es |
+| --- | --- | --- |
+| `newmanReplace(t)` | `newman_gen.go` | reemplaza módulos mientras dura la prueba |
+| `netmanHandler()` | `netman_gen.go` | el router de la app, para servirlo con `httptest` |
+| `netmanConfig()` | `netman_gen.go` | la configuración de tu `NetmanConfig`, o `netman.Config{}` si no la declaras |
+
+## El cliente: `newNetmanClient()`
+
+El nombre de cada método junta el controller y el handler. `HelloControllerGreet` recibe `api.GreetIn` y devuelve `api.GreetingOut` y un error. Esta prueba de la app de `init` comprueba el saludo y el 404:
+
+**cmd/server/main_test.go**
+
+```go
+package main
+
+
+import (
+  "errors"
+  "net/http"
+  "testing"
+
+
+  "github.com/keltam-labs/netman"
+
+
+  "example.com/app/internal/hello/api"
+)
+
+
+// TestGreet calls the route in memory with netmanClient, from
+// netman_gen_test.go.
+func TestGreet(t *testing.T) {
+  client := newNetmanClient()
+  for _, c := range []struct {
+    shout bool
+    want  string
+  }{
+    {false, "Hello, Ada!"},
+    {true, "HELLO, ADA!"},
+  } {
+    got, err := client.HelloControllerGreet(api.GreetIn{Name: "Ada", Shout: c.shout})
+    if err != nil || got.Message != c.want {
+      t.Errorf("shout=%t: got %+v, %v, want %q", c.shout, got, err, c.want)
+    }
+  }
+
+
+  _, err := client.HelloControllerGreet(api.GreetIn{Name: "nobody"})
+  var p *netman.Problem
+  if !errors.As(err, &p) || p.Status != http.StatusNotFound || p.Detail != "nobody is not here" {
+    t.Errorf("want a 404, got %v", err)
+  }
+}
+```
+
+### Cómo arma la petición
+
+El cliente arma la petición como la mandaría un cliente HTTP, y la sirve **en memoria** con el router que sirve `netman.Run()`, envuelto en `netman.Handler`:
+
+| Campo de `In` | Cómo va |
+| --- | --- |
+| `path:"..."` | en el path, siempre, escapado |
+| `query:"..."` | en la query; un slice, una vez por elemento (`?tag=a&tag=b`) |
+| `header:"..."` | como cabecera; un slice, una vez por elemento |
+| `cookie:"..."` | como cookie |
+| `Body` | como JSON, con `Content-Type: application/json` |
+
+En la query, las cabeceras y las cookies, **los valores cero no se mandan**: `false`, `0` y `""` no aparecen en la petición, como si el cliente no los hubiera escrito. Un parámetro con `UnmarshalText` se escribe con su `MarshalText`; si el tipo no lo tiene, netman avisa al generar (NT206).
+
+Por ejemplo, `HelloControllerGreet(api.GreetIn{Name: "Ada", Shout: true})` arma `GET /hello/Ada?shout=true`.
+
+### La misma configuración que la app
+
+`newNetmanClient()` llama a tu `NetmanConfig`, así que las pruebas ven los middlewares globales y el límite del cuerpo. Lo único que cambia es el logger: las peticiones de las pruebas no se registran.
+
+`newNetmanClient()` hace panic si `NetmanConfig` devuelve un error o si un middleware no se puede construir: es el mismo caso en el que `netman.Run()` no arranca y sale con 1.
+
+## Los errores: `*netman.Problem`
+
+Si el status es 400 o mayor, el método devuelve un `*netman.Problem`. Como en `TestGreet`, usa `errors.As` para revisar `Status`, `Detail` o los errores de validación.
+
+Si el router devuelve un error en texto plano, el cliente lo convierte en un problema con el status y el texto en `Detail`. Un 204 devuelve el valor cero de `Out` y `nil`. Para consultar cabeceras de la respuesta usa [`httptest`](https://docs.keltam.com/netman/docs/guias/pruebas/#cabeceras-netmanhandler-y-httptest).
+
+## Cabeceras en cada petición: `c.Header`
+
+`c.Header` va en cada petición del cliente. Sirve para lo que mandaría un cliente real en todas, como un token:
+
+Asigna el token con `client.Header.Set("Authorization", "Bearer demo-token")` antes de llamar a la ruta protegida del [ejemplo de guard](https://docs.keltam.com/netman/docs/guias/guards-middlewares/#guards).
+
+## Reemplazar módulos: `newmanReplace(t)`
+
+Los singletons se comparten entre las pruebas del paquete. `newmanReplace(t)` permite sustituir un proveedor durante una prueba. Para aislar la fuente al probar una ruta, sustituye la interfaz que usa el controller o su caso de uso:
+
+**cmd/server/greeting_fake_test.go**
+
+```go
+package main
+
+
+import (
+  "context"
+  "testing"
+
+
+  "example.com/app/internal/hello/api"
+  "example.com/app/internal/hello/domain"
+)
+
+
+type greetingFake struct{}
+
+
+func (greetingFake) Find(context.Context, string) (domain.Greeting, error) {
+  return domain.Greeting{Message: "Hello from the fake!"}, nil
+}
+
+
+func TestGreetingWithFake(t *testing.T) {
+  newmanReplace(t).GreetingRepositoryAsGreetingRepository(greetingFake{})
+
+
+  got, err := newNetmanClient().HelloControllerGreet(api.GreetIn{Name: "Ada"})
+  if err != nil || got.Message != "Hello from the fake!" {
+    t.Fatalf("got %+v, %v", got, err)
+  }
+}
+```
+
+Reemplaza el proveedor antes de crear el cliente. Hazlo en pruebas secuenciales porque el reemplazo afecta al paquete entero. Con el `t.Cleanup` registrado por newman, se quita el reemplazo y los módulos afectados se reconstruyen la siguiente vez que se resuelven.
+
+## Cabeceras: `netmanHandler()` y `httptest`
+
+Para ver las cabeceras de la respuesta (las de los middlewares, por ejemplo), sirve la app en un servidor de prueba. `netmanHandler()` es el router, y `netman.Handler` le pone lo que `netman.Run()` pone a cada petición:
+
+Con `netmanConfig()`, la función generada que llama a tu `NetmanConfig`, el handler de prueba aplica la configuración de la app. El ejemplo comprueba las cabeceras de los tres niveles de middleware.
+
+**cmd/server/main_test.go**
+
+```go
+// TestHeaders ejecuta la app en memoria para comprobar las cabeceras de los middlewares, que el cliente no devuelve.
+func TestHeaders(t *testing.T) {
+  cfg, err := netmanConfig()
+  if err != nil {
+    t.Fatal(err)
+  }
+  handler := netman.Handler(cfg, netmanHandler())
+  resp := httptest.NewRecorder()
+  handler.ServeHTTP(resp, httptest.NewRequest(http.MethodGet, "/tasks", nil))
+  for name, want := range map[string]string{
+    "X-Frame-Options":             "DENY",     // de NetmanConfig
+    "Cache-Control":               "no-store", // del controller
+    "Access-Control-Allow-Origin": "*",        // de la ruta
+  } {
+    if got := resp.Header().Get(name); got != want {
+      t.Errorf("%s: %q, want %q", name, got, want)
+    }
+  }
+}
+```
+
+Con `netman.Config{}`, el servidor de prueba tiene los defaults de netman, sin los middlewares de `NetmanConfig`:
+
+```go
+srv := httptest.NewServer(netman.Handler(netman.Config{}, netmanHandler()))
+defer srv.Close()
+```
+
+Si un middleware no se puede construir, `netmanHandler()` responde a cada petición con un 500 y el error en el log.
+
+## El arranque: `main()` en un proceso hijo
+
+Las rutas se prueban con `newNetmanClient()` o con `netmanHandler()`. Una prueba que llama a `main()` no sirve: `netman.Run()` no devuelve. Si la app arranca, se queda sirviendo hasta el `-timeout` de `go test`; si no arranca, sale del proceso de pruebas.
+
+Para probar cómo arranca la aplicación (que sale con 1 si falla `NetmanConfig`, por ejemplo), la prueba corre el binario de pruebas en un proceso hijo que llama a `main()`. Con la app del [paso 10](https://docs.keltam.com/netman/docs/tutorial/10-configuracion/), que no arranca con `TAREAS_MAX_BODY_BYTES=mucho`:
+
+```go
+func TestMain(m *testing.M) {
+  if os.Getenv("TAREAS_RUN_MAIN") == "1" {
+    main() // netman.Run exits the process.
+  }
+  os.Exit(m.Run())
+}
+
+
+// TestStart runs main in a subprocess with invalid settings and checks its exit code.
+func TestStart(t *testing.T) {
+  // Stop the subprocess if the server starts.
+  ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+  defer cancel()
+  cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^$")
+  cmd.Env = append(os.Environ(), "TAREAS_RUN_MAIN=1", "PORT=0", "TAREAS_MAX_BODY_BYTES=mucho")
+  out, err := cmd.CombinedOutput()
+  if ctx.Err() != nil {
+    t.Fatalf("main did not exit: %v\n%s", err, out)
+  }
+  var exit *exec.ExitError
+  if !errors.As(err, &exit) || exit.ExitCode() != 1 || !bytes.Contains(out, []byte("netman: configuring the server")) {
+    t.Errorf("%v\n%s", err, out)
+  }
+}
+```
+
+- `-test.run=^$` hace que el proceso hijo no corra ninguna prueba: llega a `TestMain`, ve la variable y llama a `main()`.
+- `PORT=0` le da un puerto libre, por si la app arranca.
+- Los mensajes con los que sale `netman.Run()` están en [Servidor y NetmanConfig](https://docs.keltam.com/netman/docs/guias/configuracion/#el-arranque-netmanrun).
+
+## Nombres reservados
+
+`serve`, `newNetmanClient` y los nombres que empiezan con `netman` son del código generado en el paquete de `main`, **también en sus pruebas**. Un ayudante con uno de esos nombres es el error NT005. Al añadir `func netmanEditor() {}` al final del `cmd/server/main_test.go` que deja `init`:
+
+```plaintext
+cmd/server/main_test.go:37:6: netman: netmanEditor is reserved for code generated by netman; rename it (NT005)
+```
+
+En las pruebas tampoco se usan `netman.Register` ni `netman.App`, que son del código generado: es el error NT014, también en las del paquete `_test`.
+
+Comprueba lo que aprendisteQuieres comprobar que `GET /tasks` responde con `Cache-Control: no-store`. ¿Cómo?
+
+- Con `c.TasksControllerList(...)`: el cliente devuelve las cabeceras
+
+- Con `c.Header.Get("Cache-Control")` después de la llamada
+
+- Sirviendo `netman.Handler(cfg, netmanHandler())` con `httptest.NewServer` y leyendo la respuesta
+
+- No se puede probar sin arrancar la app con `netman.Run()`
+
+El cliente devuelve `Out` o el problema, no las cabeceras, y `c.Header` es lo que **manda**. Para las cabeceras de la respuesta, sirve el router con `httptest`.
+
+## Ver también
+
+- Tutorial: [paso 11, Pruebas con netmanClient](https://docs.keltam.com/netman/docs/tutorial/11-pruebas/).
+- [Módulos e inyección](https://docs.keltam.com/netman/docs/guias/modulos/): singletons y scoped, lo que `newmanReplace` reemplaza.
+- [Errores y validación](https://docs.keltam.com/netman/docs/guias/errores/): los problemas que vuelven como error.
+- [Servidor y NetmanConfig](https://docs.keltam.com/netman/docs/guias/configuracion/): la configuración que usa el cliente.
+- [NT005](https://docs.keltam.com/netman/docs/reglas/diagnosticos/#nt005) y [NT206](https://docs.keltam.com/netman/docs/reglas/diagnosticos/#nt206) en los diagnósticos, y NT011 y NT014 en [Diagnósticos](https://docs.keltam.com/netman/docs/reglas/diagnosticos/).

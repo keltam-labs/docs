@@ -1,0 +1,16 @@
+# Reglas ejecutables
+
+Distingue requisitos, prohibiciones y avisos de arquitectura al generar una aplicación.
+
+Las directivas declaran contratos que netman comprueba al generar. Un error de contrato detiene la generación. Después, Go comprueba los tipos y compila el código generado junto con el código de la aplicación.
+
+| Nivel | Regla | Resultado |
+| --- | --- | --- |
+| Debe (must) | Un prefijo de controller debe empezar con `/`. | [NT101](https://docs.keltam.com/netman/docs/reglas/diagnosticos/#nt101) si falta. |
+| Debe (must) | Un parámetro del path debe tener un campo con el tag `path` correspondiente. | [NT202](https://docs.keltam.com/netman/docs/reglas/diagnosticos/#nt202) si falta. |
+| No debe (must-not) | La aplicación no debe declarar `NewmanScope` en el paquete de salida. | [NT010](https://docs.keltam.com/netman/docs/reglas/diagnosticos/#nt010). |
+| No debe (must-not) | Un handler GET no debe declarar un cuerpo de entrada. | [NT204](https://docs.keltam.com/netman/docs/reglas/diagnosticos/#nt204). |
+
+`netman new` rechaza nombres de feature y pieza que no se ajustan a las reglas del [CLI](https://docs.keltam.com/netman/docs/cli/#netman-new). Al generar, [NT401 y NT402](https://docs.keltam.com/netman/docs/reglas/diagnosticos/#avisos-de-arquitectura) son avisos sobre dependencias entre capas y tags fuera de su capa. Consulta la [estructura](https://docs.keltam.com/netman/docs/guias/estructura/) para corregirlos.
+
+Después de editar una ruta, ejecuta `go generate ./...` y `go test ./...`. Añade `go tool netman -check ./...` en CI para detectar generados ausentes, desactualizados o sobrantes.
