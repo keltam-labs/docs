@@ -30,14 +30,14 @@ Sin el plugin de Kore, aplica KSP y agrega el procesador a la configuración del
 ```kotlin
 dependencies {
     // JVM
-    add("ksp", "com.keltam.kore:kore-compiler:0.1.0")
+    add("ksp", "com.keltam.kore:kore-compiler:0.2.0")
 }
 ```
 
 ```kotlin
 dependencies {
     // Multiplataforma
-    add("kspCommonMainMetadata", "com.keltam.kore:kore-compiler:0.1.0")
+    add("kspCommonMainMetadata", "com.keltam.kore:kore-compiler:0.2.0")
 }
 ```
 

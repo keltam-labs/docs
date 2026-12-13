@@ -9,7 +9,7 @@ Alinea la versión con la del resto de Kore.
 Configura el [acceso a GitHub Packages](https://docs.keltam.com/kore/referencia/versiones/#resolver-desde-github-packages).
 
 ```kotlin
-implementation("com.keltam.kore:kore-agent-ui:0.1.0")
+implementation("com.keltam.kore:kore-agent-ui:0.2.0")
 ```
 
 La app aporta un `LlmClient` y el `KoreDriver` de su navegación. Registra el cliente en Koin

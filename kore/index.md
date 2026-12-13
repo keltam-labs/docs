@@ -1,4 +1,4 @@
-Kore 0.1.0 · Kotlin y Compose Multiplatform
+Kore 0.2.0 · Kotlin y Compose Multiplatform
 
 # Arquitectura MVI verificada al compilar, para desarrollar con agentes
 
@@ -74,5 +74,5 @@ Configura primero el acceso privado. El inicio rápido incluye las credenciales 
 [Ir al inicio rápido](https://docs.keltam.com/kore/inicio-rapido/)
 
 ```sh
-go install github.com/keltam-labs/kore/cli/cmd/kore@v0.1.0
+go install github.com/keltam-labs/kore/cli/cmd/kore@v0.2.0
 ```
