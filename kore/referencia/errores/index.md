@@ -7,7 +7,7 @@ procesador incorpora al mensaje. Si KSP encuentra errores, los reporta y omite l
 
 Busca por anotación, por ejemplo `@QueueKey`, `@RemoteDS` o `@DtoMapper`, o pega una línea del build.
 
-Buscar por mensajeGrupoTodosOpciones y descubrimientoViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datos@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
+Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datos@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
 
 ## Opciones y descubrimiento
 
@@ -81,6 +81,100 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoViewModelsAccionesNavegaci�
   **Qué hacer** · Excluir también las pistas que lo incluyen o recompilarlas sin esa inclusión.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-4a9ce94887ce)
+
+## Design system
+
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N La lectura directa de `MaterialTheme.colorScheme` usa el tema de Material. Lee los colores del objeto del tema del design system.
+
+  **Qué hacer** · Leer `colors` del tema de marca.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-6ff2ed0946a9)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N La lectura directa de `MaterialTheme.typography` usa el tema de Material. Lee la tipografía del objeto del tema del design system.
+
+  **Qué hacer** · Leer `typography` del tema de marca.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-37b7bffd2eff)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N La lectura directa de `MaterialTheme.shapes` usa el tema de Material. Lee las formas del objeto del tema del design system.
+
+  **Qué hacer** · Leer `shapes` del tema de marca.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-0a08d12ba018)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N Color(...) fija un color. Usa un color por rol de `<Prefijo>Theme.colors`.
+
+  **Qué hacer** · Elegir un color semántico del tema.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-dc217e7b8416)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N Color.`<color>` fija un color. Usa un color por rol de `<Prefijo>Theme.colors`.
+
+  **Qué hacer** · Elegir un color semántico del tema.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-86e514881d7c)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N isSystemInDarkTheme() consulta el sistema. Lee `<Prefijo>Theme.isDark`.
+
+  **Qué hacer** · Consultar el modo efectivo del tema.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-386a0b6a6853)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N `<propiedad>` fija una propiedad tipográfica. Usa un rol de `<Prefijo>Theme.typography`.
+
+  **Qué hacer** · Elegir un rol tipográfico de la marca.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-ef33719a5bd5)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N `<forma>`(...) fija una medida. Usa una forma de `<Prefijo>Theme.shapes`.
+
+  **Qué hacer** · Elegir una forma con nombre para la pieza.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-49486c97f47b)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N copy(alpha = …) fija una transparencia. Usa un valor de Alpha con nombre.
+
+  **Qué hacer** · Mover la transparencia a un valor de `Alpha`.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-4c0c125c7409)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N @OutsideTheme requiere un motivo no vacío. Explica por qué la pieza queda fuera del tema.
+
+  **Qué hacer** · Añadir el motivo a la excepción.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-34f455aeaff9)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N `<clase>` requiere @Immutable. Anota la clase de colores del componente.
+
+  **Qué hacer** · Añadir `@Immutable` a la clase.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-b863f547e18f)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N `<clase>` requiere object `<objeto>` con fun colors que devuelva `<clase>`. Declara la fábrica de colores del componente.
+
+  **Qué hacer** · Declarar la fábrica con su tipo de retorno exacto.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-2542ad53d638)
+- Error · Design system
+
+  \[Kore\] `<archivo>`:N `<X>` recibe `<colores>`. Usa los colores propios del componente, `<clase>`.
+
+  **Qué hacer** · Usar la clase de colores del componente.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-fd87f8a4ecf7)
 
 ## ViewModels
 
@@ -1288,6 +1382,7 @@ Si una acción usa una ruta o un tipo de resultado fuera de su contrato, `Naviga
 | Kore (`<proyecto>`) requiere Gradle 9.6.0 o posterior. | Actualizar el wrapper. |
 | Kore (`<proyecto>`): el plugin de aplicación no coincide con la capa `<capa>`. Declara `kore { app() }` o mueve el módulo a `:apps:<nombre>`. | Declarar `app()` o usar la ruta de una app. |
 | Kore (`<proyecto>`): feature(…) requiere layer(…) si la ruta no identifica una capa. | Declarar `layer(...)` o usar una ruta reconocida. |
+| Kore (`<proyecto>`): el design system requiere KSP. Declara el plugin com.google.devtools.ksp. | Dejar KSP disponible para el launcher Android. |
 | El nombre de la feature de Kore no puede estar vacío. | Pasar un nombre a `feature(...)`. |
 
 Los diagnósticos de `koreCheckModules` comienzan con `Kore (<proyecto>): <configuración> → <dependencia>.`
@@ -1301,6 +1396,8 @@ y añaden una regla y su corrección.
 | Una feature no puede depender de ui ni de data de otra feature. | Depender de su `domain`. |
 | domain solo puede depender del domain de otras features. | Extraer el contrato a un `domain`. |
 | data solo puede depender de domain y core. | Usar un contrato en `domain` o un módulo de `core`. |
-| ui solo puede depender de domain, core y navigation. | Declarar el contrato en `domain` y conectarlo en `app`. |
+| ui solo puede depender de domain, core, navigation y design. | Declarar el contrato en `domain` y conectarlo en `app`. |
+| design solo puede depender de core y design. | Mover el contrato a `core` o declarar la capa del destino. |
+| `<capa>` no puede depender de design. | Usar `design` desde `ui`, `app` o `navigation`. |
 
 Consulta el [grafo de capas](https://docs.keltam.com/kore/guias/organizacion/#dependencias-de-proyecto).

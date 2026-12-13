@@ -35,6 +35,7 @@ Cada página de documentación ofrece un `index.md` junto al HTML, anunciado en 
 ## Conceptos
 
 - [Capas e inyección](https://docs.keltam.com/kore/guias/capas/): Separa las reglas del dominio, los datos y las dependencias de infraestructura.
+- [El design system](https://docs.keltam.com/kore/guias/design-system/): Integra el tema y los componentes de marca con las capas de Kore.
 - [Conceptos MVI](https://docs.keltam.com/kore/guias/conceptos/): Sigue el recorrido de un gesto desde Compose hasta el estado del ViewModel.
 - [Organización del proyecto](https://docs.keltam.com/kore/guias/organizacion/): Distribuye las features, sus capas, la navegación y las pruebas de un proyecto Kore.
 - [Multimódulo y plugin](https://docs.keltam.com/kore/guias/multimodulo/): Carga features directas y dependencias indirectas con el descubrimiento de Kore.
