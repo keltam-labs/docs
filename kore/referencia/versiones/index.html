@@ -107,11 +107,11 @@
 </tr>
 <tr>
 <td><code dir="auto">kore-speech</code></td>
-<td>Contrato y controladores de voz multiplataforma, con reconocedor integrado en Web JS y Wasm. Es opcional. <a href="/kore/guias/kore-speech/">Guía de voz</a>.</td>
+<td>Contrato y controladores de voz multiplataforma, con reconocedor integrado en Web JS y Wasm. Incluye <code dir="auto">WakeWord</code>, <code dir="auto">WakeWordMatcher</code>, <code dir="auto">WakeWordMatch</code>, <code dir="auto">WakeWordRecognizer</code>, <code dir="auto">WakeWordDetector</code>, <code dir="auto">WakeWordState</code> y <code dir="auto">FakeWakeWordRecognizer</code>. Usa <code dir="auto">KoreSpeech.wakeWordRecognizer()</code> para consultar la disponibilidad de activación con el módulo base. Es opcional. <a href="/kore/guias/kore-speech/">Guía de voz</a>.</td>
 </tr>
 <tr>
 <td><code dir="auto">kore-speech-whisper</code></td>
-<td>Reconocimiento local opcional en Android, iOS y Desktop. Requiere Android API 26 y JVM 21 en Desktop. <a href="/kore/guias/kore-speech/">Guía de voz</a>.</td>
+<td>Reconocimiento local opcional en Android, iOS y Desktop, con <code dir="auto">KoreSpeechWhisper.wakeWordRecognizer()</code> para la activación. Usa <code dir="auto">WhisperSpeechRecognizer.wakeWordRecognizer()</code> cuando la app también dicta y quieres compartir el motor, el modelo y el micrófono. Requiere Android API 26 y JVM 21 en Desktop. <a href="/kore/guias/kore-speech/">Guía de voz</a>.</td>
 </tr>
 <tr>
 <td><code dir="auto">kore-output</code></td>
