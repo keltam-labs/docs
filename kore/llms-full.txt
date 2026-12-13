@@ -16625,9 +16625,14 @@ val detector = WakeWordDetector(activation, wakeWord, scope) { match ->
 detector.start("es-PE")
 ```
 
-Observa `detector.state` para mostrar el estado de la escucha o su error. La detección
-cierra la captura antes de entregar la orden. Llama de nuevo a `start()` cuando quieras
-retomar, y a `stop()` al salir de la UI o antes de abrir el dictado o el modo voz.
+Observa `detector.state` para mostrar el estado de la escucha o su error. Si la frase
+llega sola, el detector pasa a `AwaitingCommand` al abrir la espera. La app puede silenciar
+su propia voz y mantener activa la escucha. Si la frase y la orden llegan en el mismo tramo,
+el detector pasa de `Listening` a `Off` directamente.
+
+El detector libera el micrófono y pasa a `Off` antes de llamar a `onDetected`, también cuando
+vence la espera sin orden. Llama de nuevo a `start()` para retomar la escucha y a `stop()`
+al salir de la UI o antes de abrir el dictado o el modo voz.
 
 Whisper mide el nivel del micrófono y prepara el modelo con el primer tramo de voz.
 Si aún no está en caché, la preparación descarga el archivo del modelo. La activación
@@ -16676,7 +16681,7 @@ Todos usan el grupo Maven `com.keltam.kore`.
 | `kore-mcp` | Conecta la app depurable con `kore mcp` por WebSocket local. Es opcional. [Guía de MCP](https://docs.keltam.com/kore/guias/mcp/). |
 | `kore-agent` | Integra un agente embebido con permisos por herramienta y cliente de Claude. Es opcional. [Guía del agente](https://docs.keltam.com/kore/guias/agente/). |
 | `kore-agent-ui` | ViewModel y componentes del chat, con confirmaciones, dictado y modo voz. Es opcional. [Guía del chat](https://docs.keltam.com/kore/guias/kore-agent-ui/). |
-| `kore-speech` | Contrato y controladores de voz multiplataforma, con reconocedor integrado en Web JS y Wasm. Incluye `WakeWord`, `WakeWordMatcher`, `WakeWordMatch`, `WakeWordRecognizer`, `WakeWordDetector`, `WakeWordState` y `FakeWakeWordRecognizer`. Usa `KoreSpeech.wakeWordRecognizer()` para consultar la disponibilidad de activación con el módulo base. Es opcional. [Guía de voz](https://docs.keltam.com/kore/guias/kore-speech/). |
+| `kore-speech` | Contrato y controladores de voz multiplataforma, con reconocedor integrado en Web JS y Wasm. Incluye `WakeWord`, `WakeWordMatcher`, `WakeWordMatch`, `WakeWordRecognizer`, `WakeWordDetector`, `WakeWordState` y `FakeWakeWordRecognizer`. Usa `KoreSpeech.wakeWordRecognizer()` para consultar la disponibilidad de activación con el módulo base. Es opcional. [Guía de voz](https://docs.keltam.com/kore/guias/kore-speech/). `WakeWordState.AwaitingCommand` indica que el detector oyó la frase sola y espera la orden. |
 | `kore-speech-whisper` | Reconocimiento local opcional en Android, iOS y Desktop, con `KoreSpeechWhisper.wakeWordRecognizer()` para la activación. Usa `WhisperSpeechRecognizer.wakeWordRecognizer()` cuando la app también dicta y quieres compartir el motor, el modelo y el micrófono. Requiere Android API 26 y JVM 21 en Desktop. [Guía de voz](https://docs.keltam.com/kore/guias/kore-speech/). |
 | `kore-output` | Resultados tipados con `Output<T, E>`. |
 | `kore-sync` | Colas por clave para los repositorios generados. |
