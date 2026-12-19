@@ -29,7 +29,9 @@ DialogUiSubstate<ConfirmDelete> { confirm ->
     Surface {
         Column(Modifier.padding(20.dp)) {
             Text("¿Borrar «${confirm.task.title}»?")
-            Button(onClick = ::dismiss) { Text("Cancelar") }
+            Button(onClick = ::dismiss) {
+                Text("Cancelar")
+            }
             Button(onClick = { execUiIntent(TasksIntent.Delete(confirm.task.id)) }) {
                 Text("Borrar")
             }

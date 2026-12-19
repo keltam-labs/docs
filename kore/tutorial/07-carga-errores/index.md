@@ -37,11 +37,17 @@ val loading by isLoading()
 ```
 
 ```kotlin
-if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+if (loading) {
+    LinearProgressIndicator(Modifier.fillMaxWidth())
+}
 UiSubstateIsEnabled<Failure> { failure ->
     Text(failure.message)
-    Button(onClick = { execUiIntent(TasksIntent.Reload) }) { Text("Reintentar") }
-    Button(onClick = { disableUiSubstate<Failure>() }) { Text("Cerrar") }
+    Button(onClick = { execUiIntent(TasksIntent.Reload) }) {
+        Text("Reintentar")
+    }
+    Button(onClick = { disableUiSubstate<Failure>() }) {
+        Text("Cerrar")
+    }
 }
 ```
 

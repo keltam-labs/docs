@@ -20,13 +20,22 @@ El caso de uso valida el título y delega en `TasksRepository`. Kore exige el no
 `SaveTaskResult` para el tipo de resultado del mismo paquete que `SaveTaskUC`.
 
 ```kotlin
-data class SaveTaskResult(val task: Task)
+data class SaveTaskResult(
+    val task: Task,
+)
 
 @UseCase
-class SaveTaskUC(private val repository: TasksRepository) {
-    suspend operator fun invoke(title: String, id: Int? = null): SaveTaskResult? {
+class SaveTaskUC(
+    private val repository: TasksRepository,
+) {
+    suspend operator fun invoke(
+        title: String,
+        id: Int? = null,
+    ): SaveTaskResult? {
         val normalized = title.trim()
-        if (normalized.isBlank()) return null
+        if (normalized.isBlank()) {
+            return null
+        }
         val task = if (id == null) repository.add(normalized) else repository.edit(id, normalized)
         return SaveTaskResult(task)
     }
@@ -39,16 +48,24 @@ mantiene las tareas en memoria.
 
 ```kotlin
 @Repository
-class TasksRepositoryImpl(private val remote: TasksRemoteDS) : TasksRepository {
+class TasksRepositoryImpl(
+    private val remote: TasksRemoteDS,
+) : TasksRepository {
     override suspend fun reload(): List<Task> = remote.list()
 
     override suspend fun add(title: String): Task = remote.add(title)
 
-    override suspend fun edit(id: Int, title: String): Task = remote.edit(id, title)
+    override suspend fun edit(
+        id: Int,
+        title: String,
+    ): Task = remote.edit(id, title)
 ```
 
 ```kotlin
-fun edit(id: Int, title: String): Task {
+fun edit(
+    id: Int,
+    title: String,
+): Task {
     val task = Task(id, title)
     tasks = tasks.map { if (it.id == id) task else it }
     return task

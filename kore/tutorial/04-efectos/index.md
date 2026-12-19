@@ -11,7 +11,7 @@ el título. El borrador y la lista siguen en el estado para que Compose pueda vo
 Cambios respecto de 03-estado-intents+4−1
 
 ```kotlin
-21 líneas sin cambios
+29 líneas sin cambios
 package tutorial
 
 import androidx.lifecycle.SavedStateHandle
@@ -22,7 +22,11 @@ import com.keltam.kore.UiEffect
 import com.keltam.kore.UiIntent
 import com.keltam.kore.UiState
 
-data class Task(val id: Int, val title: String)
+data class Task(
+    val id: Int,
+    val title: String,
+)
+
 data class TasksState(
     val ready: Boolean = false,
     val tasks: List<Task> = emptyList(),
@@ -31,7 +35,11 @@ data class TasksState(
 
 sealed interface TasksIntent : UiIntent {
     data object Init : TasksIntent
-    data class Draft(val title: String) : TasksIntent
+
+    data class Draft(
+        val title: String,
+    ) : TasksIntent
+
     data object Add : TasksIntent
 }
 
@@ -41,8 +49,10 @@ sealed interface TasksEffect : UiEffect {
 }
 
 @KoreModel
-20 líneas sin cambios
-class TasksViewModel(handle: SavedStateHandle) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
+32 líneas sin cambios
+class TasksViewModel(
+    handle: SavedStateHandle,
+) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
     savedStateHandle = handle,
     defaultUiState = { TasksState() },
 ) {
@@ -50,7 +60,12 @@ class TasksViewModel(handle: SavedStateHandle) : KoreViewModel<TasksState, Tasks
 
     @Action(TasksIntent.Init::class)
     fun initialize() {
-        setUiState { copy(ready = true, tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas"))) }
+        setUiState {
+            copy(
+                ready = true,
+                tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas")),
+            )
+        }
     }
 
     @Action(TasksIntent.Draft::class)
@@ -63,7 +78,12 @@ class TasksViewModel(handle: SavedStateHandle) : KoreViewModel<TasksState, Tasks
         val title = uiState.draft.trim()
         if (title.isNotEmpty()) {
             val task = Task(nextId++, title)
-            setUiState { copy(tasks = tasks + task, draft = "") }
+            setUiState {
+                copy(
+                    tasks = tasks + task,
+                    draft = "",
+                )
+            }
             TasksEffect.FocusDraft.send()
         }
     }

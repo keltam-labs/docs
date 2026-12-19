@@ -8,13 +8,20 @@
 
 ```kotlin
 @KoreModel
-class TasksViewModel(handle: SavedStateHandle) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
+class TasksViewModel(
+    handle: SavedStateHandle,
+) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
     savedStateHandle = handle,
     defaultUiState = { TasksState() },
 ) {
     @Action(TasksIntent.Init::class)
     fun initialize() {
-        setUiState { copy(ready = true, tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas"))) }
+        setUiState {
+            copy(
+                ready = true,
+                tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas")),
+            )
+        }
     }
 }
 ```

@@ -20,13 +20,23 @@ class TaskStore {
 @Factory(name = "task-title")
 fun taskTitlePolicy(): TitlePolicy = TitlePolicy()
 
-data class SaveTaskResult(val task: Task)
+data class SaveTaskResult(
+    val task: Task,
+)
 
 @UseCase
-class SaveTaskUC(private val repository: TasksRepository, @Named("task-title") private val policy: TitlePolicy) {
-    suspend operator fun invoke(title: String, id: Int? = null): SaveTaskResult? {
+class SaveTaskUC(
+    private val repository: TasksRepository,
+    @Named("task-title") private val policy: TitlePolicy,
+) {
+    suspend operator fun invoke(
+        title: String,
+        id: Int? = null,
+    ): SaveTaskResult? {
         val normalized = policy.normalize(title)
-        if (normalized.isBlank()) return null
+        if (normalized.isBlank()) {
+            return null
+        }
         val task = if (id == null) repository.add(normalized) else repository.edit(id, normalized)
         return SaveTaskResult(task)
     }

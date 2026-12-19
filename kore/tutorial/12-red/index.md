@@ -7,12 +7,14 @@ un motor y la URL base `tasks-base-url` de Koin.
 
 ```kotlin
 @HttpClientInstance
-fun taskClient(engine: HttpClientEngine, @Named("tasks-base-url") baseUrl: String): HttpClient =
-    HttpClient(engine) {
-        expectSuccess = true
-        defaultRequest { url(baseUrl) }
-        install(ContentNegotiation) { json() }
-    }
+fun taskClient(
+    engine: HttpClientEngine,
+    @Named("tasks-base-url") baseUrl: String,
+): HttpClient = HttpClient(engine) {
+    expectSuccess = true
+    defaultRequest { url(baseUrl) }
+    install(ContentNegotiation) { json() }
+}
 ```
 
 `TasksRemoteDS` declara las rutas y devuelve `NetworkOutput`. Kore genera
@@ -20,8 +22,14 @@ fun taskClient(engine: HttpClientEngine, @Named("tasks-base-url") baseUrl: Strin
 el borrador en un cuerpo serializable.
 
 ```kotlin
-data class Task(val id: Int, val title: String)
-data class TaskDraft(val title: String)
+data class Task(
+    val id: Int,
+    val title: String,
+)
+
+data class TaskDraft(
+    val title: String,
+)
 
 @DtoMapper
 fun TaskPayload.toTask(): Task = Task(id, title)
@@ -35,13 +43,20 @@ interface TasksRemoteDS {
     suspend fun list(): NetworkOutput<List<Task>>
 
     @Post("tasks")
-    suspend fun add(@Body draft: TaskDraft): NetworkOutput<Task>
+    suspend fun add(
+        @Body draft: TaskDraft,
+    ): NetworkOutput<Task>
 
     @Put("tasks/{id}")
-    suspend fun edit(@Path id: Int, @Body draft: TaskDraft): NetworkOutput<Task>
+    suspend fun edit(
+        @Path id: Int,
+        @Body draft: TaskDraft,
+    ): NetworkOutput<Task>
 
     @Delete("tasks/{id}")
-    suspend fun delete(@Path id: Int): NetworkOutput<Unit>
+    suspend fun delete(
+        @Path id: Int,
+    ): NetworkOutput<Unit>
 }
 ```
 

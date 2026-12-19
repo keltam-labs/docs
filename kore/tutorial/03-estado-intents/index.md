@@ -13,7 +13,11 @@ data class TasksState(
 
 sealed interface TasksIntent : UiIntent {
     data object Init : TasksIntent
-    data class Draft(val title: String) : TasksIntent
+
+    data class Draft(
+        val title: String,
+    ) : TasksIntent
+
     data object Add : TasksIntent
 }
 ```
@@ -32,7 +36,12 @@ en `setUiState`, cuyo reductor debe ser puro porque puede volver a ejecutarse.
 
 ```kotlin
 val task = Task(nextId++, title)
-setUiState { copy(tasks = tasks + task, draft = "") }
+setUiState {
+    copy(
+        tasks = tasks + task,
+        draft = "",
+    )
+}
 ```
 
 ## Pruébalo

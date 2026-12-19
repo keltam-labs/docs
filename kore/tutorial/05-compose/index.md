@@ -13,7 +13,9 @@ conexión con el ViewModel en el paquete `tutorial.tasks`.
 @Composable
 fun TasksApp() = Stateful<TasksViewModel> {
     val state by uiState()
-    val draftFocus = remember { FocusRequester() }
+    val draftFocus = remember {
+        FocusRequester()
+    }
 
     OnInit { execUiIntent(TasksIntent.Init) }
     OnUiEffect { effect ->
@@ -27,14 +29,18 @@ fun TasksApp() = Stateful<TasksViewModel> {
 OutlinedTextField(
     value = state.draft,
     onValueChange = { execUiIntent(TasksIntent.Draft(it)) },
-    label = { Text("Nueva tarea") },
+    label = {
+        Text("Nueva tarea")
+    },
     singleLine = true,
     modifier = Modifier.focusRequester(draftFocus),
 )
 Button(
     enabled = state.draft.isNotBlank(),
     onClick = { execUiIntent(TasksIntent.Add) },
-) { Text("Agregar") }
+) {
+    Text("Agregar")
+}
 ```
 
 La [guía de Compose](https://docs.keltam.com/kore/guias/compose/) reúne los interactores de `Stateful`.

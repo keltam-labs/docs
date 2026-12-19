@@ -33,12 +33,22 @@ Para `RefreshScreen`, KSP busca `RefreshViewModel` con `@KoreModel` en el mismo 
 La pantalla llama a `Stateful<RefreshViewModel>` sin recibir parámetros.
 
 ```kotlin
-@KoreScreen(route = RefreshRoute::class, deepLink = KoreScreen.NO_LINK)
+@KoreScreen(
+    route = RefreshRoute::class,
+    deepLink = KoreScreen.NO_LINK,
+)
 @Composable
 internal fun RefreshScreen() = Stateful<RefreshViewModel> {
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Button(onClick = { execUiIntent(RefreshIntent.Request) }) { Text("Recargar tareas") }
-        Button(onClick = { execUiIntent(RefreshIntent.Back) }) { Text("Volver a tareas") }
+    Column(
+        Modifier.padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Button(onClick = { execUiIntent(RefreshIntent.Request) }) {
+            Text("Recargar tareas")
+        }
+        Button(onClick = { execUiIntent(RefreshIntent.Back) }) {
+            Text("Volver a tareas")
+        }
     }
 }
 ```
@@ -47,7 +57,10 @@ El botón Abrir sincronización envía `OpenRefresh`. Su acción declara la ruta
 `navigatesTo` y usa el `Navigator` que recibe del despacho.
 
 ```kotlin
-@Action(TasksIntent.OpenRefresh::class, navigatesTo = [RefreshRoute::class])
+@Action(
+    TasksIntent.OpenRefresh::class,
+    navigatesTo = [RefreshRoute::class],
+)
 fun openRefresh(nav: Navigator) {
     nav.navigate(RefreshRoute)
 }

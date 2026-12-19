@@ -435,13 +435,20 @@ URL: https://docs.keltam.com/kore/tutorial/02-viewmodel/
 
 ```kotlin
 @KoreModel
-class TasksViewModel(handle: SavedStateHandle) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
+class TasksViewModel(
+    handle: SavedStateHandle,
+) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
     savedStateHandle = handle,
     defaultUiState = { TasksState() },
 ) {
     @Action(TasksIntent.Init::class)
     fun initialize() {
-        setUiState { copy(ready = true, tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas"))) }
+        setUiState {
+            copy(
+                ready = true,
+                tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas")),
+            )
+        }
     }
 }
 ```
@@ -582,7 +589,11 @@ data class TasksState(
 
 sealed interface TasksIntent : UiIntent {
     data object Init : TasksIntent
-    data class Draft(val title: String) : TasksIntent
+
+    data class Draft(
+        val title: String,
+    ) : TasksIntent
+
     data object Add : TasksIntent
 }
 ```
@@ -601,7 +612,12 @@ en `setUiState`, cuyo reductor debe ser puro porque puede volver a ejecutarse.
 
 ```kotlin
 val task = Task(nextId++, title)
-setUiState { copy(tasks = tasks + task, draft = "") }
+setUiState {
+    copy(
+        tasks = tasks + task,
+        draft = "",
+    )
+}
 ```
 
 ## Pruébalo
@@ -916,7 +932,7 @@ el título. El borrador y la lista siguen en el estado para que Compose pueda vo
 Cambios respecto de 03-estado-intents+4−1
 
 ```kotlin
-21 líneas sin cambios
+29 líneas sin cambios
 package tutorial
 
 import androidx.lifecycle.SavedStateHandle
@@ -927,7 +943,11 @@ import com.keltam.kore.UiEffect
 import com.keltam.kore.UiIntent
 import com.keltam.kore.UiState
 
-data class Task(val id: Int, val title: String)
+data class Task(
+    val id: Int,
+    val title: String,
+)
+
 data class TasksState(
     val ready: Boolean = false,
     val tasks: List<Task> = emptyList(),
@@ -936,7 +956,11 @@ data class TasksState(
 
 sealed interface TasksIntent : UiIntent {
     data object Init : TasksIntent
-    data class Draft(val title: String) : TasksIntent
+
+    data class Draft(
+        val title: String,
+    ) : TasksIntent
+
     data object Add : TasksIntent
 }
 
@@ -946,8 +970,10 @@ sealed interface TasksEffect : UiEffect {
 }
 
 @KoreModel
-20 líneas sin cambios
-class TasksViewModel(handle: SavedStateHandle) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
+32 líneas sin cambios
+class TasksViewModel(
+    handle: SavedStateHandle,
+) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
     savedStateHandle = handle,
     defaultUiState = { TasksState() },
 ) {
@@ -955,7 +981,12 @@ class TasksViewModel(handle: SavedStateHandle) : KoreViewModel<TasksState, Tasks
 
     @Action(TasksIntent.Init::class)
     fun initialize() {
-        setUiState { copy(ready = true, tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas"))) }
+        setUiState {
+            copy(
+                ready = true,
+                tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas")),
+            )
+        }
     }
 
     @Action(TasksIntent.Draft::class)
@@ -968,7 +999,12 @@ class TasksViewModel(handle: SavedStateHandle) : KoreViewModel<TasksState, Tasks
         val title = uiState.draft.trim()
         if (title.isNotEmpty()) {
             val task = Task(nextId++, title)
-            setUiState { copy(tasks = tasks + task, draft = "") }
+            setUiState {
+                copy(
+                    tasks = tasks + task,
+                    draft = "",
+                )
+            }
             TasksEffect.FocusDraft.send()
         }
     }
@@ -1568,7 +1604,9 @@ conexión con el ViewModel en el paquete `tutorial.tasks`.
 @Composable
 fun TasksApp() = Stateful<TasksViewModel> {
     val state by uiState()
-    val draftFocus = remember { FocusRequester() }
+    val draftFocus = remember {
+        FocusRequester()
+    }
 
     OnInit { execUiIntent(TasksIntent.Init) }
     OnUiEffect { effect ->
@@ -1582,14 +1620,18 @@ fun TasksApp() = Stateful<TasksViewModel> {
 OutlinedTextField(
     value = state.draft,
     onValueChange = { execUiIntent(TasksIntent.Draft(it)) },
-    label = { Text("Nueva tarea") },
+    label = {
+        Text("Nueva tarea")
+    },
     singleLine = true,
     modifier = Modifier.focusRequester(draftFocus),
 )
 Button(
     enabled = state.draft.isNotBlank(),
     onClick = { execUiIntent(TasksIntent.Add) },
-) { Text("Agregar") }
+) {
+    Text("Agregar")
+}
 ```
 
 La [guía de Compose](https://docs.keltam.com/kore/guias/compose/) reúne los interactores de `Stateful`.
@@ -2202,7 +2244,9 @@ DialogUiSubstate<ConfirmDelete> { confirm ->
     Surface {
         Column(Modifier.padding(20.dp)) {
             Text("¿Borrar «${confirm.task.title}»?")
-            Button(onClick = ::dismiss) { Text("Cancelar") }
+            Button(onClick = ::dismiss) {
+                Text("Cancelar")
+            }
             Button(onClick = { execUiIntent(TasksIntent.Delete(confirm.task.id)) }) {
                 Text("Borrar")
             }
@@ -3216,11 +3260,17 @@ val loading by isLoading()
 ```
 
 ```kotlin
-if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+if (loading) {
+    LinearProgressIndicator(Modifier.fillMaxWidth())
+}
 UiSubstateIsEnabled<Failure> { failure ->
     Text(failure.message)
-    Button(onClick = { execUiIntent(TasksIntent.Reload) }) { Text("Reintentar") }
-    Button(onClick = { disableUiSubstate<Failure>() }) { Text("Cerrar") }
+    Button(onClick = { execUiIntent(TasksIntent.Reload) }) {
+        Text("Reintentar")
+    }
+    Button(onClick = { disableUiSubstate<Failure>() }) {
+        Text("Cerrar")
+    }
 }
 ```
 
@@ -4402,12 +4452,22 @@ Para `RefreshScreen`, KSP busca `RefreshViewModel` con `@KoreModel` en el mismo 
 La pantalla llama a `Stateful<RefreshViewModel>` sin recibir parámetros.
 
 ```kotlin
-@KoreScreen(route = RefreshRoute::class, deepLink = KoreScreen.NO_LINK)
+@KoreScreen(
+    route = RefreshRoute::class,
+    deepLink = KoreScreen.NO_LINK,
+)
 @Composable
 internal fun RefreshScreen() = Stateful<RefreshViewModel> {
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Button(onClick = { execUiIntent(RefreshIntent.Request) }) { Text("Recargar tareas") }
-        Button(onClick = { execUiIntent(RefreshIntent.Back) }) { Text("Volver a tareas") }
+    Column(
+        Modifier.padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Button(onClick = { execUiIntent(RefreshIntent.Request) }) {
+            Text("Recargar tareas")
+        }
+        Button(onClick = { execUiIntent(RefreshIntent.Back) }) {
+            Text("Volver a tareas")
+        }
     }
 }
 ```
@@ -4416,7 +4476,10 @@ El botón Abrir sincronización envía `OpenRefresh`. Su acción declara la ruta
 `navigatesTo` y usa el `Navigator` que recibe del despacho.
 
 ```kotlin
-@Action(TasksIntent.OpenRefresh::class, navigatesTo = [RefreshRoute::class])
+@Action(
+    TasksIntent.OpenRefresh::class,
+    navigatesTo = [RefreshRoute::class],
+)
 fun openRefresh(nav: Navigator) {
     nav.navigate(RefreshRoute)
 }
@@ -7426,13 +7489,22 @@ El caso de uso valida el título y delega en `TasksRepository`. Kore exige el no
 `SaveTaskResult` para el tipo de resultado del mismo paquete que `SaveTaskUC`.
 
 ```kotlin
-data class SaveTaskResult(val task: Task)
+data class SaveTaskResult(
+    val task: Task,
+)
 
 @UseCase
-class SaveTaskUC(private val repository: TasksRepository) {
-    suspend operator fun invoke(title: String, id: Int? = null): SaveTaskResult? {
+class SaveTaskUC(
+    private val repository: TasksRepository,
+) {
+    suspend operator fun invoke(
+        title: String,
+        id: Int? = null,
+    ): SaveTaskResult? {
         val normalized = title.trim()
-        if (normalized.isBlank()) return null
+        if (normalized.isBlank()) {
+            return null
+        }
         val task = if (id == null) repository.add(normalized) else repository.edit(id, normalized)
         return SaveTaskResult(task)
     }
@@ -7445,16 +7517,24 @@ mantiene las tareas en memoria.
 
 ```kotlin
 @Repository
-class TasksRepositoryImpl(private val remote: TasksRemoteDS) : TasksRepository {
+class TasksRepositoryImpl(
+    private val remote: TasksRemoteDS,
+) : TasksRepository {
     override suspend fun reload(): List<Task> = remote.list()
 
     override suspend fun add(title: String): Task = remote.add(title)
 
-    override suspend fun edit(id: Int, title: String): Task = remote.edit(id, title)
+    override suspend fun edit(
+        id: Int,
+        title: String,
+    ): Task = remote.edit(id, title)
 ```
 
 ```kotlin
-fun edit(id: Int, title: String): Task {
+fun edit(
+    id: Int,
+    title: String,
+): Task {
     val task = Task(id, title)
     tasks = tasks.map { if (it.id == id) task else it }
     return task
@@ -8982,13 +9062,23 @@ class TaskStore {
 @Factory(name = "task-title")
 fun taskTitlePolicy(): TitlePolicy = TitlePolicy()
 
-data class SaveTaskResult(val task: Task)
+data class SaveTaskResult(
+    val task: Task,
+)
 
 @UseCase
-class SaveTaskUC(private val repository: TasksRepository, @Named("task-title") private val policy: TitlePolicy) {
-    suspend operator fun invoke(title: String, id: Int? = null): SaveTaskResult? {
+class SaveTaskUC(
+    private val repository: TasksRepository,
+    @Named("task-title") private val policy: TitlePolicy,
+) {
+    suspend operator fun invoke(
+        title: String,
+        id: Int? = null,
+    ): SaveTaskResult? {
         val normalized = policy.normalize(title)
-        if (normalized.isBlank()) return null
+        if (normalized.isBlank()) {
+            return null
+        }
         val task = if (id == null) repository.add(normalized) else repository.edit(id, normalized)
         return SaveTaskResult(task)
     }
@@ -10501,12 +10591,14 @@ un motor y la URL base `tasks-base-url` de Koin.
 
 ```kotlin
 @HttpClientInstance
-fun taskClient(engine: HttpClientEngine, @Named("tasks-base-url") baseUrl: String): HttpClient =
-    HttpClient(engine) {
-        expectSuccess = true
-        defaultRequest { url(baseUrl) }
-        install(ContentNegotiation) { json() }
-    }
+fun taskClient(
+    engine: HttpClientEngine,
+    @Named("tasks-base-url") baseUrl: String,
+): HttpClient = HttpClient(engine) {
+    expectSuccess = true
+    defaultRequest { url(baseUrl) }
+    install(ContentNegotiation) { json() }
+}
 ```
 
 `TasksRemoteDS` declara las rutas y devuelve `NetworkOutput`. Kore genera
@@ -10514,8 +10606,14 @@ fun taskClient(engine: HttpClientEngine, @Named("tasks-base-url") baseUrl: Strin
 el borrador en un cuerpo serializable.
 
 ```kotlin
-data class Task(val id: Int, val title: String)
-data class TaskDraft(val title: String)
+data class Task(
+    val id: Int,
+    val title: String,
+)
+
+data class TaskDraft(
+    val title: String,
+)
 
 @DtoMapper
 fun TaskPayload.toTask(): Task = Task(id, title)
@@ -10529,13 +10627,20 @@ interface TasksRemoteDS {
     suspend fun list(): NetworkOutput<List<Task>>
 
     @Post("tasks")
-    suspend fun add(@Body draft: TaskDraft): NetworkOutput<Task>
+    suspend fun add(
+        @Body draft: TaskDraft,
+    ): NetworkOutput<Task>
 
     @Put("tasks/{id}")
-    suspend fun edit(@Path id: Int, @Body draft: TaskDraft): NetworkOutput<Task>
+    suspend fun edit(
+        @Path id: Int,
+        @Body draft: TaskDraft,
+    ): NetworkOutput<Task>
 
     @Delete("tasks/{id}")
-    suspend fun delete(@Path id: Int): NetworkOutput<Unit>
+    suspend fun delete(
+        @Path id: Int,
+    ): NetworkOutput<Unit>
 }
 ```
 
@@ -11906,14 +12011,19 @@ El punto de entrada llama a `startKore`, que carga los módulos generados. La ap
 ```kotlin
 fun main() = withDevServer { engine, url ->
     startKore {
-        modules(module {
-            single { engine }
-            single(named("tasks-base-url")) { url }
-        })
+        modules(
+            module {
+                single { engine }
+                single(named("tasks-base-url")) { url }
+            },
+        )
     }
     try {
         application {
-            Window(onCloseRequest = ::exitApplication, title = "Tareas · Kore") {
+            Window(
+                onCloseRequest = ::exitApplication,
+                title = "Tareas · Kore",
+            ) {
                 MaterialTheme { TasksApp() }
             }
         }
