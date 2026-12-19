@@ -4381,12 +4381,15 @@ KSP registra los composables anotados con `@KoreScreen`. Cada destino de tipo
 ```kotlin
 package tutorial.tasks
 
+import com.keltam.kore.Description
 import kotlinx.serialization.Serializable
 
 @Serializable
+@Description("Consulta y edita las tareas.")
 data object TasksRoute
 
 @Serializable
+@Description("Solicita una recarga de tareas.")
 data object RefreshRoute
 ```
 
@@ -4398,7 +4401,7 @@ fun TasksApp() = KoreNavHost(start = TasksRoute)
 Sincronización recibe su ViewModel de la entrada del host y lo pasa a `Stateful`.
 
 ```kotlin
-@KoreScreen(route = RefreshRoute::class, deepLink = KoreScreen.NO_LINK, description = "Solicita una recarga de tareas.")
+@KoreScreen(route = RefreshRoute::class, deepLink = KoreScreen.NO_LINK)
 @Composable
 internal fun RefreshScreen(viewModel: RefreshViewModel) = Stateful(handlerFactory = { viewModel }) {
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -12724,6 +12727,7 @@ el módulo que reúne los destinos usan `kore-navigation`.
 data object NotesRoute
 
 @Serializable
+@Description("Muestra el detalle de una nota.")
 data class NoteDetailRoute(val id: Long)
 ```
 
@@ -12738,7 +12742,6 @@ de la entrada y lo entrega a la pantalla. Pásalo a `Stateful` con `handlerFacto
     route = NoteDetailRoute::class,
     graph = Main::class,
     kind = DestinationKind.Screen,
-    description = "Muestra el detalle de una nota.",
 )
 @Composable
 fun NoteDetailScreen(viewModel: NoteDetailViewModel) = Stateful(handlerFactory = { viewModel }) {
@@ -14014,8 +14017,8 @@ expone `kore-annotations` mediante `api` y contiene `@KoreModel` y el runtime MV
 
 | Anotación | Target | Retención | Para qué se usa |
 | --- | --- | --- | --- |
-| `@KoreModel` | `CLASS` | `BINARY` | Marca un `KoreViewModel` para generar su despacho y registro en Koin. Para describir un destino, usa el parámetro `description` de `@KoreScreen`. |
-| `@Action` | `FUNCTION` | `SOURCE` | Asocia una función miembro pública con uno o varios intents. `description` explica la acción en el spec. `navigatesTo` enumera sus clases de ruta y `returnsResult` sus clases de resultado. `Navigator` es opcional. Si la acción lo recibe, va como último parámetro. Usa `driver = false` para excluirla del driver. La función no admite parámetros de contexto. |
+| `@KoreModel` | `CLASS` | `BINARY` | Marca un `KoreViewModel` para generar su despacho y registro en Koin. |
+| `@Action` | `FUNCTION` | `SOURCE` | Asocia una función miembro pública con uno o varios intents. `@Description` en cada clase de intent explica qué solicita. `navigatesTo` enumera sus clases de ruta y `returnsResult` sus clases de resultado. `Navigator` es opcional. Si la acción lo recibe, va como último parámetro. Usa `driver = false` para excluirla del driver. La función no admite parámetros de contexto. |
 | `@UseCase` | `CLASS` | `BINARY` | Registra una clase de dominio con sufijo `UC` como factory. |
 | `@Repository` | `CLASS` | `BINARY` | Registra la implementación como factory de su interfaz de repositorio. |
 | `@DataSource` | `ANNOTATION_CLASS` | `BINARY` | Define una anotación de fuente de datos, con sufijo `DS`. |
@@ -14032,7 +14035,7 @@ esta tabla se importan desde `com.keltam.kore.navigation`.
 
 | Anotación | Target | Retención | Para qué se usa |
 | --- | --- | --- | --- |
-| `@KoreScreen` | `FUNCTION` | `SOURCE` | Vincula un composable de nivel superior con una `route` serializable. Acepta `graph` (por defecto `Main`), `kind` (`Screen`, `Dialog` o `BottomSheet`) y `description`. Cada `Screen` declara `deepLink` con un patrón o `KoreScreen.NO_LINK`. Usa `driver = false` para excluir el destino del driver. Requiere un parámetro de ViewModel concreto anotado con `@KoreModel` y valores por defecto para los demás parámetros. La función no admite parámetros de contexto. |
+| `@KoreScreen` | `FUNCTION` | `SOURCE` | Vincula un composable de nivel superior con una `route` serializable. Acepta `graph` (por defecto `Main`) y `kind` (`Screen`, `Dialog` o `BottomSheet`). Describe la pantalla con `@Description` en la clase de la ruta. Cada `Screen` declara `deepLink` con un patrón o `KoreScreen.NO_LINK`. Usa `driver = false` para excluir el destino del driver. Requiere un parámetro de ViewModel concreto anotado con `@KoreModel` y valores por defecto para los demás parámetros. La función no admite parámetros de contexto. |
 | `@InShell` | `FUNCTION` | `SOURCE` | Selecciona una clave de Shell para el destino. |
 | `@NoShell` | `FUNCTION` | `SOURCE` | Omite la Shell del grafo. Es incompatible con `@InShell`. |
 | `@WithTransition` | `FUNCTION` | `SOURCE` | Selecciona una clave de transición para un destino `Screen`. |
@@ -14047,7 +14050,7 @@ Consulta [Navegación](https://docs.keltam.com/kore/guias/navegacion/) y [Navega
 
 | Anotación | Target | Retención | Para qué se usa |
 | --- | --- | --- | --- |
-| `@Description` | `CLASS`, `PROPERTY` | `BINARY` | Describe variantes y campos de intents y propiedades del estado. |
+| `@Description` | `CLASS`, `PROPERTY` | `BINARY` | Describe rutas, variantes de intents, objetos anidados y propiedades de entrada o del estado. |
 | `@Min`, `@Max` | `PROPERTY` | `BINARY` | Límites inclusivos para enteros con signo. |
 | `@DecimalMin`, `@DecimalMax` | `PROPERTY` | `BINARY` | Límites inclusivos y finitos para `Float` y `Double`. |
 | `@Length` | `PROPERTY` | `BINARY` | Longitud de un `String` en puntos de código Unicode. |
@@ -15892,7 +15895,7 @@ kore new screen perfil Detalle --description "Muestra el perfil"
 | --- | --- | --- |
 | `kore init <nombre>` | `--no-shell` abre Notas en el grafo `Main` sin generar una Shell. `--package <paquete>` obligatorio. `--dir <ruta>` elige el directorio exacto. `--web` agrega JS y Wasm. Para desplegar en una subruta, usa `--web-base-path <ruta>` (base predeterminada `/`). `--link-scheme <esquema>` y `--link-domains <dominio,...>` configuran la recepción de enlaces. `--kore-version <versión>` elige la versión de Kore. `--maven-local` habilita Maven Local y omite el workflow de CI generado. | Proyecto con wrapper de Gradle, Android, iOS, Desktop y una feature de notas. Por defecto usa el nombre del proyecto como directorio y la versión de la CLI como versión de Kore. |
 | `kore new feature <nombre>` |  | Módulos `domain`, `data` y `ui`. Incluye la feature en Gradle y conecta la app con su módulo de UI. |
-| `kore new screen <feature> <Nombre>` | `--graph <Grafo>` selecciona el grafo. `--shell <Clave>` agrega `@InShell`. `--description <texto>` describe el destino. `--route-args <campo,...>` agrega argumentos obligatorios al patrón predeterminado. `--deep-link <patrón>` elige el patrón completo y genera un argumento obligatorio por cada marcador `{campo}`. | Ruta tipada, pantalla con `@KoreScreen`, contrato MVI, ViewModel y test. |
+| `kore new screen <feature> <Nombre>` | `--graph <Grafo>` selecciona el grafo. `--shell <Clave>` agrega `@InShell`. `--description <texto>` genera `@Description` en la clase de la ruta. `--route-args <campo,...>` agrega argumentos obligatorios al patrón predeterminado. `--deep-link <patrón>` elige el patrón completo y genera un argumento obligatorio por cada marcador `{campo}`. | Ruta tipada, pantalla con `@KoreScreen`, contrato MVI, ViewModel y test. |
 | `kore new graph <Nombre>` | `--shell <Clave>` y `--host <Clave>` eligen claves existentes de rutas. | Objeto `KoreGraph` en `navigation/routes`. |
 | `kore new shell <Nombre>` |  | Clave con sufijo `Shell` en rutas y composable `@KoreShell` en `apps/main`. |
 | `kore new usecase <feature> <Nombre>` | `--params` y `--result` agregan los tipos correspondientes. | Caso de uso con sufijo `UC` y test. |
@@ -15900,7 +15903,7 @@ kore new screen perfil Detalle --description "Muestra el perfil"
 | `kore new datasource <feature> <Nombre>` | Exactamente uno de `--local` y `--remote`. | Fuente `LocalDS` o `RemoteDS` y test. |
 | `kore new api <feature> <Nombre>` |  | Interfaz `@RemoteDS`, modelo, DTO, mapper y prueba con `fakeHttpClient`. Configura `networking()`, `testing()` y serialización en datos. |
 | `kore new test <feature> <Clase>` |  | Test para una clase existente. Para un componente propio con anotación compatible, crea un escenario con `@Ignore` que debes completar y habilitar. |
-| `kore docs` | `--spec`, `--out`, `--observed`, `--check`, `--force`. | Documentación a partir del Kore spec v3. También acepta v2. |
+| `kore docs` | `--spec`, `--out`, `--observed`, `--check`, `--force`. | Documentación a partir del Kore spec v4. La CLI también lee v2 y v3. |
 | `kore mcp` | `--dir <ruta>` selecciona la raíz del proyecto. | Servidor MCP por stdio para consultar el spec y operar una app depurable con el puente activo. |
 | `kore version` | `--json` permite leer la versión desde un script. | La versión de la CLI. |
 
@@ -16029,14 +16032,18 @@ Consulta el inventario que genera Kore y los esquemas de entrada de los intents.
 
 ## Qué describe
 
-El parámetro `description` de `@KoreScreen` describe un destino. `@Action(Intent::class, description = "…")`
-describe la acción que atiende un intent. Para un ViewModel con varias pantallas descritas, la app
-usa la primera descripción no vacía en orden por nombre calificado de ruta. `@Description("…")`
-documenta variantes y campos de intents, objetos anidados y propiedades del estado.
+Usa `@Description("…")` en la clase de la ruta para describir la pantalla y en cada clase
+concreta de intent para describir lo que pide. El texto se publica en `description` y en el
+`inputSchema` correspondiente. La misma anotación documenta propiedades y objetos anidados.
+El ViewModel usa la primera descripción no vacía en orden por nombre calificado de ruta.
+Sin descripción, `screens[].description` y `viewModels[].description` valen `""`.
 
 KSP genera un spec por módulo. La app reúne los specs descubiertos, incluidos los módulos
 indirectos, y expone `koreSpec` y `koreSpecToJson()` en su paquete. Ambos devuelven el mismo JSON.
-El Kore spec usa `schemaVersion: 3`. La raíz contiene `schemaVersion` y `modules`. Cada módulo identifica sus ViewModels, casos de uso,
+El Kore spec usa `schemaVersion: 4`. La CLI también lee v2 y v3. Al migrar esas versiones, descarta
+`action.description` y conserva la descripción del intent. En v2 también cambia `ktorfit` por `client`.
+
+La raíz contiene `schemaVersion` y `modules`. Cada módulo identifica sus ViewModels, casos de uso,
 repositorios, fuentes de datos, APIs y substates.
 
 ## Fuentes remotas
@@ -16070,10 +16077,11 @@ de `kore init Notas --package com.ejemplo.notas`:
 {
   "name": "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
   "type": "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
-  "description": "",
+  "description": "Actualiza el texto del borrador",
   "inputSchema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
+    "description": "Actualiza el texto del borrador",
     "properties": { "text": { "type": "string" } },
     "required": ["text"],
     "additionalProperties": false
@@ -16081,7 +16089,6 @@ de `kore init Notas --package com.ejemplo.notas`:
   "fields": [{ "name": "text", "type": "kotlin.String", "required": true }],
   "action": {
     "name": "edit",
-    "description": "Actualiza el texto del borrador",
     "handles": "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
     "navigatesTo": [],
     "returnsResult": []
@@ -16227,6 +16234,9 @@ si existe y el spec del proyecto si falta. La CLI puede reutilizar el spec y el 
 Usa `"refresh": true` en `kore_find` para recargar el índice, o en `kore_spec` sin apps para recargar
 el spec del proyecto desde disco. La opción no recarga el spec publicado por una sesión.
 
+En el esquema de `kore_navigate` que publica la app, `type.enum` contiene los destinos navegables.
+`type.description` lista cada destino en una línea como `nombre serial: descripción` o solo con su nombre serial.
+
 ### Campos de las respuestas
 
 La CLI devuelve el JSON serializado en `content[0].text`, con `content[0].type` igual a `text`.
@@ -16234,10 +16244,11 @@ Comprueba primero `isError`. Si vale `true`, el texto contiene un objeto con `co
 errores del puente. Otros fallos, como el rechazo de argumentos por la CLI, pueden llegar como texto simple.
 
 - Una **ruta** tiene `type` (nombre serial, cadena) y `arguments` (objeto).
-- Una **pantalla visible** tiene `host` y `screen` (cadenas), `route` (objeto), `stateAvailable` (booleano),
+- Una **pantalla visible** tiene `host` y `screen` (cadenas), `route` (objeto),
+  `description` (cadena opcional), `stateAvailable` (booleano),
   `state` (valor JSON o `null`), `stateShape` (objeto opcional) e `intents` (lista de objetos). Cada intent
   tiene `type` (cadena), `description` (cadena opcional), `inputSchema` (objeto opcional) y `navigatesTo`
-  (lista de objetos con `name` y `type`, ambos cadenas). Una pantalla excluida solo publica `host` y
+  (lista de destinos navegables con `name`, `type` y `description` opcional). Una pantalla excluida solo publica `host` y
   `excluded: true`.
 - Un **despacho** tiene `stateAvailable`, `state` y, cuando está disponible, `stateShape`, con los mismos tipos
   que en la pantalla. `effects` es una lista de objetos con `type` (cadena) y `navigation` es una lista de órdenes.
@@ -16381,7 +16392,9 @@ la primera que siga esperando lo toma. Obtén `KoreDriver` de Koin.
 
 Llama a `screens()` desde una corrutina. Cada pantalla visible incluye el `host`, el identificador de
 instancia `screen`, la ruta con nombre serial y argumentos, y los intents disponibles con su
-`inputSchema` y `navigatesTo`. Si KSP generó
+`inputSchema` y `navigatesTo`. `kore_screen` incluye `description` en la pantalla y en cada destino
+de `navigatesTo` si la clase de la ruta tiene una `@Description` no vacía. La descripción del intent
+procede de su propia clase. Si KSP generó
 un encoder para el `UiState` con `@Serializable`, la entrada contiene su valor en `state`.
 En los demás casos, `stateAvailable` es `false` y `stateShape` describe el estado según el spec.
 
@@ -16429,6 +16442,10 @@ devuelve `screens()`. La clave usa su nombre calificado o el que genera KSP para
 También puedes declarar un `serialName` único en la clave. `screens()` omite los hosts sin nombre. Para `kore_dispatch`, toma el valor obligatorio de
 `screen` y elige el `type` entre los intents que `kore_screen` devuelve para ese mismo host. El esquema de la
 herramienta se mantiene al cambiar de pantalla y el host activo valida el intent. El resultado JSON del despacho identifica cada efecto por su tipo.
+
+En `kore_navigate`, `inputSchema.properties.type` contiene el `enum` de destinos navegables.
+Su `description` lista los mismos destinos, uno por línea, en el formato `nombre serial: descripción`.
+Si falta la descripción, la línea contiene solo el nombre serial.
 
 `@Action(driver = false)` excluye una acción. `@KoreScreen(driver = false)` excluye una pantalla.
 Registra un `KoreDriverPolicy` en Koin para evaluar permisos en cada consulta y ejecución. Sin ese

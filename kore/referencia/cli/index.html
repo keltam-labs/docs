@@ -103,7 +103,7 @@ Fuera de macOS, agrega <code dir="auto">-Pkore.ios=false</code> a <code dir="aut
 </tr>
 <tr>
 <td><code dir="auto">kore new screen &lt;feature&gt; &lt;Nombre&gt;</code></td>
-<td><code dir="auto">--graph &lt;Grafo&gt;</code> selecciona el grafo. <code dir="auto">--shell &lt;Clave&gt;</code> agrega <code dir="auto">@InShell</code>. <code dir="auto">--description &lt;texto&gt;</code> describe el destino. <code dir="auto">--route-args &lt;campo,...&gt;</code> agrega argumentos obligatorios al patrón predeterminado. <code dir="auto">--deep-link &lt;patrón&gt;</code> elige el patrón completo y genera un argumento obligatorio por cada marcador <code dir="auto">{campo}</code>.</td>
+<td><code dir="auto">--graph &lt;Grafo&gt;</code> selecciona el grafo. <code dir="auto">--shell &lt;Clave&gt;</code> agrega <code dir="auto">@InShell</code>. <code dir="auto">--description &lt;texto&gt;</code> genera <code dir="auto">@Description</code> en la clase de la ruta. <code dir="auto">--route-args &lt;campo,...&gt;</code> agrega argumentos obligatorios al patrón predeterminado. <code dir="auto">--deep-link &lt;patrón&gt;</code> elige el patrón completo y genera un argumento obligatorio por cada marcador <code dir="auto">{campo}</code>.</td>
 <td>Ruta tipada, pantalla con <code dir="auto">@KoreScreen</code>, contrato MVI, ViewModel y test.</td>
 </tr>
 <tr>
@@ -144,7 +144,7 @@ Fuera de macOS, agrega <code dir="auto">-Pkore.ios=false</code> a <code dir="aut
 <tr>
 <td><code dir="auto">kore docs</code></td>
 <td><code dir="auto">--spec</code>, <code dir="auto">--out</code>, <code dir="auto">--observed</code>, <code dir="auto">--check</code>, <code dir="auto">--force</code>.</td>
-<td>Documentación a partir del Kore spec v3. También acepta v2.</td>
+<td>Documentación a partir del Kore spec v4. La CLI también lee v2 y v3.</td>
 </tr>
 <tr>
 <td><code dir="auto">kore mcp</code></td>

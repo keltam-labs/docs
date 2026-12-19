@@ -83,13 +83,13 @@ expone <code dir="auto">kore-annotations</code> mediante <code dir="auto">api</c
 <td><code dir="auto">@KoreModel</code></td>
 <td><code dir="auto">CLASS</code></td>
 <td><code dir="auto">BINARY</code></td>
-<td>Marca un <code dir="auto">KoreViewModel</code> para generar su despacho y registro en Koin. Para describir un destino, usa el parámetro <code dir="auto">description</code> de <code dir="auto">@KoreScreen</code>.</td>
+<td>Marca un <code dir="auto">KoreViewModel</code> para generar su despacho y registro en Koin.</td>
 </tr>
 <tr>
 <td><code dir="auto">@Action</code></td>
 <td><code dir="auto">FUNCTION</code></td>
 <td><code dir="auto">SOURCE</code></td>
-<td>Asocia una función miembro pública con uno o varios intents. <code dir="auto">description</code> explica la acción en el spec. <code dir="auto">navigatesTo</code> enumera sus clases de ruta y <code dir="auto">returnsResult</code> sus clases de resultado. <code dir="auto">Navigator</code> es opcional. Si la acción lo recibe, va como último parámetro. Usa <code dir="auto">driver = false</code> para excluirla del driver. La función no admite parámetros de contexto.</td>
+<td>Asocia una función miembro pública con uno o varios intents. <code dir="auto">@Description</code> en cada clase de intent explica qué solicita. <code dir="auto">navigatesTo</code> enumera sus clases de ruta y <code dir="auto">returnsResult</code> sus clases de resultado. <code dir="auto">Navigator</code> es opcional. Si la acción lo recibe, va como último parámetro. Usa <code dir="auto">driver = false</code> para excluirla del driver. La función no admite parámetros de contexto.</td>
 </tr>
 <tr>
 <td><code dir="auto">@UseCase</code></td>
@@ -158,7 +158,7 @@ esta tabla se importan desde <code dir="auto">com.keltam.kore.navigation</code>.
 <td><code dir="auto">@KoreScreen</code></td>
 <td><code dir="auto">FUNCTION</code></td>
 <td><code dir="auto">SOURCE</code></td>
-<td>Vincula un composable de nivel superior con una <code dir="auto">route</code> serializable. Acepta <code dir="auto">graph</code> (por defecto <code dir="auto">Main</code>), <code dir="auto">kind</code> (<code dir="auto">Screen</code>, <code dir="auto">Dialog</code> o <code dir="auto">BottomSheet</code>) y <code dir="auto">description</code>. Cada <code dir="auto">Screen</code> declara <code dir="auto">deepLink</code> con un patrón o <code dir="auto">KoreScreen.NO_LINK</code>. Usa <code dir="auto">driver = false</code> para excluir el destino del driver. Requiere un parámetro de ViewModel concreto anotado con <code dir="auto">@KoreModel</code> y valores por defecto para los demás parámetros. La función no admite parámetros de contexto.</td>
+<td>Vincula un composable de nivel superior con una <code dir="auto">route</code> serializable. Acepta <code dir="auto">graph</code> (por defecto <code dir="auto">Main</code>) y <code dir="auto">kind</code> (<code dir="auto">Screen</code>, <code dir="auto">Dialog</code> o <code dir="auto">BottomSheet</code>). Describe la pantalla con <code dir="auto">@Description</code> en la clase de la ruta. Cada <code dir="auto">Screen</code> declara <code dir="auto">deepLink</code> con un patrón o <code dir="auto">KoreScreen.NO_LINK</code>. Usa <code dir="auto">driver = false</code> para excluir el destino del driver. Requiere un parámetro de ViewModel concreto anotado con <code dir="auto">@KoreModel</code> y valores por defecto para los demás parámetros. La función no admite parámetros de contexto.</td>
 </tr>
 <tr>
 <td><code dir="auto">@InShell</code></td>
@@ -220,7 +220,7 @@ esta tabla se importan desde <code dir="auto">com.keltam.kore.navigation</code>.
 <td><code dir="auto">@Description</code></td>
 <td><code dir="auto">CLASS</code>, <code dir="auto">PROPERTY</code></td>
 <td><code dir="auto">BINARY</code></td>
-<td>Describe variantes y campos de intents y propiedades del estado.</td>
+<td>Describe rutas, variantes de intents, objetos anidados y propiedades de entrada o del estado.</td>
 </tr>
 <tr>
 <td><code dir="auto">@Min</code>, <code dir="auto">@Max</code></td>

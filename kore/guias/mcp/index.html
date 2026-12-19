@@ -182,16 +182,19 @@ USB, conéctalo a la computadora y autoriza la conexión de depuración en el di
 si existe y el spec del proyecto si falta. La CLI puede reutilizar el spec y el índice entre consultas.
 Usa <code dir="auto">"refresh": true</code> en <code dir="auto">kore_find</code> para recargar el índice, o en <code dir="auto">kore_spec</code> sin apps para recargar
 el spec del proyecto desde disco. La opción no recarga el spec publicado por una sesión.</p>
+<p>En el esquema de <code dir="auto">kore_navigate</code> que publica la app, <code dir="auto">type.enum</code> contiene los destinos navegables.
+<code dir="auto">type.description</code> lista cada destino en una línea como <code dir="auto">nombre serial: descripción</code> o solo con su nombre serial.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="campos-de-las-respuestas">Campos de las respuestas</h3><a class="sl-anchor-link" href="#campos-de-las-respuestas"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Campos de las respuestas»</span></a></div>
 <p>La CLI devuelve el JSON serializado en <code dir="auto">content[0].text</code>, con <code dir="auto">content[0].type</code> igual a <code dir="auto">text</code>.
 Comprueba primero <code dir="auto">isError</code>. Si vale <code dir="auto">true</code>, el texto contiene un objeto con <code dir="auto">code</code> y <code dir="auto">message</code> para los
 errores del puente. Otros fallos, como el rechazo de argumentos por la CLI, pueden llegar como texto simple.</p>
 <ul>
 <li>Una <strong>ruta</strong> tiene <code dir="auto">type</code> (nombre serial, cadena) y <code dir="auto">arguments</code> (objeto).</li>
-<li>Una <strong>pantalla visible</strong> tiene <code dir="auto">host</code> y <code dir="auto">screen</code> (cadenas), <code dir="auto">route</code> (objeto), <code dir="auto">stateAvailable</code> (booleano),
+<li>Una <strong>pantalla visible</strong> tiene <code dir="auto">host</code> y <code dir="auto">screen</code> (cadenas), <code dir="auto">route</code> (objeto),
+<code dir="auto">description</code> (cadena opcional), <code dir="auto">stateAvailable</code> (booleano),
 <code dir="auto">state</code> (valor JSON o <code dir="auto">null</code>), <code dir="auto">stateShape</code> (objeto opcional) e <code dir="auto">intents</code> (lista de objetos). Cada intent
 tiene <code dir="auto">type</code> (cadena), <code dir="auto">description</code> (cadena opcional), <code dir="auto">inputSchema</code> (objeto opcional) y <code dir="auto">navigatesTo</code>
-(lista de objetos con <code dir="auto">name</code> y <code dir="auto">type</code>, ambos cadenas). Una pantalla excluida solo publica <code dir="auto">host</code> y
+(lista de destinos navegables con <code dir="auto">name</code>, <code dir="auto">type</code> y <code dir="auto">description</code> opcional). Una pantalla excluida solo publica <code dir="auto">host</code> y
 <code dir="auto">excluded: true</code>.</li>
 <li>Un <strong>despacho</strong> tiene <code dir="auto">stateAvailable</code>, <code dir="auto">state</code> y, cuando está disponible, <code dir="auto">stateShape</code>, con los mismos tipos
 que en la pantalla. <code dir="auto">effects</code> es una lista de objetos con <code dir="auto">type</code> (cadena) y <code dir="auto">navigation</code> es una lista de órdenes.

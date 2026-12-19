@@ -14,6 +14,7 @@ el módulo que reúne los destinos usan `kore-navigation`.
 data object NotesRoute
 
 @Serializable
+@Description("Muestra el detalle de una nota.")
 data class NoteDetailRoute(val id: Long)
 ```
 
@@ -28,7 +29,6 @@ de la entrada y lo entrega a la pantalla. Pásalo a `Stateful` con `handlerFacto
     route = NoteDetailRoute::class,
     graph = Main::class,
     kind = DestinationKind.Screen,
-    description = "Muestra el detalle de una nota.",
 )
 @Composable
 fun NoteDetailScreen(viewModel: NoteDetailViewModel) = Stateful(handlerFactory = { viewModel }) {

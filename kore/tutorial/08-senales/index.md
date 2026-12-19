@@ -12,12 +12,15 @@ KSP registra los composables anotados con `@KoreScreen`. Cada destino de tipo
 ```kotlin
 package tutorial.tasks
 
+import com.keltam.kore.Description
 import kotlinx.serialization.Serializable
 
 @Serializable
+@Description("Consulta y edita las tareas.")
 data object TasksRoute
 
 @Serializable
+@Description("Solicita una recarga de tareas.")
 data object RefreshRoute
 ```
 
@@ -29,7 +32,7 @@ fun TasksApp() = KoreNavHost(start = TasksRoute)
 Sincronización recibe su ViewModel de la entrada del host y lo pasa a `Stateful`.
 
 ```kotlin
-@KoreScreen(route = RefreshRoute::class, deepLink = KoreScreen.NO_LINK, description = "Solicita una recarga de tareas.")
+@KoreScreen(route = RefreshRoute::class, deepLink = KoreScreen.NO_LINK)
 @Composable
 internal fun RefreshScreen(viewModel: RefreshViewModel) = Stateful(handlerFactory = { viewModel }) {
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
