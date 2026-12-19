@@ -129,7 +129,10 @@ produce <code dir="auto">Success</code>. Los fallos producen <code dir="auto">Fa
 </tr>
 </tbody>
 </table></div>
-<p>La cancelación y los <code dir="auto">Error</code> se propagan. Traduce el error con <code dir="auto">mapFailure</code> en el repositorio
+<p>La cancelación se propaga. Si la cadena de causas contiene un <code dir="auto">Error</code>, se propaga
+la excepción original, incluso en fallos de transporte o de serialización. En Web,
+el envoltorio de un rechazo de <code dir="auto">fetch</code> se trata como un fallo de conectividad.
+Traduce el error con <code dir="auto">mapFailure</code> en el repositorio
 o registra un <code dir="auto">NetworkErrorMapper</code> en Koin para transformar cada fallo de la fuente
 generada. Si ese mapper lanza una excepción, se propaga.</p>
 <p>Para llamadas manuales, usa <code dir="auto">safeApiCall</code> y valida la respuesta con <code dir="auto">requireSuccess()</code>
