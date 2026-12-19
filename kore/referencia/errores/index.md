@@ -372,25 +372,53 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-48282effe942)
 - Error · Navegación
 
-  \[Kore\] @KoreScreen requiere exactamente un parámetro KoreViewModel. Se encontraron `<N>`
+  \[Kore\] @KoreScreen tiene sobrecargas: Kore la llama por su nombre y no puede elegir la anotada. Cámbiale el nombre
 
-  **Qué hacer** · Declarar un solo parámetro de ViewModel.
+  **Qué hacer** · Darle a la pantalla un nombre único en el paquete y conservar el sufijo `Screen`.
 
-  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-a522af989b66)
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-2d59c0a02c71)
 - Error · Navegación
 
-  \[Kore\] El parámetro KoreViewModel de @KoreScreen debe ser accesible y no anulable
+  \[Kore\] @KoreScreen requiere un nombre con el formato `<X>Screen`, con una base no vacía
 
-  **Qué hacer** · Hacer visible el tipo y evitar parámetros anulables o vararg.
+  **Qué hacer** · Usar, por ejemplo, `NotesScreen` para cualquier tipo de destino.
 
-  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-cfcfca541d58)
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-64abb1cc12ba)
 - Error · Navegación
 
-  \[Kore\] El parámetro KoreViewModel de @KoreScreen debe ser una clase concreta con @KoreModel
+  \[Kore\] @KoreScreen no admite parámetros KoreViewModel. El ViewModel se resuelve por nombre
 
-  **Qué hacer** · Usar el ViewModel concreto y anotarlo con `@KoreModel`.
+  **Qué hacer** · Quitar el parámetro y usar `Stateful<XViewModel> { … }`.
 
-  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-5f14f7863ce0)
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-f7bf057dec92)
+- Error · Navegación
+
+  \[Kore\] No se encontró `<VM>`. Declara el ViewModel en el mismo paquete que `<pantalla>`
+
+  **Qué hacer** · Declarar `<X>ViewModel` en el paquete de `<X>Screen`.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-e857484405e7)
+- Error · Navegación
+
+  \[Kore\] El ViewModel `<VM>` debe ser accesible desde el registro generado
+
+  **Qué hacer** · Usar una clase pública o interna del módulo.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-a80f59a7ec07)
+- Error · Navegación
+
+  \[Kore\] `<VM>` debe ser una clase concreta sin genéricos que extienda KoreViewModel
+
+  **Qué hacer** · Declarar una subclase concreta sin parámetros de tipo.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-e9d7fba195b3)
+- Error · Navegación
+
+  \[Kore\] Falta @KoreModel en `<VM>`
+
+  **Qué hacer** · Anotar el ViewModel con `@KoreModel`.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-83b02cd4c9a5)
 - Error · Navegación
 
   \[Kore\] El parámetro `<P>` de @KoreScreen necesita un valor por defecto

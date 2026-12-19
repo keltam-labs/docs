@@ -29,12 +29,13 @@ data object RefreshRoute
 fun TasksApp() = KoreNavHost(start = TasksRoute)
 ```
 
-Sincronización recibe su ViewModel de la entrada del host y lo pasa a `Stateful`.
+Para `RefreshScreen`, KSP busca `RefreshViewModel` con `@KoreModel` en el mismo paquete.
+La pantalla llama a `Stateful<RefreshViewModel>` sin recibir parámetros.
 
 ```kotlin
 @KoreScreen(route = RefreshRoute::class, deepLink = KoreScreen.NO_LINK)
 @Composable
-internal fun RefreshScreen(viewModel: RefreshViewModel) = Stateful(handlerFactory = { viewModel }) {
+internal fun RefreshScreen() = Stateful<RefreshViewModel> {
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Button(onClick = { execUiIntent(RefreshIntent.Request) }) { Text("Recargar tareas") }
         Button(onClick = { execUiIntent(RefreshIntent.Back) }) { Text("Volver a tareas") }
