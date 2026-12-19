@@ -80,8 +80,8 @@
 </tr>
 <tr>
 <td><code dir="auto">kore.app</code></td>
-<td>Acepta <code dir="auto">true</code> o <code dir="auto">false</code>. Con <code dir="auto">true</code> activa la generación y validación de app.</td>
-<td>Pasa <code dir="auto">true</code> con <code dir="auto">app()</code>, <code dir="auto">application</code> o <code dir="auto">com.android.application</code>. En los demás casos se omite.</td>
+<td><code dir="auto">true</code> activa la generación y validación de app. <code dir="auto">false</code> impide declarar una entrada <code dir="auto">@Kore</code>.</td>
+<td>Pasa <code dir="auto">true</code> para la capa <code dir="auto">App</code> (<code dir="auto">app()</code>) o, sin capa, con <code dir="auto">application</code> o <code dir="auto">com.android.application</code>. Pasa <code dir="auto">false</code> para cualquier otra capa declarada o inferida. Lo omite en módulos sin capa que no son apps.</td>
 </tr>
 <tr>
 <td><code dir="auto">kore.start</code></td>

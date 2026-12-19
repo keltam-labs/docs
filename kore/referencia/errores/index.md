@@ -7,10 +7,28 @@ procesador incorpora al mensaje. Si KSP encuentra errores, los reporta y omite l
 
 Busca por anotación, por ejemplo `@QueueKey`, `@RemoteDS` o `@DtoMapper`, o pega una línea del build.
 
-Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datos@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
+En `@Single`, `@Factory`, `@HttpClientInstance` y `@Named`, un nombre formado solo por espacios produce
+un error de compilación. Para usar el registro sin nombre, omite `name` en el proveedor y `@Named`
+en el parámetro. La cadena vacía (`""`) también indica que no hay calificador.
+
+Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
 
 ## Opciones y descubrimiento
 
+- Error · Opciones y descubrimiento
+
+  \[Kore\] kore.app=false no admite un punto de entrada @Kore
+
+  **Qué hacer** · Declarar la entrada en la app.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-fd3bc8e07c96)
+- Error · Opciones y descubrimiento
+
+  \[Kore\] kore.app=true no admite un punto de entrada @KoreModule
+
+  **Qué hacer** · Reservar `@KoreModule` para una feature.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-47a5732bea10)
 - Error · Opciones y descubrimiento
 
   \[Kore\] kore.app solo acepta true o false
@@ -203,9 +221,16 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
 
   \[Kore\] @KoreModel `<X>` debe ser pública o internal: la crea el módulo de Koin generado
 
-  **Qué hacer** · Quitar `private`
+  **Qué hacer** · Hacer públicos o `internal` el ViewModel y todos sus contenedores.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-91e827137ee4)
+- Error · ViewModels
+
+  \[Kore\] Los @KoreModel `<clases>` generan el mismo archivo `<archivo>`.kt
+
+  **Qué hacer** · Renombrar una clase o cambiarla de paquete para distinguir los nombres concatenados.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-59ba87713574)
 - Error · ViewModels
 
   \[Kore\] `<X>` tiene @KoreModel y @KoinViewModel: quedaría registrado dos veces en Koin. Quita @KoinViewModel
@@ -267,6 +292,13 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-e5a06f296d8c)
 - Error · Acciones
 
+  \[Kore\] La @Action `<X>` no admite parámetros de contexto
+
+  **Qué hacer** · Inyectar las dependencias en el constructor del ViewModel.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-00de6afc00ed)
+- Error · Acciones
+
   \[Kore\] La @Action `<X>` no puede ser de extensión ni genérica
 
   **Qué hacer** · Hacerla una función miembro común
@@ -324,6 +356,13 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   **Qué hacer** · Agregar `@Composable` a la función que registra el destino.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-f168c2e6cab7)
+- Error · Navegación
+
+  \[Kore\] @KoreScreen no admite parámetros de contexto
+
+  **Qué hacer** · Obtener el contexto dentro del composable.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-58618dc3a377)
 - Error · Navegación
 
   \[Kore\] @KoreScreen requiere un composable de nivel superior accesible, sin receptor ni parámetros de tipo
@@ -464,6 +503,13 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   **Qué hacer** · Implementar `Guard` en una clase que Koin pueda construir.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-76e0ec71c6b5)
+- Error · Navegación
+
+  \[Kore\] @KoreShell no admite parámetros de contexto
+
+  **Qué hacer** · Obtener el contexto dentro del composable.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-2fe04c4a07cd)
 - Error · Navegación
 
   \[Kore\] @KoreShell requiere una función @Composable de nivel superior con content: @Composable () -\> Unit y valores por defecto en los otros parámetros
@@ -721,6 +767,13 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   **Qué hacer** · Darle visibilidad pública o interna
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-6d4dabc6f904)
+- Error · Clientes HTTP de Ktor
+
+  \[Kore\] @HttpClientInstance `<X>` no admite parámetros de contexto
+
+  **Qué hacer** · Declarar las dependencias como parámetros ordinarios.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-afee79ce6dd8)
 - Error · Clientes HTTP de Ktor
 
   \[Kore\] @HttpClientInstance `<X>` no puede ser de extensión ni genérica
@@ -1220,6 +1273,37 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-e1261437302b)
 
+## Calificadores de Koin
+
+- Error · Calificadores de Koin
+
+  \[Kore\] @Single: el nombre no puede quedar en blanco. Omítelo para el registro sin nombre
+
+  **Qué hacer** · Omitir `name` o indicar un nombre con al menos un carácter distinto de un espacio.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-2fc1e9b32c04)
+- Error · Calificadores de Koin
+
+  \[Kore\] @Factory: el nombre no puede quedar en blanco. Omítelo para el registro sin nombre
+
+  **Qué hacer** · Omitir `name` o indicar un nombre con al menos un carácter distinto de un espacio.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-0a59e68c6af2)
+- Error · Calificadores de Koin
+
+  \[Kore\] @HttpClientInstance: el nombre no puede quedar en blanco. Omítelo para el registro sin nombre
+
+  **Qué hacer** · Omitir `name` para el cliente por defecto o indicar un nombre válido.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-eb20cd82e2da)
+- Error · Calificadores de Koin
+
+  \[Kore\] @Named: el nombre no puede quedar en blanco. Omítelo para el registro sin nombre
+
+  **Qué hacer** · Quitar `@Named` para pedir la dependencia sin nombre o indicar el nombre del registro.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-02781de5c618)
+
 ## @Single y @Factory
 
 - Error · @Single y @Factory
@@ -1243,6 +1327,20 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   **Qué hacer** · Quitar `private`
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-74ca938bdc1a)
+- Error · @Single y @Factory
+
+  \[Kore\] @Single `<X>` no admite parámetros de contexto
+
+  **Qué hacer** · Declarar las dependencias como parámetros ordinarios.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-987c8cca9380)
+- Error · @Single y @Factory
+
+  \[Kore\] @Factory `<X>` no admite parámetros de contexto
+
+  **Qué hacer** · Declarar las dependencias como parámetros ordinarios.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-99bfc9b5b885)
 - Error · @Single y @Factory
 
   \[Kore\] `<registro>` no puede ser de extensión ni genérica

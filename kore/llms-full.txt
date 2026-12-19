@@ -12594,8 +12594,8 @@ fun updateDraft(intent: NotesUiIntent.UpdateDraft) {
 ```
 
 Declara los intents en una raíz sellada. Cada intent concreto queda cubierto por una sola acción, directamente
-o a través de un subtipo sellado que lo contiene. Una `@Action` es una función miembro pública, sin genéricos
-ni receptor de extensión. Puede suspender. Puede recibir el intent o prescindir del parámetro. Si atiende varios
+o a través de un subtipo sellado que lo contiene. Una `@Action` es una función miembro pública, sin genéricos,
+receptor de extensión ni parámetros de contexto. Puede suspender. Puede recibir el intent o prescindir del parámetro. Si atiende varios
 intents con un parámetro, el tipo del parámetro debe ser un supertipo común de esos intents.
 `load()` atiende tanto a `Initialization` como a `Reload` y elige la variante sin parámetro.
 
@@ -14008,22 +14008,22 @@ adicionales, como exigir que una clase sea concreta o que una función sea de pr
 
 ## Runtime y registro en Koin
 
-Estas anotaciones se importan desde `com.keltam.kore`. `kore-annotations` contiene las de capa,
-registro en Koin y campos del Kore spec. El artefacto `kore` lo expone como dependencia de API
-y contiene `@KoreModel`, `@Action` y el runtime MVI.
+Estas anotaciones se importan desde `com.keltam.kore`. `kore-annotations` declara `@Action`,
+`UiIntent` y las anotaciones de capa, registro en Koin y campos del Kore spec. El artefacto `kore`
+expone `kore-annotations` mediante `api` y contiene `@KoreModel` y el runtime MVI.
 
 | Anotación | Target | Retención | Para qué se usa |
 | --- | --- | --- | --- |
 | `@KoreModel` | `CLASS` | `BINARY` | Marca un `KoreViewModel` para generar su despacho y registro en Koin. Para describir un destino, usa el parámetro `description` de `@KoreScreen`. |
-| `@Action` | `FUNCTION` | `SOURCE` | Asocia una función miembro pública con uno o varios intents. `description` explica la acción en el spec. `navigatesTo` enumera sus clases de ruta y `returnsResult` sus clases de resultado. `Navigator` es opcional. Si la acción lo recibe, va como último parámetro. Usa `driver = false` para excluirla del driver. |
+| `@Action` | `FUNCTION` | `SOURCE` | Asocia una función miembro pública con uno o varios intents. `description` explica la acción en el spec. `navigatesTo` enumera sus clases de ruta y `returnsResult` sus clases de resultado. `Navigator` es opcional. Si la acción lo recibe, va como último parámetro. Usa `driver = false` para excluirla del driver. La función no admite parámetros de contexto. |
 | `@UseCase` | `CLASS` | `BINARY` | Registra una clase de dominio con sufijo `UC` como factory. |
 | `@Repository` | `CLASS` | `BINARY` | Registra la implementación como factory de su interfaz de repositorio. |
 | `@DataSource` | `ANNOTATION_CLASS` | `BINARY` | Define una anotación de fuente de datos, con sufijo `DS`. |
 | `@LocalDS` | `CLASS` | `BINARY` | Registra una fuente local como factory. |
 | `@RemoteDS` | `CLASS` | `BINARY` | Registra una fuente remota como factory. En interfaces genera la implementación HTTP y `client` selecciona el cliente. En clases registra el constructor. |
-| `@Single` | `CLASS`, `FUNCTION` | `BINARY` | Registra una instancia compartida, con `name` opcional y `binds` en clases. |
-| `@Factory` | `CLASS`, `FUNCTION` | `BINARY` | Registra una instancia por resolución, con `name` opcional y `binds` en clases. |
-| `@Named` | `VALUE_PARAMETER` | `BINARY` | Selecciona el qualifier de una dependencia. |
+| `@Single` | `CLASS`, `FUNCTION` | `BINARY` | Registra una instancia compartida, con `name` opcional y `binds` en clases. La función no admite parámetros de contexto. |
+| `@Factory` | `CLASS`, `FUNCTION` | `BINARY` | Registra una instancia por resolución, con `name` opcional y `binds` en clases. La función no admite parámetros de contexto. |
+| `@Named` | `VALUE_PARAMETER` | `BINARY` | Selecciona el qualifier de una dependencia. En `@Named`, `@Single` y `@Factory`, la cadena vacía equivale a omitir el nombre. Kore rechaza los nombres formados solo por espacios. |
 
 ## Navegación
 
@@ -14032,12 +14032,12 @@ esta tabla se importan desde `com.keltam.kore.navigation`.
 
 | Anotación | Target | Retención | Para qué se usa |
 | --- | --- | --- | --- |
-| `@KoreScreen` | `FUNCTION` | `SOURCE` | Vincula un composable de nivel superior con una `route` serializable. Acepta `graph` (por defecto `Main`), `kind` (`Screen`, `Dialog` o `BottomSheet`) y `description`. Cada `Screen` declara `deepLink` con un patrón o `KoreScreen.NO_LINK`. Usa `driver = false` para excluir el destino del driver. Requiere un parámetro de ViewModel concreto anotado con `@KoreModel` y valores por defecto para los demás parámetros. |
+| `@KoreScreen` | `FUNCTION` | `SOURCE` | Vincula un composable de nivel superior con una `route` serializable. Acepta `graph` (por defecto `Main`), `kind` (`Screen`, `Dialog` o `BottomSheet`) y `description`. Cada `Screen` declara `deepLink` con un patrón o `KoreScreen.NO_LINK`. Usa `driver = false` para excluir el destino del driver. Requiere un parámetro de ViewModel concreto anotado con `@KoreModel` y valores por defecto para los demás parámetros. La función no admite parámetros de contexto. |
 | `@InShell` | `FUNCTION` | `SOURCE` | Selecciona una clave de Shell para el destino. |
 | `@NoShell` | `FUNCTION` | `SOURCE` | Omite la Shell del grafo. Es incompatible con `@InShell`. |
 | `@WithTransition` | `FUNCTION` | `SOURCE` | Selecciona una clave de transición para un destino `Screen`. |
 | `@Guarded` | `FUNCTION` | `SOURCE` | Añade un guard después de los guards del grafo. Se puede repetir con claves distintas. |
-| `@KoreShell` | `FUNCTION` | `SOURCE` | Vincula una clave a un composable de nivel superior con `content: @Composable () -> Unit` y valores por defecto en los demás parámetros. |
+| `@KoreShell` | `FUNCTION` | `SOURCE` | Vincula una clave a un composable de nivel superior con `content: @Composable () -> Unit` y valores por defecto en los demás parámetros. La función no admite parámetros de contexto. |
 | `@KoreGuard` | `CLASS` | `SOURCE` | Vincula una clave a una clase concreta que implementa `Guard` y que Koin construye. |
 | `@KoreTransition` | `CLASS` | `SOURCE` | Vincula una clave propia a un objeto que implementa `NavTransition`. |
 
@@ -14076,7 +14076,7 @@ Importa estas anotaciones desde `com.keltam.kore.networking` y `@RemoteDS` desde
 
 | Anotación | Target | Retención | Para qué se usa |
 | --- | --- | --- | --- |
-| `@HttpClientInstance` | `FUNCTION` | `SOURCE` | Registra la función que devuelve `HttpClient`. `name` vacío selecciona el cliente por defecto. |
+| `@HttpClientInstance` | `FUNCTION` | `SOURCE` | Registra la función que devuelve `HttpClient`. Con `name` vacío se usa el cliente por defecto. Kore rechaza los nombres formados solo por espacios. La función no admite parámetros de contexto. |
 | `@Get`, `@Post`, `@Put`, `@Patch`, `@Delete` | `FUNCTION` | `BINARY` | Declaran el método HTTP y una ruta relativa sin `/` inicial. La ruta queda vacía al usar `@Url`. |
 | `@Path` | `VALUE_PARAMETER` | `BINARY` | Sustituye un marcador de ruta con un segmento codificado. |
 | `@Query` | `VALUE_PARAMETER` | `BINARY` | Agrega un parámetro de consulta, lo repite para cada elemento de un `Iterable` y omite valores nulos. |
@@ -14259,7 +14259,7 @@ El plugin `com.keltam.kore` pasa estas opciones. Si configuras KSP a mano, usa `
 | Opción | Qué hace | Valor con el plugin |
 | --- | --- | --- |
 | `kore.moduleId` | Id único del módulo. Si se omite en la app, usa `kore.package`. | Ruta del proyecto Gradle, como `:feature:notes`. |
-| `kore.app` | Acepta `true` o `false`. Con `true` activa la generación y validación de app. | Pasa `true` con `app()`, `application` o `com.android.application`. En los demás casos se omite. |
+| `kore.app` | `true` activa la generación y validación de app. `false` impide declarar una entrada `@Kore`. | Pasa `true` para la capa `App` (`app()`) o, sin capa, con `application` o `com.android.application`. Pasa `false` para cualquier otra capa declarada o inferida. Lo omite en módulos sin capa que no son apps. |
 | `kore.start` | Acepta `true` o `false`. Por defecto, KSP incluye las dos sobrecargas de `startKore` en `KoreModules.kt` para la app. Con `false` omite esas funciones. | `false` en apps, donde las escribe el plugin. En features se omite. |
 | `kore.package` | Paquete de entrada de la app. | `packageName`, `namespace` de Android o `group`, en ese orden. |
 | `kore.exclude` | Lista de ids separados por comas. Se aplica al descubrimiento de una feature o app. | Los ids de `exclude(…)` o una cadena vacía. |
@@ -14312,10 +14312,28 @@ procesador incorpora al mensaje. Si KSP encuentra errores, los reporta y omite l
 
 Busca por anotación, por ejemplo `@QueueKey`, `@RemoteDS` o `@DtoMapper`, o pega una línea del build.
 
-Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datos@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
+En `@Single`, `@Factory`, `@HttpClientInstance` y `@Named`, un nombre formado solo por espacios produce
+un error de compilación. Para usar el registro sin nombre, omite `name` en el proveedor y `@Named`
+en el parámetro. La cadena vacía (`""`) también indica que no hay calificador.
+
+Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
 
 ## Opciones y descubrimiento
 
+- Error · Opciones y descubrimiento
+
+  \[Kore\] kore.app=false no admite un punto de entrada @Kore
+
+  **Qué hacer** · Declarar la entrada en la app.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-fd3bc8e07c96)
+- Error · Opciones y descubrimiento
+
+  \[Kore\] kore.app=true no admite un punto de entrada @KoreModule
+
+  **Qué hacer** · Reservar `@KoreModule` para una feature.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-47a5732bea10)
 - Error · Opciones y descubrimiento
 
   \[Kore\] kore.app solo acepta true o false
@@ -14508,9 +14526,16 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
 
   \[Kore\] @KoreModel `<X>` debe ser pública o internal: la crea el módulo de Koin generado
 
-  **Qué hacer** · Quitar `private`
+  **Qué hacer** · Hacer públicos o `internal` el ViewModel y todos sus contenedores.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-91e827137ee4)
+- Error · ViewModels
+
+  \[Kore\] Los @KoreModel `<clases>` generan el mismo archivo `<archivo>`.kt
+
+  **Qué hacer** · Renombrar una clase o cambiarla de paquete para distinguir los nombres concatenados.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-59ba87713574)
 - Error · ViewModels
 
   \[Kore\] `<X>` tiene @KoreModel y @KoinViewModel: quedaría registrado dos veces en Koin. Quita @KoinViewModel
@@ -14572,6 +14597,13 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-e5a06f296d8c)
 - Error · Acciones
 
+  \[Kore\] La @Action `<X>` no admite parámetros de contexto
+
+  **Qué hacer** · Inyectar las dependencias en el constructor del ViewModel.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-00de6afc00ed)
+- Error · Acciones
+
   \[Kore\] La @Action `<X>` no puede ser de extensión ni genérica
 
   **Qué hacer** · Hacerla una función miembro común
@@ -14629,6 +14661,13 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   **Qué hacer** · Agregar `@Composable` a la función que registra el destino.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-f168c2e6cab7)
+- Error · Navegación
+
+  \[Kore\] @KoreScreen no admite parámetros de contexto
+
+  **Qué hacer** · Obtener el contexto dentro del composable.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-58618dc3a377)
 - Error · Navegación
 
   \[Kore\] @KoreScreen requiere un composable de nivel superior accesible, sin receptor ni parámetros de tipo
@@ -14769,6 +14808,13 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   **Qué hacer** · Implementar `Guard` en una clase que Koin pueda construir.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-76e0ec71c6b5)
+- Error · Navegación
+
+  \[Kore\] @KoreShell no admite parámetros de contexto
+
+  **Qué hacer** · Obtener el contexto dentro del composable.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-2fe04c4a07cd)
 - Error · Navegación
 
   \[Kore\] @KoreShell requiere una función @Composable de nivel superior con content: @Composable () -\> Unit y valores por defecto en los otros parámetros
@@ -15026,6 +15072,13 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   **Qué hacer** · Darle visibilidad pública o interna
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-6d4dabc6f904)
+- Error · Clientes HTTP de Ktor
+
+  \[Kore\] @HttpClientInstance `<X>` no admite parámetros de contexto
+
+  **Qué hacer** · Declarar las dependencias como parámetros ordinarios.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-afee79ce6dd8)
 - Error · Clientes HTTP de Ktor
 
   \[Kore\] @HttpClientInstance `<X>` no puede ser de extensión ni genérica
@@ -15525,6 +15578,37 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-e1261437302b)
 
+## Calificadores de Koin
+
+- Error · Calificadores de Koin
+
+  \[Kore\] @Single: el nombre no puede quedar en blanco. Omítelo para el registro sin nombre
+
+  **Qué hacer** · Omitir `name` o indicar un nombre con al menos un carácter distinto de un espacio.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-2fc1e9b32c04)
+- Error · Calificadores de Koin
+
+  \[Kore\] @Factory: el nombre no puede quedar en blanco. Omítelo para el registro sin nombre
+
+  **Qué hacer** · Omitir `name` o indicar un nombre con al menos un carácter distinto de un espacio.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-0a59e68c6af2)
+- Error · Calificadores de Koin
+
+  \[Kore\] @HttpClientInstance: el nombre no puede quedar en blanco. Omítelo para el registro sin nombre
+
+  **Qué hacer** · Omitir `name` para el cliente por defecto o indicar un nombre válido.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-eb20cd82e2da)
+- Error · Calificadores de Koin
+
+  \[Kore\] @Named: el nombre no puede quedar en blanco. Omítelo para el registro sin nombre
+
+  **Qué hacer** · Quitar `@Named` para pedir la dependencia sin nombre o indicar el nombre del registro.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-02781de5c618)
+
 ## @Single y @Factory
 
 - Error · @Single y @Factory
@@ -15548,6 +15632,20 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
   **Qué hacer** · Quitar `private`
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-74ca938bdc1a)
+- Error · @Single y @Factory
+
+  \[Kore\] @Single `<X>` no admite parámetros de contexto
+
+  **Qué hacer** · Declarar las dependencias como parámetros ordinarios.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-987c8cca9380)
+- Error · @Single y @Factory
+
+  \[Kore\] @Factory `<X>` no admite parámetros de contexto
+
+  **Qué hacer** · Declarar las dependencias como parámetros ordinarios.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-99bfc9b5b885)
 - Error · @Single y @Factory
 
   \[Kore\] `<registro>` no puede ser de extensión ni genérica
@@ -15943,8 +16041,8 @@ repositorios, fuentes de datos, APIs y substates.
 
 ## Fuentes remotas
 
-`modules[].apis[]` identifica cada interfaz HTTP y su `client`. Una cadena vacía
-identifica el cliente por defecto.
+Cada entrada de `modules[].apis[]` identifica una interfaz HTTP. Si usa el cliente por defecto,
+omite la propiedad `client`. Si usa un cliente con nombre, `client` contiene ese nombre.
 
 ## Navegación
 
@@ -16132,9 +16230,8 @@ el spec del proyecto desde disco. La opción no recarga el spec publicado por un
 ### Campos de las respuestas
 
 La CLI devuelve el JSON serializado en `content[0].text`, con `content[0].type` igual a `text`.
-Si la llamada falla, MCP marca `isError` y el texto contiene un objeto con `code` y `message` para errores
-del puente, o un mensaje de texto para otros errores. Los campos `error` de las respuestas de despacho
-y navegación forman parte del JSON devuelto por la app.
+Comprueba primero `isError`. Si vale `true`, el texto contiene un objeto con `code` y `message` para los
+errores del puente. Otros fallos, como el rechazo de argumentos por la CLI, pueden llegar como texto simple.
 
 - Una **ruta** tiene `type` (nombre serial, cadena) y `arguments` (objeto).
 - Una **pantalla visible** tiene `host` y `screen` (cadenas), `route` (objeto), `stateAvailable` (booleano),
@@ -16147,9 +16244,8 @@ y navegación forman parte del JSON devuelto por la app.
   El objeto `error` es opcional. Cada orden tiene `status` con uno de estos valores: `applied`, `redirected`,
   `cancelled`, `rejected` o `timed_out`. Puede incluir `viewModel`, `action` y `kind` (cadenas), `route`
   (objeto o `null`) y `error` (objeto). Una orden `timed_out` solo incluye `status`.
-- Una **navegación** devuelve `status` con valor `navigated` o `cancelled`, o un objeto con la clave `error`.
+- Una **navegación** devuelve `status` con valor `navigated` o `cancelled`.
   Con `navigated` puede incluir `route` (objeto o `null`) o `excluded: true` si el destino está excluido.
-  Los objetos `error` de navegación y despacho tienen `code` y `message` (cadenas).
 - Un **evento de historial** tiene `host`, `cause` y `moment` (cadenas), `from` (ruta o `null`) y `to` (ruta).
   Puede incluir `viewModel` y `action` (cadenas).
 - Una **entrada del índice** tiene `id`, `kind`, `module`, `title` y `text` (cadenas), `links` (lista de cadenas)
@@ -16172,6 +16268,42 @@ Este es el JSON de `kore_navigate` al abrir el destino `note`.
 {
   "status": "navigated",
   "route": { "type": "note", "arguments": { "id": 42 } }
+}
+```
+
+### Errores de navegación y despacho
+
+En la app, `KoreDriver.call()` puede devolver únicamente un campo `error` con dos cadenas, `code` y
+`message`. Por ejemplo, si la app no encuentra una ruta al ejecutar `kore_navigate`, devuelve lo siguiente.
+
+```json
+{"error":{"code":"unknown_route","message":"La ruta solicitada no está registrada"}}
+```
+
+El puente convierte ese resultado en un error MCP. El cliente recibe `isError: true` y, al decodificar
+`content[0].text`, obtiene el objeto interior.
+
+```json
+{"code":"unknown_route","message":"La ruta solicitada no está registrada"}
+```
+
+Si los argumentos llegan a la app y una restricción del destino falla, el cliente también recibe
+`isError: true`. Por ejemplo, para un identificador que debe ser positivo, el texto decodificado puede ser
+
+```json
+{"code":"validation","message":"/id: Debe ser positivo"}
+```
+
+En cambio, si `kore_dispatch` devuelve otros campos junto con `error`, el puente conserva el resultado
+completo. Con `isError` ausente o en `false`, revisa tanto `error` como las órdenes de `navigation`.
+
+```json
+{
+  "stateAvailable": false,
+  "state": null,
+  "effects": [],
+  "navigation": [],
+  "error": {"code": "execution", "message": "Falló la acción"}
 }
 ```
 
