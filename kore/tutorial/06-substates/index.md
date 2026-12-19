@@ -10,14 +10,14 @@ La confirmación de borrado y el aviso tienen su propio slot de `UiSubstate`.
 ```kotlin
 @Action(TasksIntent.AskDelete::class)
 fun askDelete(intent: TasksIntent.AskDelete) {
-    ConfirmDelete(intent.task).enableOrReplace()
+    ConfirmDelete(task = intent.task).enableOrReplace()
 }
 
 @Action(TasksIntent.Delete::class)
 fun delete(intent: TasksIntent.Delete) {
     setUiState { copy(tasks = tasks.filterNot { it.id == intent.id }) }
     disableUiSubstate<ConfirmDelete>()
-    Notice("Tarea borrada").enable(3.seconds)
+    Notice(message = "Tarea borrada").enable(duration = 3.seconds)
 }
 ```
 
@@ -27,13 +27,13 @@ con `dismiss()`. La edición usa el mismo patrón en una hoja.
 ```kotlin
 DialogUiSubstate<ConfirmDelete> { confirm ->
     Surface {
-        Column(Modifier.padding(20.dp)) {
-            Text("¿Borrar «${confirm.task.title}»?")
+        Column(modifier = Modifier.padding(all = 20.dp)) {
+            Text(text = "¿Borrar «${confirm.task.title}»?")
             Button(onClick = ::dismiss) {
-                Text("Cancelar")
+                Text(text = "Cancelar")
             }
-            Button(onClick = { execUiIntent(TasksIntent.Delete(confirm.task.id)) }) {
-                Text("Borrar")
+            Button(onClick = { execUiIntent(intent = TasksIntent.Delete(id = confirm.task.id)) }) {
+                Text(text = "Borrar")
             }
         }
     }

@@ -121,7 +121,7 @@ if [ -z "$kore_bin" ]; then
   kore_bin="${kore_gopath%%:*}/bin"
 fi
 
-go install github.com/keltam-labs/kore/cli/cmd/kore@v0.2.0 &&
+go install github.com/keltam-labs/kore/cli/cmd/kore@v0.3.0 &&
   export PATH="$kore_bin:$PATH" &&
   kore init Notas --package com.ejemplo.notas &&
   cd Notas
@@ -214,7 +214,7 @@ class Read {
 Ejecuta el build desde la raíz. Fuera de macOS, agrega `-Pkore.ios=false`.
 
 ```sh
-./gradlew build
+./gradlew spotlessCheck build
 ```
 
 Kore emite este diagnóstico de nombres para el caso de uso
@@ -446,7 +446,16 @@ class TasksViewModel(
         setUiState {
             copy(
                 ready = true,
-                tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas")),
+                tasks = listOf(
+                    Task(
+                        id = 1,
+                        label = "Comprar pan",
+                    ),
+                    Task(
+                        id = 2,
+                        label = "Regar las plantas",
+                    ),
+                ),
             )
         }
     }
@@ -576,7 +585,7 @@ URL: https://docs.keltam.com/kore/tutorial/03-estado-intents/
 
 # Estado e intents
 
-`Draft(title)` lleva el texto del campo al estado y `Add` agrega la tarea.
+`Draft(title = title)` lleva el texto del campo al estado y `Add` agrega la tarea.
 
 ## Actualiza el estado
 
@@ -611,7 +620,10 @@ En `Add`, la lista y el borrador cambian juntos. La tarea ya tiene un identifica
 en `setUiState`, cuyo reductor debe ser puro porque puede volver a ejecutarse.
 
 ```kotlin
-val task = Task(nextId++, title)
+val task = Task(
+    id = nextId++,
+    title = title,
+)
 setUiState {
     copy(
         tasks = tasks + task,
@@ -970,7 +982,7 @@ sealed interface TasksEffect : UiEffect {
 }
 
 @KoreModel
-32 líneas sin cambios
+44 líneas sin cambios
 class TasksViewModel(
     handle: SavedStateHandle,
 ) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
@@ -984,7 +996,16 @@ class TasksViewModel(
         setUiState {
             copy(
                 ready = true,
-                tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas")),
+                tasks = listOf(
+                    Task(
+                        id = 1,
+                        title = "Comprar pan",
+                    ),
+                    Task(
+                        id = 2,
+                        title = "Regar las plantas",
+                    ),
+                ),
             )
         }
     }
@@ -998,7 +1019,10 @@ class TasksViewModel(
     fun add() {
         val title = uiState.draft.trim()
         if (title.isNotEmpty()) {
-            val task = Task(nextId++, title)
+            val task = Task(
+                id = nextId++,
+                title = title,
+            )
             setUiState {
                 copy(
                     tasks = tasks + task,
@@ -1608,7 +1632,7 @@ fun TasksApp() = Stateful<TasksViewModel> {
         FocusRequester()
     }
 
-    OnInit { execUiIntent(TasksIntent.Init) }
+    OnInit { execUiIntent(intent = TasksIntent.Init) }
     OnUiEffect { effect ->
         when (effect) {
             TasksEffect.FocusDraft -> draftFocus.requestFocus()
@@ -1619,18 +1643,18 @@ fun TasksApp() = Stateful<TasksViewModel> {
 ```kotlin
 OutlinedTextField(
     value = state.draft,
-    onValueChange = { execUiIntent(TasksIntent.Draft(it)) },
+    onValueChange = { execUiIntent(intent = TasksIntent.Draft(title = it)) },
     label = {
-        Text("Nueva tarea")
+        Text(text = "Nueva tarea")
     },
     singleLine = true,
-    modifier = Modifier.focusRequester(draftFocus),
+    modifier = Modifier.focusRequester(focusRequester = draftFocus),
 )
 Button(
     enabled = state.draft.isNotBlank(),
-    onClick = { execUiIntent(TasksIntent.Add) },
+    onClick = { execUiIntent(intent = TasksIntent.Add) },
 ) {
-    Text("Agregar")
+    Text(text = "Agregar")
 }
 ```
 
@@ -2225,14 +2249,14 @@ La confirmación de borrado y el aviso tienen su propio slot de `UiSubstate`.
 ```kotlin
 @Action(TasksIntent.AskDelete::class)
 fun askDelete(intent: TasksIntent.AskDelete) {
-    ConfirmDelete(intent.task).enableOrReplace()
+    ConfirmDelete(task = intent.task).enableOrReplace()
 }
 
 @Action(TasksIntent.Delete::class)
 fun delete(intent: TasksIntent.Delete) {
     setUiState { copy(tasks = tasks.filterNot { it.id == intent.id }) }
     disableUiSubstate<ConfirmDelete>()
-    Notice("Tarea borrada").enable(3.seconds)
+    Notice(message = "Tarea borrada").enable(duration = 3.seconds)
 }
 ```
 
@@ -2242,13 +2266,13 @@ con `dismiss()`. La edición usa el mismo patrón en una hoja.
 ```kotlin
 DialogUiSubstate<ConfirmDelete> { confirm ->
     Surface {
-        Column(Modifier.padding(20.dp)) {
-            Text("¿Borrar «${confirm.task.title}»?")
+        Column(modifier = Modifier.padding(all = 20.dp)) {
+            Text(text = "¿Borrar «${confirm.task.title}»?")
             Button(onClick = ::dismiss) {
-                Text("Cancelar")
+                Text(text = "Cancelar")
             }
-            Button(onClick = { execUiIntent(TasksIntent.Delete(confirm.task.id)) }) {
-                Text("Borrar")
+            Button(onClick = { execUiIntent(intent = TasksIntent.Delete(id = confirm.task.id)) }) {
+                Text(text = "Borrar")
             }
         }
     }
@@ -3245,7 +3269,7 @@ private suspend fun load() {
     } catch (error: CancellationException) {
         throw error
     } catch (_: Exception) {
-        Failure("No se pudo completar la petición").enableOrReplace()
+        Failure(message = "No se pudo completar la petición").enableOrReplace()
     } finally {
         isLoading = false
     }
@@ -3261,15 +3285,15 @@ val loading by isLoading()
 
 ```kotlin
 if (loading) {
-    LinearProgressIndicator(Modifier.fillMaxWidth())
+    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
 }
 UiSubstateIsEnabled<Failure> { failure ->
-    Text(failure.message)
-    Button(onClick = { execUiIntent(TasksIntent.Reload) }) {
-        Text("Reintentar")
+    Text(text = failure.message)
+    Button(onClick = { execUiIntent(intent = TasksIntent.Reload) }) {
+        Text(text = "Reintentar")
     }
     Button(onClick = { disableUiSubstate<Failure>() }) {
-        Text("Cerrar")
+        Text(text = "Cerrar")
     }
 }
 ```
@@ -4435,11 +4459,11 @@ import com.keltam.kore.Description
 import kotlinx.serialization.Serializable
 
 @Serializable
-@Description("Consulta y edita las tareas.")
+@Description(value = "Consulta y edita las tareas.")
 data object TasksRoute
 
 @Serializable
-@Description("Solicita una recarga de tareas.")
+@Description(value = "Solicita una recarga de tareas.")
 data object RefreshRoute
 ```
 
@@ -4459,14 +4483,14 @@ La pantalla llama a `Stateful<RefreshViewModel>` sin recibir parámetros.
 @Composable
 internal fun RefreshScreen() = Stateful<RefreshViewModel> {
     Column(
-        Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.padding(all = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(space = 12.dp),
     ) {
-        Button(onClick = { execUiIntent(RefreshIntent.Request) }) {
-            Text("Recargar tareas")
+        Button(onClick = { execUiIntent(intent = RefreshIntent.Request) }) {
+            Text(text = "Recargar tareas")
         }
-        Button(onClick = { execUiIntent(RefreshIntent.Back) }) {
-            Text("Volver a tareas")
+        Button(onClick = { execUiIntent(intent = RefreshIntent.Back) }) {
+            Text(text = "Volver a tareas")
         }
     }
 }
@@ -4481,7 +4505,7 @@ El botón Abrir sincronización envía `OpenRefresh`. Su acción declara la ruta
     navigatesTo = [RefreshRoute::class],
 )
 fun openRefresh(nav: Navigator) {
-    nav.navigate(RefreshRoute)
+    nav.navigate(route = RefreshRoute)
 }
 ```
 
@@ -4495,7 +4519,7 @@ En Sincronización, Volver a tareas envía `RefreshIntent.Back`. La acción llam
 ```kotlin
 @Action(RefreshIntent.Request::class)
 fun refresh() {
-    AppSignal.send(REFRESH)
+    AppSignal.send(key = REFRESH)
 }
 ```
 
@@ -5941,24 +5965,38 @@ envía los intents y observa `FocusDraft` y `Notice`.
 ```kotlin
 @Test
 fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
-    val vm = TasksViewModel(SavedStateHandle())
-    vm.bindKoreIntents { dispatchTasksViewModelIntent(vm, it) }
-    val effects = collectUiEffects(vm)
+    val vm = TasksViewModel(handle = SavedStateHandle())
+    vm.bindKoreIntents {
+        dispatchTasksViewModelIntent(
+            viewModel = vm,
+            intent = it,
+        )
+    }
+    val effects = collectUiEffects(handler = vm)
     try {
-        vm.execUiIntent(TasksIntent.Init)
-        awaitIdle(vm)
-        vm.execUiIntent(TasksIntent.Draft("  Ordenar la mesa  "))
-        vm.execUiIntent(TasksIntent.Add)
+        vm.execUiIntent(intent = TasksIntent.Init)
+        awaitIdle(owner = vm)
+        vm.execUiIntent(intent = TasksIntent.Draft(title = "  Ordenar la mesa  "))
+        vm.execUiIntent(intent = TasksIntent.Add)
         runCurrent()
-        assertEquals(Notice("Tarea agregada"), vm.getUiSubstate<Notice>())
-        awaitIdle(vm)
-        assertEquals(listOf(TasksEffect.FocusDraft), effects)
+        assertEquals(
+            expected = Notice(message = "Tarea agregada"),
+            actual = vm.getUiSubstate<Notice>(),
+        )
+        awaitIdle(owner = vm)
+        assertEquals(
+            expected = listOf(element = TasksEffect.FocusDraft),
+            actual = effects,
+        )
 
-        advanceTimeBy(2_999)
-        assertEquals(Notice("Tarea agregada"), vm.getUiSubstate<Notice>())
-        advanceTimeBy(1)
+        advanceTimeBy(delayTimeMillis = 2_999)
+        assertEquals(
+            expected = Notice(message = "Tarea agregada"),
+            actual = vm.getUiSubstate<Notice>(),
+        )
+        advanceTimeBy(delayTimeMillis = 1)
         runCurrent()
-        assertNull(vm.getUiSubstate<Notice>())
+        assertNull(actual = vm.getUiSubstate<Notice>())
     } finally {
         vm.viewModelScope.cancel()
     }
@@ -5969,7 +6007,7 @@ fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
 `runCurrent()` ejecuta el vencimiento al llegar a los 3 000 ms.
 
 La prueba del escenario de señales también recoge las órdenes del ViewModel.
-`assertNavigated(RefreshRoute)` comprueba la apertura y `assertBack()` comprueba la vuelta.
+`assertNavigated(route = RefreshRoute)` comprueba la apertura y `assertBack()` comprueba la vuelta.
 Consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/#navegaci%C3%B3n).
 
 ## Pruébalo
@@ -7478,10 +7516,13 @@ La acción `Save` llama a `SaveTaskUC` y reemplaza por id la tarea editada en el
 ```kotlin
 @Action(TasksIntent.Save::class)
 suspend fun save(intent: TasksIntent.Save) {
-    val task = saveTask(intent.title, intent.id)?.task ?: return
+    val task = saveTask(
+        title = intent.title,
+        id = intent.id,
+    )?.task ?: return
     setUiState { copy(tasks = tasks.map { if (it.id == task.id) task else it }) }
     disableUiSubstate<EditTask>()
-    Notice("Tarea editada").enable(3.seconds)
+    Notice(message = "Tarea editada").enable(duration = 3.seconds)
 }
 ```
 
@@ -7505,8 +7546,15 @@ class SaveTaskUC(
         if (normalized.isBlank()) {
             return null
         }
-        val task = if (id == null) repository.add(normalized) else repository.edit(id, normalized)
-        return SaveTaskResult(task)
+        val task = if (id == null) {
+            repository.add(title = normalized)
+        } else {
+            repository.edit(
+                id = id,
+                title = normalized,
+            )
+        }
+        return SaveTaskResult(task = task)
     }
 }
 ```
@@ -7522,12 +7570,15 @@ class TasksRepositoryImpl(
 ) : TasksRepository {
     override suspend fun reload(): List<Task> = remote.list()
 
-    override suspend fun add(title: String): Task = remote.add(title)
+    override suspend fun add(title: String): Task = remote.add(title = title)
 
     override suspend fun edit(
         id: Int,
         title: String,
-    ): Task = remote.edit(id, title)
+    ): Task = remote.edit(
+        id = id,
+        title = title,
+    )
 ```
 
 ```kotlin
@@ -7535,7 +7586,10 @@ fun edit(
     id: Int,
     title: String,
 ): Task {
-    val task = Task(id, title)
+    val task = Task(
+        id = id,
+        title = title,
+    )
     tasks = tasks.map { if (it.id == id) task else it }
     return task
 }
@@ -9048,12 +9102,21 @@ Koin proporciona el almacenamiento y la política de títulos que usa el caso de
 
 `@Single` comparte un `TaskStore` entre las fuentes de datos que crea Koin.
 `@Factory(name = "task-title")` crea una política por resolución.
-`@Named("task-title")` pide esa política al construir `SaveTaskUC`.
+`@Named(value = "task-title")` pide esa política al construir `SaveTaskUC`.
 
 ```kotlin
 @Single
 class TaskStore {
-    internal var tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas"))
+    internal var tasks = listOf(
+        Task(
+            id = 1,
+            title = "Comprar pan",
+        ),
+        Task(
+            id = 2,
+            title = "Regar las plantas",
+        ),
+    )
     internal var nextId = 3
 }
 ```
@@ -9069,18 +9132,25 @@ data class SaveTaskResult(
 @UseCase
 class SaveTaskUC(
     private val repository: TasksRepository,
-    @Named("task-title") private val policy: TitlePolicy,
+    @Named(value = "task-title") private val policy: TitlePolicy,
 ) {
     suspend operator fun invoke(
         title: String,
         id: Int? = null,
     ): SaveTaskResult? {
-        val normalized = policy.normalize(title)
+        val normalized = policy.normalize(title = title)
         if (normalized.isBlank()) {
             return null
         }
-        val task = if (id == null) repository.add(normalized) else repository.edit(id, normalized)
-        return SaveTaskResult(task)
+        val task = if (id == null) {
+            repository.add(title = normalized)
+        } else {
+            repository.edit(
+                id = id,
+                title = normalized,
+            )
+        }
+        return SaveTaskResult(task = task)
     }
 }
 ```
@@ -10569,7 +10639,7 @@ La prueba resuelve dos políticas por nombre, verifica que el almacén se compar
 
 `./gradlew -p site/tutorial/11-inyeccion -Pkore.ios=false :app:test`
 
-Comprueba lo que aprendiste¿Qué registro satisface el parámetro @Named("task-title") de SaveTaskUC?
+Comprueba lo que aprendiste¿Qué registro satisface el parámetro @Named(value = "task-title") de SaveTaskUC?
 La factory taskTitlePolicy registrada con ese nombreEl singleton TaskStoreCualquier TitlePolicy elegida por orden de registro
 
 Inyección
@@ -10593,11 +10663,11 @@ un motor y la URL base `tasks-base-url` de Koin.
 @HttpClientInstance
 fun taskClient(
     engine: HttpClientEngine,
-    @Named("tasks-base-url") baseUrl: String,
-): HttpClient = HttpClient(engine) {
+    @Named(value = "tasks-base-url") baseUrl: String,
+): HttpClient = HttpClient(engine = engine) {
     expectSuccess = true
-    defaultRequest { url(baseUrl) }
-    install(ContentNegotiation) { json() }
+    defaultRequest { url(urlString = baseUrl) }
+    install(plugin = ContentNegotiation) { json() }
 }
 ```
 
@@ -10616,28 +10686,31 @@ data class TaskDraft(
 )
 
 @DtoMapper
-fun TaskPayload.toTask(): Task = Task(id, title)
+fun TaskPayload.toTask(): Task = Task(
+    id = id,
+    title = title,
+)
 
 @DtoMapper
-fun TaskDraft.toTaskTitle(): TaskTitle = TaskTitle(title)
+fun TaskDraft.toTaskTitle(): TaskTitle = TaskTitle(title = title)
 
 @RemoteDS
 interface TasksRemoteDS {
-    @Get("tasks")
+    @Get(path = "tasks")
     suspend fun list(): NetworkOutput<List<Task>>
 
-    @Post("tasks")
+    @Post(path = "tasks")
     suspend fun add(
         @Body draft: TaskDraft,
     ): NetworkOutput<Task>
 
-    @Put("tasks/{id}")
+    @Put(path = "tasks/{id}")
     suspend fun edit(
         @Path id: Int,
         @Body draft: TaskDraft,
     ): NetworkOutput<Task>
 
-    @Delete("tasks/{id}")
+    @Delete(path = "tasks/{id}")
     suspend fun delete(
         @Path id: Int,
     ): NetworkOutput<Unit>
@@ -10652,7 +10725,7 @@ lista. Si falla un alta, recupera el título cuando el borrador sigue vacío.
 private suspend fun <T> request(send: suspend () -> NetworkOutput<T>): T? {
     disableUiSubstate<Failure>()
     return send()
-        .onFailure { Failure("No se pudo completar la petición").enableOrReplace() }
+        .onFailure { Failure(message = "No se pudo completar la petición").enableOrReplace() }
         .getOrNull()
 }
 ```
@@ -12012,9 +12085,9 @@ El punto de entrada llama a `startKore`, que carga los módulos generados. La ap
 fun main() = withDevServer { engine, url ->
     startKore {
         modules(
-            module {
+            modules = module {
                 single { engine }
-                single(named("tasks-base-url")) { url }
+                single(qualifier = named(name = "tasks-base-url")) { url }
             },
         )
     }
@@ -12259,13 +12332,17 @@ clases y funciones de primer nivel. En clases puedes enlazar supertipos con `bin
 de retorno determina el tipo registrado. Este registro con nombre se inyecta en la fuente remota con `@Named`.
 
 ```kotlin
-class Request(val path: String)
+class Request(
+    val path: String,
+)
 
 @Factory(name = "products")
-fun request(): Request = Request("products")
+fun request(): Request = Request(path = "products")
 
 @RemoteDS
-class ProductRemoteDS(@Named("products") private val request: Request)
+class ProductRemoteDS(
+    @Named(value = "products") private val request: Request,
+)
 ```
 
 El generador pide los parámetros por nombre. Un parámetro nullable usa `getOrNull()` y `@Named` agrega
@@ -12282,8 +12359,7 @@ URL: https://docs.keltam.com/kore/guias/design-system/
 Integra el tema y los componentes de marca con las capas de Kore.
 
 Pon el tema y los componentes comunes en `:core:design`. Si usas otra ruta, incluye el proyecto en
-`settings.gradle.kts`, aplica el plugin de Kore y declara `kore { design() }` o
-`kore { layer(KoreLayer.Design) }` en el módulo.
+`settings.gradle.kts`, aplica el plugin de Kore y declara `kore { design() }` en el módulo.
 Kore descubre los módulos `design` al evaluar sus proyectos. Con configuración bajo demanda,
 si Gradle puede omitir ese proyecto, indica su ruta en el `gradle.properties` de la raíz con
 `kore.designModules=:marca:tema`. Separa varias rutas con comas. La lista también declara la
@@ -12325,12 +12401,12 @@ sin capa, como un BOM. `domain`, `data`, `fixture` y `core` quedan fuera de las 
   monoespaciado de un ticket pueden tener valores propios. Da nombre a la pieza y anota el alcance
   más pequeño con `@OutsideTheme(reason = "…")` para explicar por qué queda fuera del tema.
 
-En este ejemplo abreviado, `DemoTokens` agrupa los roles de la marca y `demoTokens(dark)` elige la
+En este ejemplo abreviado, `DemoTokens` agrupa los roles de la marca y `demoTokens(dark = dark)` elige la
 paleta clara u oscura. El ejemplo muestra cómo se conectan esos roles a Material.
 
 ```kotlin
 private val LocalDemoTokens = staticCompositionLocalOf<DemoTokens> {
-    error("Falta DemoTheme en la raíz")
+    error(message = "Falta DemoTheme en la raíz")
 }
 
 object DemoTheme {
@@ -12346,13 +12422,15 @@ fun DemoTheme(
     dark: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val tokens = demoTokens(dark)
+    val tokens = demoTokens(dark = dark)
     val colors = tokens.colors
     val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(
-        primary = colors.brand, onPrimary = colors.onBrand,
-        background = colors.background, onBackground = colors.textPrimary,
+        primary = colors.brand,
+        onPrimary = colors.onBrand,
+        background = colors.background,
+        onBackground = colors.textPrimary,
     )
-    CompositionLocalProvider(LocalDemoTokens provides tokens) {
+    CompositionLocalProvider(value = LocalDemoTokens provides tokens) {
         MaterialTheme(
             colorScheme = scheme,
             typography = Typography(bodyMedium = tokens.typography.bodyMedium),
@@ -12367,14 +12445,23 @@ fun DemoTheme(
 enum class NoticeTone { Info, Warning }
 
 @Immutable
-data class NoticeColors(val text: Color, val container: Color)
+data class NoticeColors(
+    val text: Color,
+    val container: Color,
+)
 
 object NoticeDefaults {
     @Composable
-    fun colors(tone: NoticeTone): NoticeColors = with(DemoTheme.colors) {
+    fun colors(tone: NoticeTone): NoticeColors = with(receiver = DemoTheme.colors) {
         when (tone) {
-            NoticeTone.Info -> NoticeColors(infoText, infoContainer)
-            NoticeTone.Warning -> NoticeColors(warningText, warningContainer)
+            NoticeTone.Info -> NoticeColors(
+                text = infoText,
+                container = infoContainer,
+            )
+            NoticeTone.Warning -> NoticeColors(
+                text = warningText,
+                container = warningContainer,
+            )
         }
     }
 }
@@ -12383,14 +12470,18 @@ object NoticeDefaults {
 fun Notice(
     message: String,
     tone: NoticeTone = NoticeTone.Info,
-    colors: NoticeColors = NoticeDefaults.colors(tone),
+    colors: NoticeColors = NoticeDefaults.colors(tone = tone),
 ) {
     Surface(color = colors.container) {
-        Text(message, color = colors.text, style = DemoTheme.typography.bodyMedium)
+        Text(
+            text = message,
+            color = colors.text,
+            style = DemoTheme.typography.bodyMedium,
+        )
     }
 }
 
-@OutsideTheme("El lector de códigos requiere módulos negros con fondo blanco.")
+@OutsideTheme(reason = "El lector de códigos requiere módulos negros con fondo blanco.")
 private val barcodeInk = Color.Black
 ```
 
@@ -12403,7 +12494,7 @@ y la línea de cada uso que deba moverse al tema.
 
 | Si Kore encuentra… | Usa… |
 | --- | --- |
-| `MaterialTheme.colorScheme`, `typography` o `shapes`, incluso con alias, paréntesis alrededor del receptor o dentro de `with(MaterialTheme) { … }` | El rol equivalente de `<Prefijo>Theme`. |
+| `MaterialTheme.colorScheme`, `typography` o `shapes`, incluso con alias, paréntesis alrededor del receptor o dentro de `with(receiver = MaterialTheme) { … }` | El rol equivalente de `<Prefijo>Theme`. |
 | `Color(0x…)`, `Color(r, g, b…)` con canales numéricos o colores de Compose como `Color.White` | Un rol de `<Prefijo>Theme.colors`. Se admiten `Color.Transparent` y `Color.Unspecified`. |
 | `isSystemInDarkTheme()` | `<Prefijo>Theme.isDark`. |
 | Argumentos `fontSize`, `lineHeight`, `fontFamily` o `letterSpacing`, en llamadas de Compose identificables como `Text`, `BasicText`, `TextStyle`, `SpanStyle`, `ParagraphStyle` o `copy` de un estilo o rol tipográfico | Un rol de `<Prefijo>Theme.typography`. |
@@ -12414,7 +12505,7 @@ Kore omite comentarios, el texto de las cadenas, fuentes generadas, funciones de
 que implementan `PreviewParameterProvider`, incluso a través de un supertipo. Inspecciona el código
 dentro de las interpolaciones `${…}`. Usa los símbolos de KSP para identificar las anotaciones y
 expandir los alias de tipo. La anotación de Kore `@OutsideTheme` se admite en clases, funciones y
-propiedades. `@file:OutsideTheme("motivo")` cubre un archivo. El motivo debe contener texto.
+propiedades. `@file:OutsideTheme(reason = "motivo")` cubre un archivo. El motivo debe contener texto.
 
 KSP no expone la resolución de todas las expresiones. Kore usa los imports, los ámbitos y los
 receptores visibles para identificar los usos. Si un uso coincide con una regla y su identidad
@@ -12653,7 +12744,7 @@ Al cargar ambas, Koin recibe la misma instancia del módulo de red.
    internal fun engine(): HttpClientEngine = CIO.create {}
    
    @Single
-   internal fun httpClient(engine: HttpClientEngine): HttpClient = HttpClient(engine) { expectSuccess = true }
+   internal fun httpClient(engine: HttpClientEngine): HttpClient = HttpClient(engine = engine) { expectSuccess = true }
    ```
 4. En la app, llama a `startKore()` para cargar los módulos generados.
 
@@ -12664,7 +12755,7 @@ Al cargar ambas, Koin recibe la misma instancia del módulo de red.
 `startKore { … }` aplica la configuración de Koin (logger, `allowOverride`, `androidContext` y propiedades)
 antes de cargar `koreModules`. Los módulos adicionales del bloque también se cargan primero. Si un módulo
 adicional y Kore registran la misma clave, gana la definición de Kore con la política predeterminada y el
-arranque falla con `allowOverride(false)`. Para reemplazar una definición de Kore, llama a
+arranque falla con `allowOverride(override = false)`. Para reemplazar una definición de Kore, llama a
 `loadKoinModules(…)` después de `startKore()` o arranca manualmente con `startKoin` y carga el reemplazo al final.
 
 ## Cómo se propagan los módulos
@@ -12778,7 +12869,7 @@ fun NotesScreen() = Stateful<NotesViewModel> {
     val state by uiState()
     TextField(
         value = state.draft,
-        onValueChange = { execUiIntent(NotesUiIntent.UpdateDraft(it)) },
+        onValueChange = { execUiIntent(intent = NotesUiIntent.UpdateDraft(text = it)) },
     )
 }
 ```
@@ -12792,9 +12883,11 @@ el campo cuando cambia el borrador.
 ## Inicialización y efectos
 
 ```kotlin
-OnInit { execUiIntent(NotesUiIntent.Initialization) }
+OnInit { execUiIntent(intent = NotesUiIntent.Initialization) }
 OnUiEffect { effect ->
-    if (effect == NotesUiEffect.FocusDraft) draftFocus.requestFocus()
+    if (effect == NotesUiEffect.FocusDraft) {
+        draftFocus.requestFocus()
+    }
 }
 ```
 
@@ -12814,12 +12907,23 @@ borrador. Los efectos pendientes pueden entregarse al montar el colector.
 fun NotesScreenPreview() = MaterialTheme {
     ScreenPreview(
         uiState = NotesUiState(
-            notes = successResource(listOf(Note(1, "Comprar pan"), Note(2, "Llamar a Ana"))),
+            notes = successResource(
+                data = listOf(
+                    Note(
+                        id = 1,
+                        text = "Comprar pan",
+                    ),
+                    Note(
+                        id = 2,
+                        text = "Llamar a Ana",
+                    ),
+                ),
+            ),
             draft = "Regar las plantas",
         ),
         intents = {
             on<NotesUiIntent.UpdateDraft> { intent -> setUiState { copy(draft = intent.text) } }
-            on<NotesUiIntent.RequestDelete> { intent -> NotesUiSubstate.ConfirmDelete(intent.note).enable() }
+            on<NotesUiIntent.RequestDelete> { intent -> NotesUiSubstate.ConfirmDelete(note = intent.note).enable() }
         },
     ) {
         NotesScreen()
@@ -12856,8 +12960,10 @@ el módulo que reúne los destinos usan `kore-navigation`.
 data object NotesRoute
 
 @Serializable
-@Description("Muestra el detalle de una nota.")
-data class NoteDetailRoute(val id: Long)
+@Description(value = "Muestra el detalle de una nota.")
+data class NoteDetailRoute(
+    val id: Long,
+)
 ```
 
 ## Registra el destino
@@ -12876,7 +12982,7 @@ El host crea la instancia de la entrada después de los guards. La pantalla expo
 @Composable
 fun NoteDetailScreen() = Stateful<NoteDetailViewModel> {
     val state by uiState()
-    Text("Nota ${state.noteId}")
+    Text(text = "Nota ${state.noteId}")
 }
 ```
 
@@ -12908,9 +13014,15 @@ En `navigatesTo` declara las clases de las rutas que la acción abre, usa como l
 busca con `backTo` o instala con `replaceAll`.
 
 ```kotlin
-@Action(OpenNote::class, navigatesTo = [NoteDetailRoute::class, NotesRoute::class])
-fun openNote(intent: OpenNote, nav: Navigator) {
-    nav.navigate(NoteDetailRoute(intent.id)) {
+@Action(
+    OpenNote::class,
+    navigatesTo = [NoteDetailRoute::class, NotesRoute::class],
+)
+fun openNote(
+    intent: OpenNote,
+    nav: Navigator,
+) {
+    nav.navigate(route = NoteDetailRoute(id = intent.id)) {
         popUpTo<NotesRoute>()
         singleTop()
     }
@@ -12924,7 +13036,7 @@ duplicar el destino cuando ya queda arriba. También puedes volver o sustituir l
 | --- | --- |
 | `nav.back()` | Retira la entrada activa si hay una anterior. |
 | `nav.backTo<NotesRoute>()` | Retira las entradas hasta Notas. |
-| `nav.replaceAll(NotesRoute)` | Sustituye la pila del host de destino por Notas. |
+| `nav.replaceAll(route = NotesRoute)` | Sustituye la pila del host de destino por Notas. |
 
 `popUpTo<R>()` y `backTo<R>()` aceptan `inclusive = true` para retirar también la entrada indicada.
 
@@ -12947,8 +13059,14 @@ al host y a `koreDestinations`.
 @Composable
 fun NotesApp() {
     val controller = rememberNavController()
-    NavHost(navController = controller, startDestination = NotesRoute) {
-        koreDestinations(Main, controller)
+    NavHost(
+        navController = controller,
+        startDestination = NotesRoute,
+    ) {
+        koreDestinations(
+            graph = Main,
+            navController = controller,
+        )
     }
 }
 ```
@@ -12982,17 +13100,19 @@ con `@KoreScreen(graph = …)`. En la app de Notas, las dos secciones del menú 
 
 ```kotlin
 object SessionShell : KoreShellKey
+
 object SignedIn : KoreGuardKey
+
 object SideHost : KoreHostKey
 
 object SessionGraph : KoreGraph(
-    guards = listOf(SignedIn),
+    guards = listOf(element = SignedIn),
     shell = SessionShell,
     transition = SlideHorizontal,
 )
 
 object NoteDetailGraph : KoreGraph(
-    guards = listOf(SignedIn),
+    guards = listOf(element = SignedIn),
     host = SideHost,
     compactHost = MainHost,
 )
@@ -13004,8 +13124,10 @@ data object NotesRoute
 data object AboutRoute
 
 @Serializable
-@SerialName("note-detail")
-data class NoteDetailRoute(val id: Long)
+@SerialName(value = "note-detail")
+data class NoteDetailRoute(
+    val id: Long,
+)
 
 @Serializable
 data object SignInRoute
@@ -13026,23 +13148,27 @@ Una Shell envuelve el host con UI compartida. Implementa su clave con `@KoreShel
 con `NavigateWithKore()`. Los destinos generados ya conectan su ViewModel.
 
 ```kotlin
-@KoreShell(SessionShell::class)
+@KoreShell(key = SessionShell::class)
 @Composable
 fun SessionMenu(content: @Composable () -> Unit) {
     val viewModel = koinViewModel<SessionMenuViewModel>()
     viewModel.NavigateWithKore()
     Column {
-        TextButton(onClick = { viewModel.execUiIntent(SessionMenuIntent.OpenNotes) }) { Text("Notas") }
-        TextButton(onClick = { viewModel.execUiIntent(SessionMenuIntent.OpenAbout) }) { Text("Acerca de") }
+        TextButton(onClick = { viewModel.execUiIntent(intent = SessionMenuIntent.OpenNotes) }) {
+            Text(text = "Notas")
+        }
+        TextButton(onClick = { viewModel.execUiIntent(intent = SessionMenuIntent.OpenAbout) }) {
+            Text(text = "Acerca de")
+        }
         content()
     }
 }
 ```
 
-`@InShell(OtherShell::class)` selecciona la Shell de una pantalla y `@NoShell` la omite.
+`@InShell(key = OtherShell::class)` selecciona la Shell de una pantalla y `@NoShell` la omite.
 Los destinos flotantes conservan la Shell de la pantalla debajo de ellos. `KoreNavHost`
 ya incorpora `KoreShellHost`. Con un `NavHost` propio, envuélvelo en
-`KoreShellHost(controller) { … }` para aplicar la Shell según la entrada activa.
+`KoreShellHost(navController = controller) { … }` para aplicar la Shell según la entrada activa.
 
 En cada acción del menú, navega a la ruta raíz de esa sección con `restoreStack()`. Al cambiar
 de sección el host guarda la pila activa y recupera la de la sección elegida, con su destino
@@ -13058,23 +13184,29 @@ sealed interface SessionMenuIntent : UiIntent {
 ```
 
 ```kotlin
-@Action(SessionMenuIntent.OpenNotes::class, navigatesTo = [NotesRoute::class])
+@Action(
+    SessionMenuIntent.OpenNotes::class,
+    navigatesTo = [NotesRoute::class],
+)
 fun openNotes(nav: Navigator) {
-    nav.navigate(NotesRoute) { restoreStack() }
+    nav.navigate(route = NotesRoute) { restoreStack() }
 }
 
-@Action(SessionMenuIntent.OpenAbout::class, navigatesTo = [AboutRoute::class])
+@Action(
+    SessionMenuIntent.OpenAbout::class,
+    navigatesTo = [AboutRoute::class],
+)
 fun openAbout(nav: Navigator) {
-    nav.navigate(AboutRoute) { restoreStack() }
+    nav.navigate(route = AboutRoute) { restoreStack() }
 }
 ```
 
 ## Transiciones
 
 Selecciona `Fade`, `SlideHorizontal`, `SlideVertical` o `None` en el grafo. Para una pantalla
-con transición propia, usa `@WithTransition(Fade::class)`. Para definir otra transición,
+con transición propia, usa `@WithTransition(key = Fade::class)`. Para definir otra transición,
 declara una `KoreTransitionKey` e implementa `NavTransition` en un objeto anotado con
-`@KoreTransition(MiClave::class)`. El host usa su transición por defecto cuando el destino
+`@KoreTransition(key = MiClave::class)`. El host usa su transición por defecto cuando el destino
 carece de una asignación.
 
 ## Hosts y modo compacto
@@ -13084,16 +13216,22 @@ del ámbito con el valor que corresponda al tamaño de la ventana.
 
 ```kotlin
 @Composable
-fun NotesWindow(compact: Boolean, initialNoteId: Long) {
-    CompositionLocalProvider(LocalKoreCompact provides compact) {
+fun NotesWindow(
+    compact: Boolean,
+    initialNoteId: Long,
+) {
+    CompositionLocalProvider(value = LocalKoreCompact provides compact) {
         KoreNavigationScope {
             Row {
-                Box(Modifier.weight(1f)) {
+                Box(modifier = Modifier.weight(weight = 1f)) {
                     KoreNavHost(start = NotesRoute)
                 }
                 if (!compact) {
-                    Box(Modifier.weight(1f)) {
-                        KoreNavHost(start = NoteDetailRoute(initialNoteId), host = SideHost)
+                    Box(modifier = Modifier.weight(weight = 1f)) {
+                        KoreNavHost(
+                            start = NoteDetailRoute(id = initialNoteId),
+                            host = SideHost,
+                        )
                     }
                 }
             }
@@ -13106,9 +13244,15 @@ Al seleccionar una nota, la lista envía `NotesIntent.OpenNote(val id: Long)`. S
 abre el detalle con esta acción.
 
 ```kotlin
-@Action(NotesIntent.OpenNote::class, navigatesTo = [NoteDetailRoute::class])
-fun openNote(intent: NotesIntent.OpenNote, nav: Navigator) {
-    nav.navigate(NoteDetailRoute(intent.id))
+@Action(
+    NotesIntent.OpenNote::class,
+    navigatesTo = [NoteDetailRoute::class],
+)
+fun openNote(
+    intent: NotesIntent.OpenNote,
+    nav: Navigator,
+) {
+    nav.navigate(route = NoteDetailRoute(id = intent.id))
 }
 ```
 
@@ -13121,14 +13265,18 @@ conjunto instalado.
 
 Declara la clave en rutas y vincúlala a una clase concreta con `@KoreGuard`. Koin inyecta sus
 dependencias de constructor. Puedes aplicar la clave a todo el grafo o agregarla a un destino
-con `@Guarded(SignedIn::class)`.
+con `@Guarded(key = SignedIn::class)`.
 
 ```kotlin
-@KoreGuard(SignedIn::class)
-class SessionGuard(private val session: Session) : Guard {
-    override suspend fun check(route: Any): GuardResult =
-        if (session.isSignedIn()) GuardResult.Allow
-        else GuardResult.Redirect(SignInRoute)
+@KoreGuard(key = SignedIn::class)
+class SessionGuard(
+    private val session: Session,
+) : Guard {
+    override suspend fun check(route: Any): GuardResult = if (session.isSignedIn()) {
+        GuardResult.Allow
+    } else {
+        GuardResult.Redirect(route = SignInRoute)
+    }
 }
 ```
 
@@ -13149,9 +13297,12 @@ enviar `NotesIntent.NoteRead` al ViewModel de la lista. Declara el tipo del resu
 `returnsResult`.
 
 ```kotlin
-@Action(NoteDetailIntent.MarkRead::class, returnsResult = [NotesIntent.NoteRead::class])
+@Action(
+    NoteDetailIntent.MarkRead::class,
+    returnsResult = [NotesIntent.NoteRead::class],
+)
 fun markRead(nav: Navigator) {
-    nav.back(result = NotesIntent.NoteRead(route<NoteDetailRoute>().id))
+    nav.back(result = NotesIntent.NoteRead(id = route<NoteDetailRoute>().id))
 }
 ```
 
@@ -13163,16 +13314,19 @@ a la entrada a la que se vuelve en la misma pila, si existe.
 ## Navega por texto
 
 Obtén el acceso compartido con `koinInject<KoreNavigation>()`. Con `kore-driver`, KSP lo registra
-en Koin. Si usas la navegación por texto sin el driver, registra `singleOf(::KoreNavigation)`
+en Koin. Si usas la navegación por texto sin el driver, registra `singleOf(constructor = ::KoreNavigation)`
 en el módulo de Koin de tu app. El host exterior lo conecta al montar. Si agrupas varios hosts
 con `KoreNavigationScope`, puedes omitir `navigation` o pasarle la instancia inyectada.
 
 Desde una función suspendida llama a
-`navigate(type, json)` con el nombre serial de la ruta y sus argumentos. Para abrir
-`NoteDetailRoute(42)`, usa el nombre que declara `@SerialName("note-detail")`.
+`navigate` con el nombre serial de la ruta y sus argumentos. Para abrir
+`NoteDetailRoute(id = 42)`, usa el nombre que declara `@SerialName(value = "note-detail")`.
 
 ```kotlin
-val result = navigation.navigate("note-detail", """{"id":42}""")
+val result = navigation.navigate(
+    type = "note-detail",
+    json = """{"id":42}""",
+)
 ```
 
 | Resultado de `KoreNavigationResult` | Qué indica |
@@ -13202,7 +13356,7 @@ En Compose, observa el último destino con `collectAsState()`:
 
 ```kotlin
 val history by navigation.history.collectAsState()
-history.lastOrNull()?.let { Text(it.to.type) }
+history.lastOrNull()?.let { Text(text = it.to.type) }
 ```
 
 ## Historial web
@@ -13210,8 +13364,8 @@ history.lastOrNull()?.let { Text(it.to.type) }
 En JS y Wasm, `KoreNavHost` conecta el host principal con el historial del navegador.
 Atrás y Adelante recorren sus entradas y los guards vuelven a comprobar las rutas al activarlas.
 Al arrancar, el host principal lee la URL inicial y resuelve el destino como un
-[deep link](https://docs.keltam.com/kore/guias/navegacion-avanzada/#deep-links). Para abrir otra URL con el host montado, usa `KoreNavigation.open(url)`.
-Si la URL llega antes de montar el host, encola el enlace con `KoreDeepLinks.open(url)`. Los fragmentos se ignoran.
+[deep link](https://docs.keltam.com/kore/guias/navegacion-avanzada/#deep-links). Para abrir otra URL con el host montado, usa `KoreNavigation.open(url = url)`.
+Si la URL llega antes de montar el host, encola el enlace con `KoreDeepLinks.open(url = url)`. Los fragmentos se ignoran.
 
 ## Deep links
 
@@ -13221,7 +13375,11 @@ Declara un patrón en cada `@KoreScreen` de tipo `Screen`. Usa `KoreScreen.NO_LI
 excluir una pantalla. En diálogos y hojas, el patrón es opcional.
 
 ```kotlin
-@KoreScreen(route = NoteDetailRoute::class, graph = NoteDetailGraph::class, deepLink = "notes/{id}")
+@KoreScreen(
+    route = NoteDetailRoute::class,
+    graph = NoteDetailGraph::class,
+    deepLink = "notes/{id}",
+)
 @Composable
 fun NoteDetailScreen() = Stateful<NoteDetailViewModel> { /* … */ }
 ```
@@ -13245,11 +13403,11 @@ estructurados usan JSON en la query. Un parámetro sin `=` representa `null`. La
 Kore omiten de la query los valores por defecto.
 Usa la query para argumentos con valor por defecto que puedan ser nulos, vacíos, `.` o `..`.
 
-`navigation.open("/notes/42")` valida los argumentos y aplica los guards. Devuelve
+`navigation.open(url = "/notes/42")` valida los argumentos y aplica los guards. Devuelve
 `UnknownLink` si el camino no coincide y `InvalidArguments` si los argumentos son inválidos.
 El enlace abre sobre el destino inicial del host de la pantalla. Si el inicio salió
 de la pila, Kore vuelve a colocarlo debajo del destino. Si la plataforma recibe la URL antes de montar el host, llama
-a `KoreDeepLinks.open(url)` para encolarla.
+a `KoreDeepLinks.open(url = url)` para encolarla.
 
 En Web, el `MainHost` exterior lee la URL al arrancar y actualiza la barra al navegar.
 Los diálogos, las hojas y las pantallas con `NO_LINK` conservan la URL de la pantalla
@@ -13277,18 +13435,24 @@ excluirse de la resolución. Los diálogos y las hojas pueden omitir `deepLink`.
 ```kotlin
 @Serializable
 data class NoteRoute(
-    @SerialName("id") val noteId: Long,
+    @SerialName(value = "id") val noteId: Long,
     val tab: String = "texto",
 )
 
 @Composable
-@KoreScreen(route = NoteRoute::class, deepLink = "notes/{id}")
+@KoreScreen(
+    route = NoteRoute::class,
+    deepLink = "notes/{id}",
+)
 fun NoteScreen() = Stateful<NoteViewModel> {
     // Contenido de la pantalla.
 }
 
 @Composable
-@KoreScreen(route = OnboardingRoute::class, deepLink = KoreScreen.NO_LINK)
+@KoreScreen(
+    route = OnboardingRoute::class,
+    deepLink = KoreScreen.NO_LINK,
+)
 fun OnboardingScreen() = Stateful<OnboardingViewModel> {
     // Contenido de la pantalla.
 }
@@ -13298,17 +13462,17 @@ Escribe el patrón sin esquema, dominio ni barra inicial. Cada marcador ocupa un
 completo y usa el nombre serial de la propiedad, como `{id}` para `noteId` en el ejemplo.
 Cada argumento sin valor por defecto debe aparecer en el camino. La query admite los
 argumentos con valor por defecto que quedaron fuera del camino. Por ejemplo,
-`https://notas.example/notes/42?tab=historial` abre `NoteRoute(42, "historial")`.
+`https://notas.example/notes/42?tab=historial` abre `NoteRoute` con `noteId = 42` y `tab = "historial"`.
 Codifica los valores de la URL con percent-encoding. En caso de coincidencias, un segmento
 literal tiene prioridad en la primera posición que lo distingue de un marcador.
 El registro rechaza patrones cuya única diferencia sea el nombre de un marcador.
-`KoreDestinationRegistry.urlFor(route)` solo devuelve una URL si al resolverla se recuperan
+`KoreDestinationRegistry.urlFor(route = route)` solo devuelve una URL si al resolverla se recuperan
 el mismo destino y los mismos argumentos.
 
-Desde una corrutina, llama a `navigation.open(url)` sobre la instancia de `KoreNavigation`
+Desde una corrutina, llama a `navigation.open(url = url)` sobre la instancia de `KoreNavigation`
 de la app. La apertura valida los argumentos, pasa por los guards y aplica sus redirects.
 Si ningún destino coincide devuelve `KoreNavigationResult.UnknownLink`. El destino se abre
-sobre el inicio de su host. Para entregar una URL de la plataforma, usa `KoreDeepLinks.open(url)`.
+sobre el inicio de su host. Para entregar una URL de la plataforma, usa `KoreDeepLinks.open(url = url)`.
 Si el host aún no está montado, Kore guarda la URL hasta que se monta `MainHost`.
 
 ## Configurar el proyecto
@@ -13377,17 +13541,19 @@ import com.keltam.kore.navigation.KoreDeepLinks
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        super.onCreate(savedInstanceState = savedInstanceState)
         if (savedInstanceState == null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
-            intent.dataString?.let(KoreDeepLinks::open)
+            intent.dataString?.let(block = KoreDeepLinks::open)
         }
-        setContent { App() }
+        setContent {
+            App()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
+        super.onNewIntent(intent = intent)
         setIntent(intent)
-        intent.dataString?.let(KoreDeepLinks::open)
+        intent.dataString?.let(block = KoreDeepLinks::open)
     }
 }
 ```
@@ -13442,12 +13608,13 @@ En el `Info.plist` del target agrega estas claves dentro del diccionario raíz.
 </array>
 ```
 
-En `MainViewController.kt` de `iosMain`, exporta una función para Swift.
+En `iosMain`, Swift llama a `MainViewControllerKt.mainViewController()` para crear la vista.
+En el mismo archivo `MainViewController.kt`, exporta una función para abrir enlaces.
 
 ```kotlin
 import com.keltam.kore.navigation.KoreDeepLinks
 
-fun openDeepLink(url: String) = KoreDeepLinks.open(url)
+fun openDeepLink(url: String) = KoreDeepLinks.open(url = url)
 ```
 
 En la vista raíz de SwiftUI, conecta `onOpenURL` a esa función.
@@ -13493,10 +13660,15 @@ import java.net.URI
 fun main(args: Array<String>) {
     startKore()
     args.firstOrNull()?.let { url ->
-        if (runCatching { URI(url).isAbsolute }.getOrDefault(false)) KoreDeepLinks.open(url)
+        if (runCatching { URI(url).isAbsolute }.getOrDefault(defaultValue = false)) {
+            KoreDeepLinks.open(url = url)
+        }
     }
     application {
-        Window(onCloseRequest = ::exitApplication, title = "Notas") { App() }
+        Window(
+            onCloseRequest = ::exitApplication,
+            title = "Notas",
+        ) { App() }
     }
 }
 ```
@@ -13516,7 +13688,7 @@ import kotlinx.browser.document
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
     startKore()
-    ComposeViewport(document.body!!) {
+    ComposeViewport(viewportContainer = document.body!!) {
         KoreNavHost(start = NotesRoute)
     }
 }
@@ -13573,7 +13745,7 @@ Un substate guarda los datos que un elemento necesita mientras está abierto. En
 ```kotlin
 @Action(NotesUiIntent.RequestDelete::class)
 fun requestDelete(intent: NotesUiIntent.RequestDelete) {
-    NotesUiSubstate.ConfirmDelete(intent.note).enable()
+    NotesUiSubstate.ConfirmDelete(note = intent.note).enable()
 }
 ```
 
@@ -13583,7 +13755,7 @@ Dentro de `Stateful`, el diálogo recibe la nota guardada en el substate. `dismi
 DialogUiSubstate<NotesUiSubstate.ConfirmDelete> { confirm ->
     ConfirmDeleteDialog(
         note = confirm.note,
-        onConfirm = { execUiIntent(NotesUiIntent.ConfirmDelete(confirm.note)) },
+        onConfirm = { execUiIntent(intent = NotesUiIntent.ConfirmDelete(note = confirm.note)) },
         onCancel = ::dismiss,
     )
 }
@@ -13613,7 +13785,7 @@ vencer el plazo. En «Acerca de», el aviso `ResetDone` se habilita durante dos 
 snackbarHost = {
     SnackbarHostUiSubstate(defaultDuration = 3.seconds) {
         SnackbarUiSubstate<NotesUiSubstate.NoteAdded> { added ->
-            Snackbar(Modifier.padding(16.dp)) { Text("Nota agregada: ${added.text}") }
+            Snackbar(modifier = Modifier.padding(all = 16.dp)) { Text(text = "Nota agregada: ${added.text}") }
         }
     }
 },
@@ -13625,8 +13797,8 @@ El host consume el valor y deshabilita su clave al encolarlo. Su duración visib
 ## Derivados y globales
 
 ```kotlin
-deriveUiSubstate(NotesUiSubstate.LoadFailed::class) { state ->
-    (state.notes as? ResourceState.Error)?.let { NotesUiSubstate.LoadFailed(it.error) }
+deriveUiSubstate(kClass = NotesUiSubstate.LoadFailed::class) { state ->
+    (state.notes as? ResourceState.Error)?.let { NotesUiSubstate.LoadFailed(message = it.error) }
 }
 ```
 
@@ -13666,11 +13838,18 @@ suspend fun load() {
     setUiState { copy(notes = notes.toLoadMoreOrLoading()) }
     try {
         val loaded = repository.notes()
-        setUiState { copy(notes = successResource(loaded)) }
+        setUiState { copy(notes = successResource(data = loaded)) }
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (error: Exception) {
-        setUiState { copy(notes = errorResource(error = "No se pudieron cargar las notas", cause = error)) }
+        setUiState {
+            copy(
+                notes = errorResource(
+                    error = "No se pudieron cargar las notas",
+                    cause = error,
+                ),
+            )
+        }
     } finally {
         isLoading = false
     }
@@ -13693,12 +13872,14 @@ error, muestra el mensaje y ofrece el reintento dentro de `Stateful`.
 ```kotlin
 val state by uiState()
 val loading by isLoading()
-if (loading) LinearProgressIndicator()
+if (loading) {
+    LinearProgressIndicator()
+}
 
 val failure = state.notes as? ResourceState.Error
 if (failure != null) {
-    Text(failure.error)
-    Button(onClick = { execUiIntent(NotesUiIntent.Reload) }) { Text("Reintentar") }
+    Text(text = failure.error)
+    Button(onClick = { execUiIntent(intent = NotesUiIntent.Reload) }) { Text(text = "Reintentar") }
 }
 ```
 
@@ -13726,7 +13907,7 @@ de la demo, cuyo valor es `"notes.changed"`.
 @Action(AboutUiIntent.ResetNotes::class)
 suspend fun resetNotes() {
     status.reset()
-    AppSignal.send(NOTES_CHANGED)
+    AppSignal.send(key = NOTES_CHANGED)
 }
 ```
 
@@ -13734,7 +13915,7 @@ En `NotesViewModel`, la señal despacha el mismo intent que el botón de recarga
 
 ```kotlin
 init {
-    onSignal(NOTES_CHANGED) { NotesUiIntent.Reload.exec() }
+    onSignal(key = NOTES_CHANGED) { NotesUiIntent.Reload.exec() }
 }
 ```
 
@@ -13746,7 +13927,8 @@ si el oyente es lento. El bus permite enviar desde cualquier hilo y `onSignal` e
 `viewModelScope`, que cancela la escucha al limpiar el ViewModel.
 
 La suscripción empieza cuando arranca su corrutina. Si publicas antes, el oyente todavía puede perder esa
-señal. Usa `send(key, data)` y `onSignal<T>(key)` para llevar datos y acuerda el tipo entre los extremos.
+señal. Para llevar datos, usa la sobrecarga de `send` que recibe `key` y `data`. Acuerda el tipo entre
+los extremos y recibe los datos con `onSignal<T>(key = key)`.
 Un error del listener, incluido un tipo incompatible, se reporta a `UncaughtIntentErrors` y la escucha sigue.
 
 Para comprobar una reacción asíncrona, consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/).
@@ -13765,17 +13947,28 @@ dependencia equivalente de tu catálogo. `kore-test` trae `kotlinx-coroutines-te
 ## Probar el mismo dispatch que usa Koin
 
 ```kotlin
-private fun viewModel(repository: NotesRepository) =
-    NotesViewModel(SavedStateHandle(), AddNoteUC(repository, NoteAddLock()), repository).also { viewModel ->
-        viewModel.bindKoreIntents { intent -> dispatchNotesViewModelIntent(viewModel, intent) }
+private fun viewModel(repository: NotesRepository) = NotesViewModel(
+    savedStateHandle = SavedStateHandle(),
+    addNote = AddNoteUC(
+        repository = repository,
+        lock = NoteAddLock(),
+    ),
+    repository = repository,
+).also { viewModel ->
+    viewModel.bindKoreIntents { intent ->
+        dispatchNotesViewModelIntent(
+            viewModel = viewModel,
+            intent = intent,
+        )
     }
+}
 ```
 
 Crea el ViewModel dentro de `runKoreTest` y coloca el helper en tu clase de prueba.
 El test conecta el despacho generado mediante `bindKoreIntents`. Aplica el opt-in que indica el compilador.
 `collectUiEffects` mantiene una lista ordenada. Usa un colector por ViewModel.
 
-`awaitIdle(viewModel)` espera a que terminen los intents en curso, incluido el trabajo estructurado que
+`awaitIdle(owner = viewModel)` espera a que terminen los intents en curso, incluido el trabajo estructurado que
 lanzan. Después puedes leer `viewModel.uiState`, sus substates o la lista de efectos. Para observar una
 suscripción o trabajo lanzado por separado en `viewModelScope`, usa `awaitCondition { … }`.
 
@@ -13785,21 +13978,21 @@ Usa `collectNavigation` dentro de `runKoreTest`, con el despacho generado conect
 Inicia la colección, envía el intent y espera la acción con `awaitIdle`.
 
 ```kotlin
-val navigation = collectNavigation(viewModel)
+val navigation = collectNavigation(viewModel = viewModel)
 
-viewModel.execUiIntent(NotesUiIntent.OpenAbout)
-awaitIdle(viewModel)
+viewModel.execUiIntent(intent = NotesUiIntent.OpenAbout)
+awaitIdle(owner = viewModel)
 
-navigation.assertNavigated(AboutRoute)
+navigation.assertNavigated(route = AboutRoute)
 navigation.assertNoNavigation()
 ```
 
 | Aserción | Qué comprueba en la cola |
 | --- | --- |
-| `assertNavigated(AboutRoute)` | La siguiente orden abre esa instancia de la ruta. |
-| `assertBack(result)` | La siguiente orden vuelve una entrada con ese resultado. Usa `assertBack()` para una vuelta sin resultado. |
+| `assertNavigated(route = AboutRoute)` | La siguiente orden abre esa instancia de la ruta. |
+| `assertBack(result = result)` | La siguiente orden vuelve una entrada con ese resultado. Usa `assertBack()` para una vuelta sin resultado. |
 | `assertBackTo<NotesRoute>()` | La siguiente orden vuelve hasta ese tipo de ruta. Acepta `inclusive = true`. |
-| `assertReplacedAll(NotesRoute)` | La siguiente orden sustituye la pila con esa ruta. |
+| `assertReplacedAll(route = NotesRoute)` | La siguiente orden sustituye la pila con esa ruta. |
 | `assertNoNavigation()` | La cola de órdenes pendientes está vacía. |
 
 Las primeras cuatro aserciones consumen la orden al comprobarla. Una prueba del host
@@ -13811,12 +14004,23 @@ El filtro espera a que el usuario deje de escribir. Con el reloj virtual puedes 
 esa espera y después del debounce. Parte de un ViewModel inicializado con dos notas.
 
 ```kotlin
-viewModel.execUiIntent(NotesUiIntent.UpdateFilter("ana"))
+viewModel.execUiIntent(intent = NotesUiIntent.UpdateFilter(text = "ana"))
 runCurrent()
-assertEquals(2, (viewModel.uiState.visibleNotes as ResourceState.Success).data.size)
+assertEquals(
+    expected = 2,
+    actual = (viewModel.uiState.visibleNotes as ResourceState.Success).data.size,
+)
 
-advanceTimeBy(400)
-assertEquals(listOf(Note(2, "Llamar a Ana")), (viewModel.uiState.visibleNotes as ResourceState.Success).data)
+advanceTimeBy(delayTimeMillis = 400)
+assertEquals(
+    expected = listOf(
+        element = Note(
+            id = 2,
+            text = "Llamar a Ana",
+        ),
+    ),
+    actual = (viewModel.uiState.visibleNotes as ResourceState.Success).data,
+)
 ```
 
 Para comprobar un substate temporizado, lee su valor y avanza el reloj hasta su vencimiento.
@@ -13835,19 +14039,25 @@ fun givenActionThatThrows_whenIntentExecuted_thenReachesUncaughtIntentErrorsAndN
     val viewModel = ProbeViewModel().also { vm ->
         vm.bindKoreIntents { intent ->
             when (intent) {
-                ProbeIntent.Fail -> error("falló")
+                ProbeIntent.Fail -> error(message = "falló")
                 ProbeIntent.Count -> vm.count()
                 ProbeIntent.Wait -> Unit
             }
         }
     }
 
-    viewModel.execUiIntent(ProbeIntent.Fail)
-    viewModel.execUiIntent(ProbeIntent.Count)
+    viewModel.execUiIntent(intent = ProbeIntent.Fail)
+    viewModel.execUiIntent(intent = ProbeIntent.Count)
 
-    awaitIdle(viewModel)
-    assertEquals(1, recorded.size)
-    assertEquals(1, viewModel.uiState.value)
+    awaitIdle(owner = viewModel)
+    assertEquals(
+        expected = 1,
+        actual = recorded.size,
+    )
+    assertEquals(
+        expected = 1,
+        actual = viewModel.uiState.value,
+    )
 }
 ```
 
@@ -13891,7 +14101,7 @@ URL: https://docs.keltam.com/kore/guias/resultado/
 Modela datos y fallos con Output en el repositorio, el caso de uso y el ViewModel.
 
 `Output<T, E>` es un tipo sellado de `com.keltam.kore.output`. Una operación devuelve
-`Output.Success(data)` con un valor de tipo `T` o `Output.Failure(error)` con un valor
+`Output.Success(data = data)` con un valor de tipo `T` o `Output.Failure(error = error)` con un valor
 de tipo `E`. Define el tipo de error según el contrato del repositorio.
 
 | Operación | Efecto |
@@ -13899,7 +14109,7 @@ de tipo `E`. Define el tipo de error según el contrato del repositorio.
 | `isSuccess()`, `isFailure()` | Comprueban la variante y permiten acceder a `data` o `error` mediante smart cast. |
 | `getOrNull()`, `errorOrNull()` | Extraen el dato o el error. Devuelven `null` si corresponde la otra variante. Para datos anulables, distingue la variante con `isSuccess()` o `when`. |
 | `onSuccess { … }`, `onFailure { … }` | Ejecutan una acción sobre la variante correspondiente y devuelven el mismo resultado. |
-| `onFailure(Tipo::class) { … }` | Ejecuta la acción si el error es del tipo indicado. Conserva el tipo del resultado al encadenar. |
+| `onFailure(type = Tipo::class) { … }` | Ejecuta la acción si el error es del tipo indicado. Conserva el tipo del resultado al encadenar. |
 | `map`, `mapFailure` | Transforman el dato o el error, respectivamente. |
 | `mapEach` | Transforma cada elemento de un `Output<List<T>, E>`. |
 | `flatMap` | Encadena otra operación que devuelve `Output` con el mismo tipo de error. |
@@ -13919,26 +14129,32 @@ interface NotesRepository {
 }
 
 @Repository
-class NotesRepositoryImpl(private val remote: NotesRemoteDS) : NotesRepository {
+class NotesRepositoryImpl(
+    private val remote: NotesRemoteDS,
+) : NotesRepository {
     override suspend fun add(text: String): Output<Note, NotesError> =
-        remote.add(DraftNote(text)).mapFailure { NotesError.Unavailable }
+        remote.add(draft = DraftNote(text = text)).mapFailure { NotesError.Unavailable }
 }
 
-data class AddNoteResult(val note: Note)
+data class AddNoteResult(
+    val note: Note,
+)
 
 @UseCase
-class AddNoteUC(private val repository: NotesRepository) {
+class AddNoteUC(
+    private val repository: NotesRepository,
+) {
     suspend operator fun invoke(text: String): Output<AddNoteResult, NotesError> =
-        repository.add(text.trim()).map(::AddNoteResult)
+        repository.add(text = text.trim()).map(::AddNoteResult)
 }
 ```
 
 ```kotlin
 @Action(NotesIntent.Add::class)
 suspend fun add(intent: NotesIntent.Add) {
-    addNote(intent.text)
+    addNote(text = intent.text)
         .onSuccess { result -> setUiState { copy(notes = notes + result.note) } }
-        .onFailure { SaveError("No se pudo guardar la nota").enableOrReplace() }
+        .onFailure { SaveError(message = "No se pudo guardar la nota").enableOrReplace() }
 }
 ```
 
@@ -13966,7 +14182,7 @@ tienen claves distintas. Aplica las anotaciones de cola en la implementación:
   el procesador emite un error.
 - `@QueueKey` añade a la clave el valor del parámetro. Por ejemplo, dos llamadas para la misma
   nota esperan su turno mientras las de notas distintas pueden avanzar en paralelo.
-- `@SharedQueue(Marker::class)` comparte la base de la clave entre funciones que usan ese marcador,
+- `@SharedQueue(marker = Marker::class)` comparte la base de la clave entre funciones que usan ese marcador,
   incluso en repositorios distintos. En una compilación, deben declarar la misma cantidad y
   tipos de parámetros `@QueueKey` en el mismo orden, o prescindir de ellos todas.
 
@@ -13976,15 +14192,25 @@ tienen claves distintas. Aplica las anotaciones de cola en la implementación:
 private object NoteWrites
 
 @Repository
-class NotesRepositoryImpl(private val local: NotesLocalDS) : NotesRepository {
+class NotesRepositoryImpl(
+    private val local: NotesLocalDS,
+) : NotesRepository {
     @Concurrent
     override suspend fun notes(): List<Note> = local.notes()
 
-    @SharedQueue(NoteWrites::class)
-    override suspend fun save(@QueueKey id: String, text: String) = local.save(id, text)
+    @SharedQueue(marker = NoteWrites::class)
+    override suspend fun save(
+        @QueueKey id: String,
+        text: String,
+    ) = local.save(
+        id = id,
+        text = text,
+    )
 
-    @SharedQueue(NoteWrites::class)
-    override suspend fun delete(@QueueKey id: String) = local.delete(id)
+    @SharedQueue(marker = NoteWrites::class)
+    override suspend fun delete(
+        @QueueKey id: String,
+    ) = local.delete(id = id)
 }
 ```
 
@@ -14000,7 +14226,10 @@ las funciones pasan directo, la fábrica crea la implementación directamente.
 
 ```kotlin
 factory<NotesRepository> {
-    NotesRepositoryQueued(NotesRepositoryImpl(local = get()), get())
+    NotesRepositoryQueued(
+        impl_ = NotesRepositoryImpl(local = get()),
+        queues = get(),
+    )
 }
 ```
 
@@ -14025,15 +14254,15 @@ de serialización de Kotlin donde declares DTO con `@Serializable`.
 ## Clientes y contratos HTTP
 
 `@HttpClientInstance` registra una función de primer nivel que devuelve `HttpClient`.
-Sin nombre, Koin usa el cliente por defecto. Con `@HttpClientInstance("status")`, Koin usa
-`named("status")` y la interfaz lo pide con `@RemoteDS(client = "status")`. La app valida que
+Sin nombre, Koin usa el cliente por defecto. Con `@HttpClientInstance(name = "status")`, Koin usa
+`named(name = "status")` y la interfaz lo pide con `@RemoteDS(client = "status")`. La app valida que
 cada interfaz encuentre su cliente entre los módulos cargados y que cada registro sea único.
 
 ```kotlin
 @HttpClientInstance
 fun notesClient(): HttpClient = HttpClient {
-    defaultRequest { url("https://notas.example/") }
-    install(ContentNegotiation) { json() }
+    defaultRequest { url(urlString = "https://notas.example/") }
+    install(plugin = ContentNegotiation) { json() }
 }
 ```
 
@@ -14045,27 +14274,43 @@ registra una fábrica de `NotesRemoteDS` en Koin.
 ```kotlin
 @RemoteDS
 interface NotesRemoteDS {
-    @Get("notes")
+    @Get(path = "notes")
     suspend fun notes(): NetworkOutput<List<Note>>
 
-    @Post("notes")
-    suspend fun add(@Body draft: DraftNote): NetworkOutput<Note>
+    @Post(path = "notes")
+    suspend fun add(
+        @Body draft: DraftNote,
+    ): NetworkOutput<Note>
 }
 
-data class Note(val id: Int, val text: String)
-data class DraftNote(val text: String)
+data class Note(
+    val id: Int,
+    val text: String,
+)
+
+data class DraftNote(
+    val text: String,
+)
 
 @Serializable
-data class NoteDto(val id: Int, val text: String)
+data class NoteDto(
+    val id: Int,
+    val text: String,
+)
 
 @Serializable
-data class DraftNoteDto(val text: String)
+data class DraftNoteDto(
+    val text: String,
+)
 
 @DtoMapper
-fun NoteDto.toNote(): Note = Note(id, text)
+fun NoteDto.toNote(): Note = Note(
+    id = id,
+    text = text,
+)
 
 @DtoMapper
-fun DraftNote.toDraftNoteDto(): DraftNoteDto = DraftNoteDto(text)
+fun DraftNote.toDraftNoteDto(): DraftNoteDto = DraftNoteDto(text = text)
 ```
 
 ## Mappers
@@ -14111,7 +14356,7 @@ antes de decodificar, incluso con `expectSuccess = false`:
 
 ```kotlin
 suspend fun notes(client: HttpClient): NetworkOutput<List<NoteDto>> = safeApiCall {
-    client.get("notes").requireSuccess().body()
+    client.get(urlString = "notes").requireSuccess().body()
 }
 ```
 
@@ -14125,15 +14370,34 @@ módulo. El segundo argumento recibe el mapper de errores opcional.
 @Test
 fun readsNotes() = runTest {
     val client = fakeHttpClient { request ->
-        assertEquals("/notes", request.url.encodedPath)
+        assertEquals(
+            expected = "/notes",
+            actual = request.url.encodedPath,
+        )
         respond(
-            """[{"id":1,"text":"Comprar pan"}]""",
-            headers = headersOf(HttpHeaders.ContentType, "application/json"),
+            content = """[{"id":1,"text":"Comprar pan"}]""",
+            headers = headersOf(
+                name = HttpHeaders.ContentType,
+                value = "application/json",
+            ),
         )
     }
     try {
-        val remote = NotesRemoteDSImpl(client, null)
-        assertEquals(Output.Success(listOf(Note(1, "Comprar pan"))), remote.notes())
+        val remote = NotesRemoteDSImpl(
+            client = client,
+            errorMapper = null,
+        )
+        assertEquals(
+            expected = Output.Success(
+                data = listOf(
+                    element = Note(
+                        id = 1,
+                        text = "Comprar pan",
+                    ),
+                ),
+            ),
+            actual = remote.notes(),
+        )
     } finally {
         client.close()
     }
@@ -14268,8 +14532,14 @@ El despacho generado para cada `@KoreModel` y la implementación remota se puede
 del mismo módulo.
 
 ```kotlin
-suspend fun dispatchNotesViewModelIntent(viewModel: NotesViewModel, intent: NotesIntent)
-NotesRemoteDSImpl(client: HttpClient, errorMapper: NetworkErrorMapper?)
+dispatchNotesViewModelIntent(
+    viewModel = viewModel,
+    intent = intent,
+)
+val remote = NotesRemoteDSImpl(
+    client = client,
+    errorMapper = null,
+)
 ```
 
 En una interfaz remota anidada, Kore une los nombres con guiones bajos, como `Outer_NotesRemoteDSImpl`.
@@ -14282,7 +14552,7 @@ generadas se declaran en `KoreModulesKt`.
 `startKore { … }` aplica la configuración de Koin (logger, `allowOverride`, `androidContext` y propiedades)
 antes de cargar `koreModules`. Los módulos adicionales del bloque también se cargan primero. Si un módulo
 adicional y Kore registran la misma clave, gana la definición de Kore con la política predeterminada y el
-arranque falla con `allowOverride(false)`. Para reemplazar una definición de Kore, llama a
+arranque falla con `allowOverride(override = false)`. Para reemplazar una definición de Kore, llama a
 `loadKoinModules(…)` después de `startKore()` o arranca manualmente con `startKoin` y carga el reemplazo al final.
 
 ## Fábricas de Koin
@@ -14326,7 +14596,9 @@ kore {
 | Opción | Efecto | Argumento KSP |
 | --- | --- | --- |
 | `app()` | Marca el módulo como app. El plugin también lo infiere con `application` o `com.android.application`. | `kore.app=true` y `kore.start=false` en apps. |
-| `androidHost("…")` | Delega el arranque del launcher Android al paquete del módulo KMP. Permite activar el [puente MCP](https://docs.keltam.com/kore/guias/mcp/) únicamente en variantes depurables. | Ninguno. |
+| `androidHost(sharedPackage = "…")` | Delega el arranque del launcher Android al paquete del módulo KMP. Permite activar el [puente MCP](https://docs.keltam.com/kore/guias/mcp/) únicamente en variantes depurables. | Ninguno. |
+| `formatting = false` | Impide que Kore agregue su formato Kotlin en este módulo. Conserva los formatos propios y la configuración de E3. | Ninguno. |
+| `namedArguments = false` | Desactiva E3 en este módulo. Por defecto está activo y requiere Kotlin 2.5.x. | Ninguno. |
 | `design()` | Declara un módulo del [design system](https://docs.keltam.com/kore/guias/design-system/). | `kore.layer=design`. |
 | `designCheck` | Elige `Strict` (predeterminado), `Warn` u `Off` para las reglas del tema. | `kore.designCheck`. |
 | `compose()` | Agrega `kore-compose` a `implementation` en JVM o a `commonMainImplementation` en multiplataforma. Configura Compose por separado. | Ninguno. |
@@ -14337,6 +14609,55 @@ kore {
 | Ruta del proyecto | Identifica al módulo sin necesidad de configurar la extensión. | `kore.moduleId`, por ejemplo `:samples:desktop:feature:notes`. |
 
 La validación de la firma de `@KoreTheme` es estructural y no depende de `designCheck`.
+
+## Argumentos nombrados y formato
+
+E3 comprueba al compilar que cada argumento lleve el nombre de su parámetro, incluso si hay uno solo.
+Por ejemplo, escribe `Text(text = "Notas")`. Quedan fuera las lambdas finales sin paréntesis, los parámetros
+`vararg` y las llamadas que Kotlin no permite nombrar, como las de Java. En código común también se omiten
+las declaraciones `expect` y `actual` cuyos nombres pueden variar entre plataformas.
+
+Kore agrega `com.keltam.kore:kore-named-arguments` al compilador de cada target y de sus tests.
+Con Kotlin fuera de 2.5.x, incluido el integrado de AGP, Kore omite E3 y avisa una vez por build.
+`koreNameArguments` sí falla si la solicitas con una versión incompatible. Para usar E3 con AGP,
+declara `id("org.jetbrains.kotlin.jvm") version "2.5.0" apply false` en los plugins de la raíz.
+Para silenciar el aviso o migrar por etapas, agrega este bloque a cada módulo pendiente.
+
+```kotlin
+kore {
+    namedArguments = false
+}
+```
+
+Para migrar con Kotlin 2.5.x, ejecuta la tarea por su nombre completo. Funciona también con E3 desactivado.
+En este ejemplo el módulo se llama `:app`. Omite el prefijo para migrar todos los módulos de Kore.
+
+```sh
+./gradlew :app:koreNameArguments
+./gradlew :app:spotlessApply
+```
+
+La primera tarea compila los targets disponibles y sus tests. Reúne los informes antes de editar las fuentes
+de los módulos seleccionados. Aplica una sola vez cada inserción en fuentes compartidas y omite los directorios
+de compilación. Si dos módulos o targets discrepan, revisa el archivo y el offset del error. La segunda tarea da formato.
+Revisa los cambios, quita `namedArguments = false` y ejecuta `./gradlew build`.
+
+Al terminar la configuración, Kore conserva el formato `kotlin` que hayas declarado en Spotless en el módulo
+o en la raíz, incluso si aplicaste Spotless después de Kore. Así evita ejecutar ktlint dos veces con reglas distintas.
+En tu bloque `kotlin` de Spotless, fija `target("src/**/*.kt")` en el módulo o `target("**/src/**/*.kt")` en la raíz.
+Incluye también tus directorios de fuentes personalizados. El objetivo predeterminado puede formatear archivos
+de `build/generated` porque Kore y KSP registran sus salidas como fuentes de Kotlin.
+
+Si no existe ese formato, Kore configura `src/**/*.kt` con ktlint y `com.keltam.kore:kore-ktlint-rules`.
+Por defecto, `check` y, por tanto, `build` fallan si el código incumple el formato, incluso si ya usabas
+Spotless solo para Java, `kotlinGradle` o `misc`. Para aplazar la migración, usa `kore { formatting = false }`.
+Cuando vayas a migrar, quita esa opción, ejecuta `./gradlew spotlessApply` y revisa el diff.
+
+Cada `.editorconfig` sobrescribe solo las claves del estilo de Kore que define para el archivo.
+Las reglas estándar `indent`, `string-template-indent` y `chain-method-continuation` permanecen desactivadas
+para que funcionen las reglas de Kore.
+Ejecuta `spotlessCheck` para verificar el formato sin modificar archivos.
+Ambas herramientas usan la versión del plugin y se resuelven desde los repositorios de dependencias.
 
 ## Capas y comprobación de módulos
 
@@ -14350,8 +14671,8 @@ import com.keltam.kore.gradle.KoreLayer
 import com.keltam.kore.gradle.KoreModuleCheck
 
 kore {
-    layer(KoreLayer.Ui)
-    feature("notes")
+    layer(layer = KoreLayer.Ui)
+    feature(name = "notes")
     moduleCheck = KoreModuleCheck.Warn
 }
 ```
@@ -14376,7 +14697,7 @@ por defecto), `Warn` (avisa) y `Off` (omite la validación). Puedes ejecutar la 
 Consulta el [grafo permitido](https://docs.keltam.com/kore/guias/organizacion/#dependencias-de-proyecto).
 El plugin pasa `kore.layer` con la capa inferida o declarada y `kore.design=true` cuando
 detecta un módulo `Design`. Usa la ruta convencional `:core:design` o declara
-`kore { design() }` o `kore { layer(KoreLayer.Design) }` en el proyecto de tu tema. Si la configuración bajo demanda puede
+`kore { design() }` en el proyecto de tu tema. Si la configuración bajo demanda puede
 omitir el proyecto con ruta propia, registra su ruta en `kore.designModules` en el
 `gradle.properties` de la raíz. Esa propiedad también declara la capa para el proyecto listado,
 con precedencia para la capa explícita de su script.
@@ -14413,7 +14734,16 @@ URL: https://docs.keltam.com/kore/referencia/ksp/
 
 Configura las opciones del procesador en KSP.
 
-El plugin `com.keltam.kore` pasa estas opciones. Si configuras KSP a mano, usa `ksp { arg("clave", "valor") }`.
+El plugin `com.keltam.kore` pasa estas opciones. Si configuras KSP a mano, pasa cada opción así.
+
+```kotlin
+ksp {
+    arg(
+        k = "clave",
+        v = "valor",
+    )
+}
+```
 
 | Opción | Qué hace | Valor con el plugin |
 | --- | --- | --- |
@@ -14471,13 +14801,41 @@ Busca los mensajes de compilación de Kore y qué corregir en cada caso.
 Kore antepone `[Kore]` a los diagnósticos. Los valores entre ángulos, como `<X>`, representan datos que el
 procesador incorpora al mensaje. Si KSP encuentra errores, los reporta y omite la generación.
 
+El catálogo incluye los errores y avisos de [E3 y de compatibilidad de Kotlin](https://docs.keltam.com/kore/referencia/plugin/#argumentos-nombrados-y-formato).
+
 Busca por anotación, por ejemplo `@QueueKey`, `@RemoteDS` o `@DtoMapper`, o pega una línea del build.
 
 En `@Single`, `@Factory`, `@HttpClientInstance` y `@Named`, un nombre formado solo por espacios produce
 un error de compilación. Para usar el registro sin nombre, omite `name` en el proveedor y `@Named`
 en el parámetro. La cadena vacía (`""`) también indica que no hay calificador.
 
-Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
+Buscar por mensajeGrupoTodosEstilo de KotlinOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
+
+## Estilo de Kotlin
+
+- Error · Estilo de Kotlin
+
+  \[Kore\] E3: nombra el argumento: `<nombre> = …`
+
+  **Qué hacer** · Escribe el nombre del parámetro o ejecuta `koreNameArguments` y luego `spotlessApply`.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-d6f98a595e27)
+- Error · Estilo de Kotlin
+
+  \[Kore\] La migración koreNameArguments requiere Kotlin 2.5.x. Versión actual: \<versión\>.
+
+  **Qué hacer** · Ejecuta la migración con Kotlin 2.5.x.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-ff4875945af7)
+- Aviso · Estilo de Kotlin
+
+  \[Kore\] E3 desactivado: requiere Kotlin 2.5.x, el proyecto usa \<versión\>.
+
+  **Qué hacer** · Usa Kotlin 2.5.x para activar E3 o silencia el aviso con `kore { namedArguments = false }`.
+
+  **Cuándo sale** · Una vez por build si un módulo solicita E3 con otra versión de Kotlin, incluido el integrado de AGP.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-6cf9421c2027)
 
 ## Opciones y descubrimiento
 
@@ -16136,7 +16494,8 @@ kore init Notas --package com.ejemplo.notas
 
 Para compilar el proyecto generado, configura las
 [credenciales de GitHub Packages](https://docs.keltam.com/kore/tutorial/01-instalacion/#credenciales-de-github-packages).
-Fuera de macOS, agrega `-Pkore.ios=false` a `./gradlew build` para desactivar los targets de iOS.
+Desde la raíz del proyecto, ejecuta `./gradlew spotlessCheck build`, igual que el workflow generado.
+Las plantillas ya nombran los argumentos y no requieren migración. Fuera de macOS, agrega `-Pkore.ios=false` para desactivar iOS.
 
 ## Comandos
 
@@ -16182,9 +16541,23 @@ Cuando agregues tu tema, declara la dependencia al módulo de diseño en `:apps:
 y reemplaza a mano `MaterialTheme` por tu composable en `App.kt`.
 
 `kore new screen` usa el composable marcado con `@KoreTheme` en la preview de cada pantalla nueva.
+Por ejemplo, la pantalla de Notas importa su contrato con alias y genera esta preview con el tema predeterminado.
+
+```kotlin
+import com.ejemplo.notas.features.notes.ui.notes.NotesUiState as UiState
+
+@Preview
+@Composable
+private fun NotesScreenPreview() = MaterialTheme {
+    ScreenPreview(uiState = UiState(notes = listOf(element = "Comprar pan"))) {
+        NotesScreen()
+    }
+}
+```
+
 Si el tema vive en otro módulo, el comando agrega la dependencia en `commonMain` del módulo `ui`.
 La CLI solo acepta el tema en
-`:core:design`, en un módulo que declare `kore { design() }` o `kore { layer(KoreLayer.Design) }`
+`:core:design`, en un módulo que declare `kore { design() }`
 en su `build.gradle.kts` o en uno cuya
 ruta figure en `kore.designModules` del `gradle.properties` de la raíz (rutas separadas por comas).
 
@@ -16306,7 +16679,7 @@ Consulta el inventario que genera Kore y los esquemas de entrada de los intents.
 
 ## Qué describe
 
-Usa `@Description("…")` en la clase de la ruta para describir la pantalla y en cada clase
+Usa `@Description(value = "…")` en la clase de la ruta para describir la pantalla y en cada clase
 concreta de intent para describir lo que pide. El texto se publica en `description` y en el
 `inputSchema` correspondiente. La misma anotación documenta propiedades y objetos anidados.
 El ViewModel usa la primera descripción no vacía en orden por nombre calificado de ruta.
@@ -16391,13 +16764,13 @@ Cuando un campo combina `@Pattern` y `@NotBlank`, el esquema agrupa los patrones
 
 Para habilitar el despacho externo, anota la raíz sellada de los intents y sus variantes concretas
 con `@Serializable`, aplica el plugin de serialización de Kotlin e incluye
-`kotlinx-serialization-json`. Consulta `dispatchable` en el ViewModel del spec. Llama a `dispatch(type, json)` con el `type` del intent, que es su `@SerialName` o su
+`kotlinx-serialization-json`. Consulta `dispatchable` en el ViewModel del spec. Llama a `dispatch` con el `type` del intent, que es su `@SerialName` o su
 nombre calificado, y un objeto JSON con los argumentos.
 
 ```kotlin
 viewModel.dispatch(
-    "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
-    """{"text":"Comprar pan"}""",
+    type = "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
+    json = """{"text":"Comprar pan"}""",
 )
 ```
 
@@ -16450,7 +16823,7 @@ En iOS no hay puente: las herramientas de proyecto funcionan igual y la app se p
 plataforma. En Android el plugin lo incorpora a las
 variantes depurables y les añade un manifiesto de desarrollo con permiso de Internet y tráfico
 WebSocket local sin TLS. En una app Kotlin Multiplatform con launcher Android separado, aplica el
-plugin de Kore al launcher y declara `kore { androidHost("com.ejemplo.app") }` con el paquete de
+plugin de Kore al launcher y declara `kore { androidHost(sharedPackage = "com.ejemplo.app") }` con el paquete de
 la app compartida. Llama al `startKore` generado en el `namespace` del launcher. Los proyectos
 nuevos generados por `kore init` ya traen ese enlace.
 
@@ -16674,10 +17047,17 @@ En los demás casos, `stateAvailable` es `false` y `stateShape` describe el esta
 
 ```kotlin
 val driver = koin.get<KoreDriver>()
-val main = driver.screens().getValue("screens").jsonArray.map { it.jsonObject }
+val main = driver
+    .screens()
+    .getValue(key = "screens")
+    .jsonArray
+    .map { it.jsonObject }
     .first { it["host"]?.jsonPrimitive?.content == MainHost.serialName }
-val result = driver.dispatch("update-draft", """{"text":"Comprar pan"}""",
-    screen = main.getValue("screen").jsonPrimitive.content)
+val result = driver.dispatch(
+    type = "update-draft",
+    json = """{"text":"Comprar pan"}""",
+    screen = main.getValue(key = "screen").jsonPrimitive.content,
+)
 ```
 
 `dispatch` usa el host principal por defecto. Devuelve el estado posterior, los efectos Kotlin y el desenlace de
@@ -16693,7 +17073,7 @@ El plazo incluye la espera en la cola de intents y en el router.
 - Una orden de navegación cuyo desenlace aún se desconoce aparece como `timed_out`. Conserva su turno
   en el router. En JSON solo lleva el campo `status`.
 
-`navigate(type, json)` y `back(host)` pasan por los guards. En Kotlin, su resultado contiene el desenlace en `outcome` cuando el destino
+`navigate` y `back` pasan por los guards. En Kotlin, su resultado contiene el desenlace en `outcome` cuando el destino
 es visible. `history()` entrega un flujo con las navegaciones visibles y `spec()` devuelve el contrato
 estático de la app.
 
@@ -16727,9 +17107,11 @@ registro la política permite todas las operaciones que exponen las anotaciones.
 
 ```kotlin
 startKore {
-    modules(module {
-        single<KoreDriverPolicy> { KoreDriverPolicy { it !is KoreOperation.Navigate } }
-    })
+    modules(
+        modules = module {
+            single<KoreDriverPolicy> { KoreDriverPolicy { it !is KoreOperation.Navigate } }
+        },
+    )
 }
 ```
 
@@ -16769,14 +17151,14 @@ import com.keltam.kore.driver.KoreDriver
 
 val client = ClaudeClient(
     baseUrl = "https://api.miapp.com/llm",
-    headers = { mapOf("Authorization" to "Bearer ${session.token}") },
+    headers = { mapOf(pair = "Authorization" to "Bearer ${session.token}") },
 )
 val agent = KoreAgent(
     driver = koin.get<KoreDriver>(),
     llm = client,
     system = "Eres el asistente de Notas.",
     maxSteps = 10,
-    beforeCall = { call -> confirmarEnLaApp(call) },
+    beforeCall = { call -> confirmarEnLaApp(call = call) },
 )
 ```
 
@@ -16787,7 +17169,7 @@ Usa `ClaudeClient(apiKey = claveDelEntorno)` con la API directa solo en desarrol
 la clave queda expuesta en las peticiones.
 Cierra el cliente con `client.close()` al terminar la sesión.
 
-- `agent.send(texto)` suspende hasta terminar el turno. Un segundo envío simultáneo falla con
+- `agent.send(text = texto)` suspende hasta terminar el turno. Un segundo envío simultáneo falla con
   `IllegalStateException`.
 - `agent.messages` es un `StateFlow` con el texto, los estados de las llamadas, sus resultados y
   los errores. La app puede recogerlo para mostrar el progreso.
@@ -16835,7 +17217,7 @@ val chatDependencies = module {
     single<LlmClient> { client }
     single { AgentChatConfig(voiceLanguageTag = "es-PE") }
 }
-startKore { modules(chatDependencies) }
+startKore { modules(modules = chatDependencies) }
 ```
 
 En un arranque manual de Koin, carga `AgentChatKore().koinModule` junto con los módulos del cliente
@@ -16851,7 +17233,7 @@ y queda fuera del catálogo de pantallas del driver.
 Con `LocalViewModelStoreOwner`, el chat vive hasta que se limpie el store de ese dueño. Sin dueño externo, vive hasta que sale de la composición.
 
 ```kotlin
-Box(Modifier.fillMaxSize()) {
+Box(modifier = Modifier.fillMaxSize()) {
     KoreNavHost(start = NotesRoute)
     AgentChat(
         mode = AgentChatMode.Bubble,
@@ -16881,8 +17263,8 @@ usa la registrada en Koin o los valores predeterminados. `AgentChatConfig` permi
 
 Pasa `AgentChatStyle` para configurar colores, tipografía, formas y espaciados, y
 `AgentChatStrings` para los textos visibles y de accesibilidad. Para sustituir piezas, pide
-`AgentChatViewModel` con `agentChatViewModel(rememberAgentChatOwner())`, recoge `uiStateFlow` y conecta
-`AgentChatScaffold(state, model::execUiIntent)`. El scaffold ofrece los slots `header`,
+`AgentChatViewModel` con `agentChatViewModel(owner = rememberAgentChatOwner())`, recoge `uiStateFlow` y conecta
+`AgentChatScaffold` con `state = state` y `onIntent = model::execUiIntent`. El scaffold ofrece los slots `header`,
 `messages`, `userMessage`, `assistantMessage`, `toolCall`, `approval`, `input` y `empty`.
 Puedes reutilizar piezas públicas de `AgentChatDefaults` en tus slots.
 
@@ -16900,7 +17282,7 @@ La UI propia puede mostrar el mismo texto con `AgentChatApproval.description`. P
 y validación de la pantalla activa.
 
 En una UI propia, muestra `pendingApproval.description` y envía
-`AgentChatUiIntent.Approve(request.id)` o `AgentChatUiIntent.Reject(request.id)` con el ID
+`AgentChatUiIntent.Approve(id = request.id)` o `AgentChatUiIntent.Reject(id = request.id)` con el ID
 de esa solicitud. El rechazo se comunica al agente. Para que `kore_screen` publique el estado
 de una pantalla operable, marca su `UiState` como `@Serializable` y controla qué campos
 expones al cliente del modelo.
@@ -16916,7 +17298,7 @@ un control de la app o sustituir el slot `input` del scaffold e interceptar
 `StartDictation` y `EnableVoiceMode`. Envía el intent de inicio solo si `request()` devuelve `true`.
 
 - **Android.** Comprueba que el manifest combinado incluya `android.permission.RECORD_AUDIO`.
-  Crea `AndroidMicrophonePermission(activity)` en `onCreate` y llama a `request()` desde un gesto del usuario.
+  Crea `AndroidMicrophonePermission(activity = activity)` en `onCreate` y llama a `request()` desde un gesto del usuario.
 - **iOS.** Incluye `NSMicrophoneUsageDescription` en `Info.plist` y llama a `IosMicrophonePermission.request()`.
 
 Con Whisper, si se intenta escuchar sin permiso, el motor devuelve `SpeechError.PermissionDenied`.
@@ -16963,7 +17345,7 @@ implementation("com.keltam.kore:kore-speech-whisper:0.2.0")
 
 | Plataforma | Motor, instalación y permisos |
 | --- | --- |
-| Android | Whisper requiere minSdk 26. Crea `KoreSpeechWhisper.recognizer(context)`. El manifest del backend declara `RECORD_AUDIO`. Crea `AndroidMicrophonePermission(activity)` en `onCreate` y llama a `request()` desde una acción del usuario antes de escuchar. |
+| Android | Whisper requiere minSdk 26. Crea `KoreSpeechWhisper.recognizer(context = context)`. El manifest del backend declara `RECORD_AUDIO`. Crea `AndroidMicrophonePermission(activity = activity)` en `onCreate` y llama a `request()` desde una acción del usuario antes de escuchar. |
 | iOS | Crea `KoreSpeechWhisper.recognizer()`. Añade `NSMicrophoneUsageDescription` al `Info.plist` de la app y solicita acceso con `IosMicrophonePermission.request()` antes de escuchar. |
 | Desktop | Usa JVM 21 con Whisper y crea `KoreSpeechWhisper.recognizer()`. El backend admite macOS con Apple Silicon, Windows x64 y Linux x64. Al empaquetar en macOS, incluye `NSMicrophoneUsageDescription` y habilita `com.apple.security.device.audio-input` si usas App Sandbox. Comprueba el acceso al micrófono en el sistema. |
 | Web JS y Wasm | `KoreSpeech.recognizer()` detecta `SpeechRecognition` o `webkitSpeechRecognition`. Sirve la app en un contexto seguro y comienza desde un gesto del usuario. El navegador gestiona el permiso y puede usar un servicio remoto para reconocer la voz. |
@@ -16997,7 +17379,7 @@ val dictation = DictationController(
     onUpdate = { update -> update.text?.let { text = it } },
 )
 // Desde el botón de dictado:
-dictation.start("es-PE")
+dictation.start(languageTag = "es-PE")
 ```
 
 Cuando el usuario teclee durante el dictado, actualiza el texto y llama a `onUserTyped()`.
@@ -17010,7 +17392,7 @@ val voiceMode = VoiceModeController(
     onUpdate = { update -> update.utterance?.let { onPhrase(it) } },
 )
 // Desde el botón de modo voz:
-voiceMode.start("es-PE")
+voiceMode.start(languageTag = "es-PE")
 ```
 
 `VoiceModeController` entrega frases al detectar silencio. Ajusta el criterio con
@@ -17054,18 +17436,22 @@ indica que la activación no está disponible.
 val wakeWord = WakeWord(
     greeting = "Oye",
     name = "Luma",
-    greetings = setOf("Hola"),
-    nameVariants = setOf("Louna"),
-    wholePhrases = setOf("Luma"),
+    greetings = setOf(element = "Hola"),
+    nameVariants = setOf(element = "Louna"),
+    wholePhrases = setOf(element = "Luma"),
 )
 val activation = dictationRecognizer.wakeWordRecognizer()
-val detector = WakeWordDetector(activation, wakeWord, scope) { match ->
+val detector = WakeWordDetector(
+    recognizer = activation,
+    wakeWord = wakeWord,
+    scope = scope,
+) { match ->
     // «Oye Luma, abre la lista» entrega «abre la lista».
     match.command?.let { onCommand(it) }
 }
 
 // Tras comprobar la disponibilidad y obtener permiso de micrófono:
-detector.start("es-PE")
+detector.start(languageTag = "es-PE")
 ```
 
 Observa `detector.state` para mostrar el estado de la escucha o su error. Si la frase
@@ -17149,6 +17535,8 @@ Todos usan el grupo Maven `com.keltam.kore`.
 | `kore-compiler` | Procesador KSP2, para la configuración de procesamiento. |
 | `kore-networking` | Contratos HTTP, clientes Ktor y errores de red tipados. |
 | `kore-gradle-plugin` | Implementación del plugin Gradle `com.keltam.kore`, publicado con su marcador. |
+| `kore-ktlint-rules` | Reglas de formato de Kore para ktlint y Spotless. |
+| `kore-named-arguments` | Plugin FIR para comprobar y migrar los argumentos nombrados (E3). |
 
 ## Resolver desde GitHub Packages
 
@@ -17231,7 +17619,7 @@ desde el repositorio de tu app se requiere el token clásico.
 
 | Requisito | Versión o plataforma |
 | --- | --- |
-| Kotlin | 2.5 o superior. |
+| Kotlin | 2.5 o superior para las bibliotecas. E3 y su migración requieren 2.5.x. Con otra versión se omite E3 y se avisa una vez por build. |
 | Gradle | 9.6.0 o superior para el plugin de Kore. |
 | KSP | KSP2 (2.3.15). |
 | JVM y Android | JDK 17 o superior. |

@@ -1,6 +1,6 @@
 # Estado e intents
 
-`Draft(title)` lleva el texto del campo al estado y `Add` agrega la tarea.
+`Draft(title = title)` lleva el texto del campo al estado y `Add` agrega la tarea.
 
 ## Actualiza el estado
 
@@ -35,7 +35,10 @@ En `Add`, la lista y el borrador cambian juntos. La tarea ya tiene un identifica
 en `setUiState`, cuyo reductor debe ser puro porque puede volver a ejecutarse.
 
 ```kotlin
-val task = Task(nextId++, title)
+val task = Task(
+    id = nextId++,
+    title = title,
+)
 setUiState {
     copy(
         tasks = tasks + task,

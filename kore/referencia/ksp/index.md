@@ -2,7 +2,16 @@
 
 Configura las opciones del procesador en KSP.
 
-El plugin `com.keltam.kore` pasa estas opciones. Si configuras KSP a mano, usa `ksp { arg("clave", "valor") }`.
+El plugin `com.keltam.kore` pasa estas opciones. Si configuras KSP a mano, pasa cada opción así.
+
+```kotlin
+ksp {
+    arg(
+        k = "clave",
+        v = "valor",
+    )
+}
+```
 
 | Opción | Qué hace | Valor con el plugin |
 | --- | --- | --- |

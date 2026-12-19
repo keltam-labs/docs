@@ -22,7 +22,7 @@ private suspend fun load() {
     } catch (error: CancellationException) {
         throw error
     } catch (_: Exception) {
-        Failure("No se pudo completar la petición").enableOrReplace()
+        Failure(message = "No se pudo completar la petición").enableOrReplace()
     } finally {
         isLoading = false
     }
@@ -38,15 +38,15 @@ val loading by isLoading()
 
 ```kotlin
 if (loading) {
-    LinearProgressIndicator(Modifier.fillMaxWidth())
+    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
 }
 UiSubstateIsEnabled<Failure> { failure ->
-    Text(failure.message)
-    Button(onClick = { execUiIntent(TasksIntent.Reload) }) {
-        Text("Reintentar")
+    Text(text = failure.message)
+    Button(onClick = { execUiIntent(intent = TasksIntent.Reload) }) {
+        Text(text = "Reintentar")
     }
     Button(onClick = { disableUiSubstate<Failure>() }) {
-        Text("Cerrar")
+        Text(text = "Cerrar")
     }
 }
 ```

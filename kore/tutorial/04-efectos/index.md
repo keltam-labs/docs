@@ -49,7 +49,7 @@ sealed interface TasksEffect : UiEffect {
 }
 
 @KoreModel
-32 líneas sin cambios
+44 líneas sin cambios
 class TasksViewModel(
     handle: SavedStateHandle,
 ) : KoreViewModel<TasksState, TasksIntent, TasksEffect>(
@@ -63,7 +63,16 @@ class TasksViewModel(
         setUiState {
             copy(
                 ready = true,
-                tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas")),
+                tasks = listOf(
+                    Task(
+                        id = 1,
+                        title = "Comprar pan",
+                    ),
+                    Task(
+                        id = 2,
+                        title = "Regar las plantas",
+                    ),
+                ),
             )
         }
     }
@@ -77,7 +86,10 @@ class TasksViewModel(
     fun add() {
         val title = uiState.draft.trim()
         if (title.isNotEmpty()) {
-            val task = Task(nextId++, title)
+            val task = Task(
+                id = nextId++,
+                title = title,
+            )
             setUiState {
                 copy(
                     tasks = tasks + task,

@@ -9,11 +9,11 @@ un motor y la URL base `tasks-base-url` de Koin.
 @HttpClientInstance
 fun taskClient(
     engine: HttpClientEngine,
-    @Named("tasks-base-url") baseUrl: String,
-): HttpClient = HttpClient(engine) {
+    @Named(value = "tasks-base-url") baseUrl: String,
+): HttpClient = HttpClient(engine = engine) {
     expectSuccess = true
-    defaultRequest { url(baseUrl) }
-    install(ContentNegotiation) { json() }
+    defaultRequest { url(urlString = baseUrl) }
+    install(plugin = ContentNegotiation) { json() }
 }
 ```
 
@@ -32,28 +32,31 @@ data class TaskDraft(
 )
 
 @DtoMapper
-fun TaskPayload.toTask(): Task = Task(id, title)
+fun TaskPayload.toTask(): Task = Task(
+    id = id,
+    title = title,
+)
 
 @DtoMapper
-fun TaskDraft.toTaskTitle(): TaskTitle = TaskTitle(title)
+fun TaskDraft.toTaskTitle(): TaskTitle = TaskTitle(title = title)
 
 @RemoteDS
 interface TasksRemoteDS {
-    @Get("tasks")
+    @Get(path = "tasks")
     suspend fun list(): NetworkOutput<List<Task>>
 
-    @Post("tasks")
+    @Post(path = "tasks")
     suspend fun add(
         @Body draft: TaskDraft,
     ): NetworkOutput<Task>
 
-    @Put("tasks/{id}")
+    @Put(path = "tasks/{id}")
     suspend fun edit(
         @Path id: Int,
         @Body draft: TaskDraft,
     ): NetworkOutput<Task>
 
-    @Delete("tasks/{id}")
+    @Delete(path = "tasks/{id}")
     suspend fun delete(
         @Path id: Int,
     ): NetworkOutput<Unit>
@@ -68,7 +71,7 @@ lista. Si falla un alta, recupera el título cuando el borrador sigue vacío.
 private suspend fun <T> request(send: suspend () -> NetworkOutput<T>): T? {
     disableUiSubstate<Failure>()
     return send()
-        .onFailure { Failure("No se pudo completar la petición").enableOrReplace() }
+        .onFailure { Failure(message = "No se pudo completar la petición").enableOrReplace() }
         .getOrNull()
 }
 ```

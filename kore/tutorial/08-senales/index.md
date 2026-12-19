@@ -16,11 +16,11 @@ import com.keltam.kore.Description
 import kotlinx.serialization.Serializable
 
 @Serializable
-@Description("Consulta y edita las tareas.")
+@Description(value = "Consulta y edita las tareas.")
 data object TasksRoute
 
 @Serializable
-@Description("Solicita una recarga de tareas.")
+@Description(value = "Solicita una recarga de tareas.")
 data object RefreshRoute
 ```
 
@@ -40,14 +40,14 @@ La pantalla llama a `Stateful<RefreshViewModel>` sin recibir parámetros.
 @Composable
 internal fun RefreshScreen() = Stateful<RefreshViewModel> {
     Column(
-        Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.padding(all = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(space = 12.dp),
     ) {
-        Button(onClick = { execUiIntent(RefreshIntent.Request) }) {
-            Text("Recargar tareas")
+        Button(onClick = { execUiIntent(intent = RefreshIntent.Request) }) {
+            Text(text = "Recargar tareas")
         }
-        Button(onClick = { execUiIntent(RefreshIntent.Back) }) {
-            Text("Volver a tareas")
+        Button(onClick = { execUiIntent(intent = RefreshIntent.Back) }) {
+            Text(text = "Volver a tareas")
         }
     }
 }
@@ -62,7 +62,7 @@ El botón Abrir sincronización envía `OpenRefresh`. Su acción declara la ruta
     navigatesTo = [RefreshRoute::class],
 )
 fun openRefresh(nav: Navigator) {
-    nav.navigate(RefreshRoute)
+    nav.navigate(route = RefreshRoute)
 }
 ```
 
@@ -76,7 +76,7 @@ En Sincronización, Volver a tareas envía `RefreshIntent.Back`. La acción llam
 ```kotlin
 @Action(RefreshIntent.Request::class)
 fun refresh() {
-    AppSignal.send(REFRESH)
+    AppSignal.send(key = REFRESH)
 }
 ```
 

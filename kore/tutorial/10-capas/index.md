@@ -9,10 +9,13 @@ La acción `Save` llama a `SaveTaskUC` y reemplaza por id la tarea editada en el
 ```kotlin
 @Action(TasksIntent.Save::class)
 suspend fun save(intent: TasksIntent.Save) {
-    val task = saveTask(intent.title, intent.id)?.task ?: return
+    val task = saveTask(
+        title = intent.title,
+        id = intent.id,
+    )?.task ?: return
     setUiState { copy(tasks = tasks.map { if (it.id == task.id) task else it }) }
     disableUiSubstate<EditTask>()
-    Notice("Tarea editada").enable(3.seconds)
+    Notice(message = "Tarea editada").enable(duration = 3.seconds)
 }
 ```
 
@@ -36,8 +39,15 @@ class SaveTaskUC(
         if (normalized.isBlank()) {
             return null
         }
-        val task = if (id == null) repository.add(normalized) else repository.edit(id, normalized)
-        return SaveTaskResult(task)
+        val task = if (id == null) {
+            repository.add(title = normalized)
+        } else {
+            repository.edit(
+                id = id,
+                title = normalized,
+            )
+        }
+        return SaveTaskResult(task = task)
     }
 }
 ```
@@ -53,12 +63,15 @@ class TasksRepositoryImpl(
 ) : TasksRepository {
     override suspend fun reload(): List<Task> = remote.list()
 
-    override suspend fun add(title: String): Task = remote.add(title)
+    override suspend fun add(title: String): Task = remote.add(title = title)
 
     override suspend fun edit(
         id: Int,
         title: String,
-    ): Task = remote.edit(id, title)
+    ): Task = remote.edit(
+        id = id,
+        title = title,
+    )
 ```
 
 ```kotlin
@@ -66,7 +79,10 @@ fun edit(
     id: Int,
     title: String,
 ): Task {
-    val task = Task(id, title)
+    val task = Task(
+        id = id,
+        title = title,
+    )
     tasks = tasks.map { if (it.id == id) task else it }
     return task
 }

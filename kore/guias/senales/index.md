@@ -10,7 +10,7 @@ de la demo, cuyo valor es `"notes.changed"`.
 @Action(AboutUiIntent.ResetNotes::class)
 suspend fun resetNotes() {
     status.reset()
-    AppSignal.send(NOTES_CHANGED)
+    AppSignal.send(key = NOTES_CHANGED)
 }
 ```
 
@@ -18,7 +18,7 @@ En `NotesViewModel`, la señal despacha el mismo intent que el botón de recarga
 
 ```kotlin
 init {
-    onSignal(NOTES_CHANGED) { NotesUiIntent.Reload.exec() }
+    onSignal(key = NOTES_CHANGED) { NotesUiIntent.Reload.exec() }
 }
 ```
 
@@ -30,7 +30,8 @@ si el oyente es lento. El bus permite enviar desde cualquier hilo y `onSignal` e
 `viewModelScope`, que cancela la escucha al limpiar el ViewModel.
 
 La suscripción empieza cuando arranca su corrutina. Si publicas antes, el oyente todavía puede perder esa
-señal. Usa `send(key, data)` y `onSignal<T>(key)` para llevar datos y acuerda el tipo entre los extremos.
+señal. Para llevar datos, usa la sobrecarga de `send` que recibe `key` y `data`. Acuerda el tipo entre
+los extremos y recibe los datos con `onSignal<T>(key = key)`.
 Un error del listener, incluido un tipo incompatible, se reporta a `UncaughtIntentErrors` y la escucha sigue.
 
 Para comprobar una reacción asíncrona, consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/).

@@ -17,7 +17,7 @@ fun TasksApp() = Stateful<TasksViewModel> {
         FocusRequester()
     }
 
-    OnInit { execUiIntent(TasksIntent.Init) }
+    OnInit { execUiIntent(intent = TasksIntent.Init) }
     OnUiEffect { effect ->
         when (effect) {
             TasksEffect.FocusDraft -> draftFocus.requestFocus()
@@ -28,18 +28,18 @@ fun TasksApp() = Stateful<TasksViewModel> {
 ```kotlin
 OutlinedTextField(
     value = state.draft,
-    onValueChange = { execUiIntent(TasksIntent.Draft(it)) },
+    onValueChange = { execUiIntent(intent = TasksIntent.Draft(title = it)) },
     label = {
-        Text("Nueva tarea")
+        Text(text = "Nueva tarea")
     },
     singleLine = true,
-    modifier = Modifier.focusRequester(draftFocus),
+    modifier = Modifier.focusRequester(focusRequester = draftFocus),
 )
 Button(
     enabled = state.draft.isNotBlank(),
-    onClick = { execUiIntent(TasksIntent.Add) },
+    onClick = { execUiIntent(intent = TasksIntent.Add) },
 ) {
-    Text("Agregar")
+    Text(text = "Agregar")
 }
 ```
 

@@ -5,13 +5,41 @@ Busca los mensajes de compilación de Kore y qué corregir en cada caso.
 Kore antepone `[Kore]` a los diagnósticos. Los valores entre ángulos, como `<X>`, representan datos que el
 procesador incorpora al mensaje. Si KSP encuentra errores, los reporta y omite la generación.
 
+El catálogo incluye los errores y avisos de [E3 y de compatibilidad de Kotlin](https://docs.keltam.com/kore/referencia/plugin/#argumentos-nombrados-y-formato).
+
 Busca por anotación, por ejemplo `@QueueKey`, `@RemoteDS` o `@DtoMapper`, o pega una línea del build.
 
 En `@Single`, `@Factory`, `@HttpClientInstance` y `@Named`, un nombre formado solo por espacios produce
 un error de compilación. Para usar el registro sin nombre, omite `name` en el proveedor y `@Named`
 en el parámetro. La cadena vacía (`""`) también indica que no hay calificador.
 
-Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
+Buscar por mensajeGrupoTodosEstilo de KotlinOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
+
+## Estilo de Kotlin
+
+- Error · Estilo de Kotlin
+
+  \[Kore\] E3: nombra el argumento: `<nombre> = …`
+
+  **Qué hacer** · Escribe el nombre del parámetro o ejecuta `koreNameArguments` y luego `spotlessApply`.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-d6f98a595e27)
+- Error · Estilo de Kotlin
+
+  \[Kore\] La migración koreNameArguments requiere Kotlin 2.5.x. Versión actual: \<versión\>.
+
+  **Qué hacer** · Ejecuta la migración con Kotlin 2.5.x.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-ff4875945af7)
+- Aviso · Estilo de Kotlin
+
+  \[Kore\] E3 desactivado: requiere Kotlin 2.5.x, el proyecto usa \<versión\>.
+
+  **Qué hacer** · Usa Kotlin 2.5.x para activar E3 o silencia el aviso con `kore { namedArguments = false }`.
+
+  **Cuándo sale** · Una vez por build si un módulo solicita E3 con otra versión de Kotlin, incluido el integrado de AGP.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-6cf9421c2027)
 
 ## Opciones y descubrimiento
 

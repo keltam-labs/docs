@@ -18,9 +18,9 @@ El punto de entrada llama a `startKore`, que carga los módulos generados. La ap
 fun main() = withDevServer { engine, url ->
     startKore {
         modules(
-            module {
+            modules = module {
                 single { engine }
-                single(named("tasks-base-url")) { url }
+                single(qualifier = named(name = "tasks-base-url")) { url }
             },
         )
     }

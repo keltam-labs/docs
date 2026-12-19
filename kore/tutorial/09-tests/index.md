@@ -10,24 +10,38 @@ envía los intents y observa `FocusDraft` y `Notice`.
 ```kotlin
 @Test
 fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
-    val vm = TasksViewModel(SavedStateHandle())
-    vm.bindKoreIntents { dispatchTasksViewModelIntent(vm, it) }
-    val effects = collectUiEffects(vm)
+    val vm = TasksViewModel(handle = SavedStateHandle())
+    vm.bindKoreIntents {
+        dispatchTasksViewModelIntent(
+            viewModel = vm,
+            intent = it,
+        )
+    }
+    val effects = collectUiEffects(handler = vm)
     try {
-        vm.execUiIntent(TasksIntent.Init)
-        awaitIdle(vm)
-        vm.execUiIntent(TasksIntent.Draft("  Ordenar la mesa  "))
-        vm.execUiIntent(TasksIntent.Add)
+        vm.execUiIntent(intent = TasksIntent.Init)
+        awaitIdle(owner = vm)
+        vm.execUiIntent(intent = TasksIntent.Draft(title = "  Ordenar la mesa  "))
+        vm.execUiIntent(intent = TasksIntent.Add)
         runCurrent()
-        assertEquals(Notice("Tarea agregada"), vm.getUiSubstate<Notice>())
-        awaitIdle(vm)
-        assertEquals(listOf(TasksEffect.FocusDraft), effects)
+        assertEquals(
+            expected = Notice(message = "Tarea agregada"),
+            actual = vm.getUiSubstate<Notice>(),
+        )
+        awaitIdle(owner = vm)
+        assertEquals(
+            expected = listOf(element = TasksEffect.FocusDraft),
+            actual = effects,
+        )
 
-        advanceTimeBy(2_999)
-        assertEquals(Notice("Tarea agregada"), vm.getUiSubstate<Notice>())
-        advanceTimeBy(1)
+        advanceTimeBy(delayTimeMillis = 2_999)
+        assertEquals(
+            expected = Notice(message = "Tarea agregada"),
+            actual = vm.getUiSubstate<Notice>(),
+        )
+        advanceTimeBy(delayTimeMillis = 1)
         runCurrent()
-        assertNull(vm.getUiSubstate<Notice>())
+        assertNull(actual = vm.getUiSubstate<Notice>())
     } finally {
         vm.viewModelScope.cancel()
     }
@@ -38,7 +52,7 @@ fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
 `runCurrent()` ejecuta el vencimiento al llegar a los 3 000 ms.
 
 La prueba del escenario de señales también recoge las órdenes del ViewModel.
-`assertNavigated(RefreshRoute)` comprueba la apertura y `assertBack()` comprueba la vuelta.
+`assertNavigated(route = RefreshRoute)` comprueba la apertura y `assertBack()` comprueba la vuelta.
 Consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/#navegaci%C3%B3n).
 
 ## Pruébalo

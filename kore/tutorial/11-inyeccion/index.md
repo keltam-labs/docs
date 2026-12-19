@@ -6,12 +6,21 @@ Koin proporciona el almacenamiento y la política de títulos que usa el caso de
 
 `@Single` comparte un `TaskStore` entre las fuentes de datos que crea Koin.
 `@Factory(name = "task-title")` crea una política por resolución.
-`@Named("task-title")` pide esa política al construir `SaveTaskUC`.
+`@Named(value = "task-title")` pide esa política al construir `SaveTaskUC`.
 
 ```kotlin
 @Single
 class TaskStore {
-    internal var tasks = listOf(Task(1, "Comprar pan"), Task(2, "Regar las plantas"))
+    internal var tasks = listOf(
+        Task(
+            id = 1,
+            title = "Comprar pan",
+        ),
+        Task(
+            id = 2,
+            title = "Regar las plantas",
+        ),
+    )
     internal var nextId = 3
 }
 ```
@@ -27,18 +36,25 @@ data class SaveTaskResult(
 @UseCase
 class SaveTaskUC(
     private val repository: TasksRepository,
-    @Named("task-title") private val policy: TitlePolicy,
+    @Named(value = "task-title") private val policy: TitlePolicy,
 ) {
     suspend operator fun invoke(
         title: String,
         id: Int? = null,
     ): SaveTaskResult? {
-        val normalized = policy.normalize(title)
+        val normalized = policy.normalize(title = title)
         if (normalized.isBlank()) {
             return null
         }
-        val task = if (id == null) repository.add(normalized) else repository.edit(id, normalized)
-        return SaveTaskResult(task)
+        val task = if (id == null) {
+            repository.add(title = normalized)
+        } else {
+            repository.edit(
+                id = id,
+                title = normalized,
+            )
+        }
+        return SaveTaskResult(task = task)
     }
 }
 ```
@@ -1527,7 +1543,7 @@ La prueba resuelve dos políticas por nombre, verifica que el almacén se compar
 
 `./gradlew -p site/tutorial/11-inyeccion -Pkore.ios=false :app:test`
 
-Comprueba lo que aprendiste¿Qué registro satisface el parámetro @Named("task-title") de SaveTaskUC?
+Comprueba lo que aprendiste¿Qué registro satisface el parámetro @Named(value = "task-title") de SaveTaskUC?
 La factory taskTitlePolicy registrada con ese nombreEl singleton TaskStoreCualquier TitlePolicy elegida por orden de registro
 
 Inyección
