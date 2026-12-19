@@ -128,6 +128,7 @@ compatible de <code dir="auto">com.google.devtools.ksp</code>, directamente o co
 </tr>
 </tbody>
 </table></div>
+<p>La validación de la firma de <code dir="auto">@KoreTheme</code> es estructural y no depende de <code dir="auto">designCheck</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="capas-y-comprobación-de-módulos">Capas y comprobación de módulos</h2><a class="sl-anchor-link" href="#capas-y-comprobación-de-módulos"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Capas y comprobación de módulos»</span></a></div>
 <p>Kore infiere la feature y la capa de <code dir="auto">:features:&lt;nombre&gt;:domain</code>, <code dir="auto">:features:&lt;nombre&gt;:data</code>,
 <code dir="auto">:features:&lt;nombre&gt;:ui</code> y <code dir="auto">:features:&lt;nombre&gt;:fixture</code>. También reconoce <code dir="auto">:apps:&lt;nombre&gt;</code> como
@@ -182,7 +183,7 @@ por defecto), <code dir="auto">Warn</code> (avisa) y <code dir="auto">Off</code>
 Consulta el <a href="/kore/guias/organizacion/#dependencias-de-proyecto">grafo permitido</a>.
 El plugin pasa <code dir="auto">kore.layer</code> con la capa inferida o declarada y <code dir="auto">kore.design=true</code> cuando
 detecta un módulo <code dir="auto">Design</code>. Usa la ruta convencional <code dir="auto">:core:design</code> o declara
-<code dir="auto">kore { design() }</code> en el proyecto de tu tema. Si la configuración bajo demanda puede
+<code dir="auto">kore { design() }</code> o <code dir="auto">kore { layer(KoreLayer.Design) }</code> en el proyecto de tu tema. Si la configuración bajo demanda puede
 omitir el proyecto con ruta propia, registra su ruta en <code dir="auto">kore.designModules</code> en el
 <code dir="auto">gradle.properties</code> de la raíz. Esa propiedad también declara la capa para el proyecto listado,
 con precedencia para la capa explícita de su script.</p>

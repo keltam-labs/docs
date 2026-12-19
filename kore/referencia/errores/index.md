@@ -104,6 +104,76 @@ Buscar por mensajeGrupoTodosOpciones y descubrimientoDesign systemViewModelsAcci
 
 - Error · Design system
 
+  \[Kore\] @KoreTheme requiere una función @Composable
+
+  **Qué hacer** · Agregar `@Composable` a la función.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-dc44983620fc)
+- Error · Design system
+
+  \[Kore\] @KoreTheme requiere una función de nivel superior
+
+  **Qué hacer** · Declarar la función fuera de clases y objetos.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-efb58a389b09)
+- Error · Design system
+
+  \[Kore\] @KoreTheme requiere una función pública
+
+  **Qué hacer** · Hacer pública la función para que otros módulos puedan llamarla.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-f1146ab7b26a)
+- Error · Design system
+
+  \[Kore\] @KoreTheme no admite receptor
+
+  **Qué hacer** · Quitar el receptor de extensión.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-141119db06fd)
+- Error · Design system
+
+  \[Kore\] @KoreTheme no admite parámetros de tipo
+
+  **Qué hacer** · Quitar los parámetros de tipo del tema.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-4432852b89a1)
+- Error · Design system
+
+  \[Kore\] @KoreTheme no admite parámetros de contexto
+
+  **Qué hacer** · Quitar los parámetros de contexto del tema.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-be7d54fa5faf)
+- Error · Design system
+
+  \[Kore\] @KoreTheme tiene sobrecargas: Kore la llama por su nombre y no puede elegir la anotada. Cámbiale el nombre
+
+  **Qué hacer** · Darle al tema un nombre único en el paquete, aunque las otras funciones no tengan `@KoreTheme`.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-6e1b2851edcf)
+- Error · Design system
+
+  \[Kore\] @KoreTheme requiere content: @Composable () -\> Unit como último parámetro
+
+  **Qué hacer** · Terminar la firma con `content: @Composable () -> Unit`.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-d1c1a0232a34)
+- Error · Design system
+
+  \[Kore\] @KoreTheme requiere valores por defecto antes de content
+
+  **Qué hacer** · Dar un valor por defecto a cada parámetro anterior a `content`.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-a411d4aeb40b)
+- Error · Design system
+
+  \[Kore\] Solo se admite un @KoreTheme por módulo
+
+  **Qué hacer** · Conservar la anotación solo en el tema de la app.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-44e6fb228970)
+- Error · Design system
+
   \[Kore\] `<archivo>`:N La lectura directa de `MaterialTheme.colorScheme` usa el tema de Material. Lee los colores del objeto del tema del design system.
 
   **Qué hacer** · Leer `colors` del tema de marca.

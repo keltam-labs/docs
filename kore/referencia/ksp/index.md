@@ -15,6 +15,8 @@ El plugin `com.keltam.kore` pasa estas opciones. Si configuras KSP a mano, usa `
 | `kore.design` | Activa las reglas del [design system](https://docs.keltam.com/kore/guias/design-system/). | `true` si el build tiene un módulo `Design`. |
 | `kore.designCheck` | Define el nivel de verificación. | `strict` por defecto, `warn` u `off`. |
 
+La validación de la firma de `@KoreTheme` es estructural y no depende de `designCheck`.
+
 `kore.package` es obligatorio para la app. Define el paquete de `KoreStart.kt` y `koreModules`.
 Si el plugin no resuelve un paquete, envía una cadena vacía.
 
