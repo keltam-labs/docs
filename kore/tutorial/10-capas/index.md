@@ -1599,22 +1599,25 @@ Archivos del proyecto`10-capas/`
       - kotlin/
 
         - Main.kt
+        - RefreshScreen.ktse quita
+        - TasksApp.ktse quita
         - TasksData.ktnuevo
         - TasksRoutes.kt
-        - TasksScreen.kt
+        - TasksScreen.ktcambia
         - TasksViewModel.ktcambia
     - test/
 
       - kotlin/
 
         - SnackbarTest.ktcambia
+        - TasksScreenTest.ktse quita
         - TasksTest.ktcambia
   - build.gradle.ktscambia
 - gradle.properties
 - README.mdcambia
 - settings.gradle.ktscambia
 
-Respecto de `09-tests`: 1 nuevo, 6 cambian.
+Respecto de `09-tests`: 1 nuevo, 7 cambian, 3 se quitan.
 
 ## Punto de control
 

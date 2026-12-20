@@ -27,4 +27,4 @@ Consulta los límites de plataformas, generación, persistencia y pruebas.
 
 `runKoreTest` cambia el proveedor global de Kore para el test. Ejecuta en serie los tests del mismo proceso
 que cambien ese proveedor. El código que usa `Dispatchers.Main` directamente requiere su propia
-configuración de test. Consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/).
+configuración de test. Consulta [Pruebas unitarias, de UI y de integración](https://docs.keltam.com/kore/guias/pruebas/).

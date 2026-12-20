@@ -30,5 +30,5 @@ Tu progreso
 | --- | --- |
 | Instalación y primeras acciones | [Plugin de Gradle](https://docs.keltam.com/kore/referencia/plugin/), [Conceptos MVI](https://docs.keltam.com/kore/guias/conceptos/) y [ViewModel y acciones](https://docs.keltam.com/kore/guias/viewmodel/) |
 | Efectos y pantalla | [Navegación](https://docs.keltam.com/kore/guias/navegacion/), [Compose](https://docs.keltam.com/kore/guias/compose/) y [Substates](https://docs.keltam.com/kore/guias/substates/) |
-| Recarga, señales y verificación | [Carga y errores](https://docs.keltam.com/kore/guias/carga-errores/), [Señales entre pantallas](https://docs.keltam.com/kore/guias/senales/) y [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/) |
+| Recarga, señales y verificación | [Carga y errores](https://docs.keltam.com/kore/guias/carga-errores/), [Señales entre pantallas](https://docs.keltam.com/kore/guias/senales/) y [Pruebas unitarias, de UI y de integración](https://docs.keltam.com/kore/guias/pruebas/) |
 | Dominio, red y módulos | [Capas e inyección](https://docs.keltam.com/kore/guias/capas/), [Resultado](https://docs.keltam.com/kore/guias/resultado/), [Coordinación](https://docs.keltam.com/kore/guias/coordinacion/), [Red](https://docs.keltam.com/kore/guias/red/) y [Multimódulo y plugin](https://docs.keltam.com/kore/guias/multimodulo/) |

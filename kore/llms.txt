@@ -26,7 +26,7 @@ Cada página de documentación ofrece un `index.md` junto al HTML, anunciado en 
 - [Substates](https://docs.keltam.com/kore/tutorial/06-substates/): Abre la confirmación, reemplaza la edición y muestra el snackbar.
 - [Carga y errores](https://docs.keltam.com/kore/tutorial/07-carga-errores/): Muestra el indicador global y permite reintentar una carga fallida.
 - [Señales](https://docs.keltam.com/kore/tutorial/08-senales/): Pide una recarga a TasksViewModel desde la pantalla de sincronización.
-- [Pruebas](https://docs.keltam.com/kore/tutorial/09-tests/): Prueba efectos y temporizadores de Kore con tiempo virtual.
+- [Pruebas](https://docs.keltam.com/kore/tutorial/09-tests/): Prueba efectos y temporizadores con tiempo virtual y comprueba la navegación en Compose.
 - [Capas](https://docs.keltam.com/kore/tutorial/10-capas/): Extrae el caso de uso, el repositorio y la fuente de datos.
 - [Inyección](https://docs.keltam.com/kore/tutorial/11-inyeccion/): Comparte el almacenamiento y resuelve la política de títulos con un qualifier.
 - [Red](https://docs.keltam.com/kore/tutorial/12-red/): Carga tareas desde una fuente HTTP y trata el resultado en el ViewModel.
@@ -51,7 +51,7 @@ Cada página de documentación ofrece un `index.md` junto al HTML, anunciado en 
 - [Substates](https://docs.keltam.com/kore/guias/substates/): Abre diálogos y hojas, encola avisos y deriva su visibilidad del estado.
 - [Carga y errores](https://docs.keltam.com/kore/guias/carga-errores/): Muestra el progreso, conserva datos al recargar y distingue fallos operativos de errores sin tratar.
 - [Señales entre pantallas](https://docs.keltam.com/kore/guias/senales/): Publica un aviso con AppSignal y conecta la reacción al ciclo de vida de un ViewModel.
-- [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/): Ejecuta el despacho generado y verifica el estado, los efectos y el trabajo con reloj virtual.
+- [Pruebas unitarias, de UI y de integración](https://docs.keltam.com/kore/guias/pruebas/): Prueba el ViewModel, la pantalla real y el recorrido de los datos con Compose, Robolectric y Ktor.
 - [Resultado](https://docs.keltam.com/kore/guias/resultado/): Modela datos y fallos con Output en el repositorio, el caso de uso y el ViewModel.
 - [Coordinación](https://docs.keltam.com/kore/guias/coordinacion/): Configura las colas que ordenan las llamadas a un repositorio.
 - [Red](https://docs.keltam.com/kore/guias/red/): Configura clientes Ktor, declara fuentes remotas y maneja resultados HTTP.

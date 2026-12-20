@@ -53,11 +53,63 @@ fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
 
 La prueba del escenario de señales también recoge las órdenes del ViewModel.
 `assertNavigated(route = RefreshRoute)` comprueba la apertura y `assertBack()` comprueba la vuelta.
-Consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/#navegaci%C3%B3n).
+Consulta [Pruebas unitarias, de UI y de integración](https://docs.keltam.com/kore/guias/pruebas/#navegaci%C3%B3n).
 
 Este ViewModel guarda las tareas en su estado. En [Capas](https://docs.keltam.com/kore/tutorial/10-capas/) aparece
 la interfaz del repositorio y el test usa Mokkery para controlar sus respuestas. El ViewModel
 y el caso de uso siguen siendo reales.
+
+## Comprueba el destino visible
+
+`TasksScreenTest` monta la app con el registro generado. El botón lleva el tag `tasks.refresh`,
+definido en `TasksTags` junto a la pantalla. Tras el clic, el test espera al destino y comprueba su texto.
+`@AfterTest` cierra Koin.
+
+```kotlin
+@Composable
+fun TasksApp() {
+    KoreNavHost(start = TasksRoute)
+}
+```
+
+```kotlin
+internal object TasksTags {
+    const val REFRESH = "tasks.refresh"
+}
+```
+
+```kotlin
+@KoreScreen(
+    route = RefreshRoute::class,
+    deepLink = KoreScreen.NO_LINK,
+)
+@Composable
+internal fun RefreshScreen() = Stateful<RefreshViewModel> {
+    Column(
+        modifier = Modifier.padding(all = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(space = 12.dp),
+    ) {
+        Button(onClick = { execUiIntent(intent = RefreshIntent.Request) }) {
+            Text(text = "Recargar tareas")
+```
+
+```kotlin
+@Test
+fun `Dadas las tareas cuando se abre la sincronizacion entonces aparece la recarga`() = runComposeUiTest {
+    startKore()
+    setContent {
+        TasksApp()
+    }
+
+    onNodeWithTag(testTag = TasksTags.REFRESH).performClick()
+
+    waitUntilExactlyOneExists(
+        matcher = hasText(text = "Recargar tareas"),
+        timeoutMillis = 5_000,
+    )
+    onNodeWithText(text = "Recargar tareas").assertIsDisplayed()
+}
+```
 
 ## Pruébalo
 
@@ -1517,27 +1569,30 @@ Archivos del proyecto`09-tests/`
       - kotlin/
 
         - Main.kt
+        - RefreshScreen.ktnuevo
+        - TasksApp.ktnuevo
         - TasksRoutes.kt
-        - TasksScreen.kt
+        - TasksScreen.ktcambia
         - TasksViewModel.kt
     - test/
 
       - kotlin/
 
         - SnackbarTest.ktnuevo
+        - TasksScreenTest.ktnuevo
         - TasksTest.ktcambia
   - build.gradle.ktscambia
 - gradle.properties
 - README.mdcambia
 - settings.gradle.ktscambia
 
-Respecto de `08-senales`: 1 nuevo, 4 cambian.
+Respecto de `08-senales`: 4 nuevos, 5 cambian.
 
 ## Punto de control
 
 Punto de control
 
-La prueba comprueba el efecto de foco, el aviso antes del plazo y su cierre justo al vencer.
+La prueba comprueba el efecto de foco, el aviso antes del plazo y su cierre justo al vencer. La prueba de UI abre la sincronización.
 
 `./gradlew -p site/tutorial/09-tests -Pkore.ios=false :app:test`
 
