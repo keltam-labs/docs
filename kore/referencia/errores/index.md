@@ -13,7 +13,7 @@ En `@Single`, `@Factory`, `@HttpClientInstance` y `@Named`, un nombre formado so
 un error de compilación. Para usar el registro sin nombre, omite `name` en el proveedor y `@Named`
 en el parámetro. La cadena vacía (`""`) también indica que no hay calificador.
 
-Buscar por mensajeGrupoTodosEstilo de KotlinOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
+Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
 
 ## Estilo de Kotlin
 
@@ -40,6 +40,18 @@ Buscar por mensajeGrupoTodosEstilo de KotlinOpciones y descubrimientoDesign syst
   **Cuándo sale** · Una vez por build si un módulo solicita E3 con otra versión de Kotlin, incluido el integrado de AGP.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-6cf9421c2027)
+
+## Mocks
+
+- Aviso · Mocks
+
+  \[Kore\] Mokkery desactivado: requiere Kotlin 2.5.x, el proyecto usa \<versión\>.
+
+  **Qué hacer** · Usa Kotlin 2.5.x o desactiva los mocks con `kore { mocks = false }`.
+
+  **Cuándo sale** · Una vez por build si se solicitan mocks con otra versión de Kotlin.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-38f30eb12d37)
 
 ## Opciones y descubrimiento
 

@@ -72,7 +72,8 @@ los targets y la versión de Kore que usa la CLI al generar módulos. Gradle tom
 del plugin de Kore y de las dependencias de <code dir="auto">gradle/libs.versions.toml</code>. La versión de Gradle
 se fija en <code dir="auto">gradle/wrapper/gradle-wrapper.properties</code>.</p>
 <p><code dir="auto">apps/main</code> reúne las features, arranca Kore y aloja el <code dir="auto">NavHost</code>. Cada capa de una feature es
-un proyecto Gradle. <code dir="auto">fixture</code> es opcional y comparte datos y dobles entre tests.</p>
+un proyecto Gradle. El módulo opcional <code dir="auto">fixture</code> comparte builders de modelos entre los tests de <code dir="auto">data</code> y <code dir="auto">ui</code>.
+Los builders de <code dir="auto">Params</code> y <code dir="auto">Result</code> van junto al test del caso de uso en <code dir="auto">commonTest</code> de <code dir="auto">domain</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="cuándo-crear-una-feature">Cuándo crear una feature</h2><a class="sl-anchor-link" href="#cuándo-crear-una-feature"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Cuándo crear una feature»</span></a></div>
 <p>Una feature agrupa una capacidad de la app con sus propias reglas y contratos. Si una pantalla o una
 operación comparte el vocabulario, los datos y las reglas de una feature, organízala en un paquete de
@@ -198,19 +199,19 @@ infracción. El <a href="/kore/referencia/plugin/">plugin</a> permite elegir <co
 <tbody>
 <tr>
 <td>ViewModel</td>
-<td>En <code dir="auto">commonTest</code>, usa <code dir="auto">kore-test</code> para conectar el despacho generado, enviar el intent y comprobar estado o efectos.</td>
+<td>En <code dir="auto">commonTest</code>, usa <code dir="auto">kore-test</code> para conectar el despacho generado, enviar el intent y comprobar estado y efectos. Usa casos de uso reales y verifica las llamadas a los mocks de repositorios.</td>
 </tr>
 <tr>
 <td>Caso de uso</td>
-<td>En <code dir="auto">domain/commonTest</code>, llama a <code dir="auto">invoke</code> con una entrada y comprueba la regla de negocio.</td>
+<td>En <code dir="auto">domain/commonTest</code>, llama a <code dir="auto">invoke</code> con una entrada y comprueba el resultado y las llamadas al repositorio mockeado.</td>
 </tr>
 <tr>
 <td>Mapper</td>
-<td>En <code dir="auto">data/commonTest</code>, transforma un DTO y comprueba el modelo de dominio.</td>
+<td>En <code dir="auto">data/commonTest</code>, sin mocks, transforma un DTO y comprueba el modelo de dominio.</td>
 </tr>
 <tr>
 <td>Repositorio</td>
-<td>En <code dir="auto">data/commonTest</code>, conecta el repositorio real con sus fuentes y comprueba el resultado a través de su contrato de dominio.</td>
+<td>En <code dir="auto">data/commonTest</code>, conecta el repositorio real con mocks de sus fuentes y comprueba el resultado a través de su contrato de dominio.</td>
 </tr>
 <tr>
 <td>API</td>
@@ -226,6 +227,6 @@ infracción. El <a href="/kore/referencia/plugin/">plugin</a> permite elegir <co
 </tr>
 </tbody>
 </table></div>
-<p>Comparte los fakes escritos a mano y los builders en <code dir="auto">fixture</code>. Nombra los tests con backticks,
+<p>En <code dir="auto">fixture</code>, crea funciones con valores por defecto para construir modelos y sobrescribe solo los datos del escenario. Crea los mocks con Mokkery en el test. Nombra los tests con backticks,
 en español, con ASCII y sin guiones bajos, por ejemplo
 <code dir="auto">`Dado un borrador cuando se agrega entonces aparece la nota`</code>.</p></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/kore/guias/conceptos/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Página anterior<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Conceptos MVI</span></span></a><a href="/kore/guias/multimodulo/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Siguiente página<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Multimódulo y plugin</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

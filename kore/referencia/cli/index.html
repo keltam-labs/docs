@@ -120,12 +120,12 @@ Las plantillas ya nombran los argumentos y no requieren migración. Fuera de mac
 <tr>
 <td><code dir="auto">kore new usecase &lt;feature&gt; &lt;Nombre&gt;</code></td>
 <td><code dir="auto">--params</code> y <code dir="auto">--result</code> agregan los tipos correspondientes.</td>
-<td>Caso de uso con sufijo <code dir="auto">UC</code> y test.</td>
+<td>Caso de uso con sufijo <code dir="auto">UC</code>, test y builders de los tipos solicitados en el archivo del test de <code dir="auto">commonTest</code> de <code dir="auto">domain</code>.</td>
 </tr>
 <tr>
 <td><code dir="auto">kore new repository &lt;feature&gt; &lt;Nombre&gt;</code></td>
 <td></td>
-<td>Contrato <code dir="auto">Repository</code> en dominio, <code dir="auto">RepositoryImpl</code> en datos, fake en <code dir="auto">fixture</code> y test.</td>
+<td>Contrato <code dir="auto">Repository</code> en dominio, <code dir="auto">RepositoryImpl</code> en datos, builder de datos en <code dir="auto">fixture</code> y test del repositorio real con un mock del almacén.</td>
 </tr>
 <tr>
 <td><code dir="auto">kore new datasource &lt;feature&gt; &lt;Nombre&gt;</code></td>
@@ -140,7 +140,7 @@ Las plantillas ya nombran los argumentos y no requieren migración. Fuera de mac
 <tr>
 <td><code dir="auto">kore new test &lt;feature&gt; &lt;Clase&gt;</code></td>
 <td></td>
-<td>Test para una clase existente. Para un componente propio con anotación compatible, crea un escenario con <code dir="auto">@Ignore</code> que debes completar y habilitar.</td>
+<td>Reproduce el test del componente generado, incluidos sus mocks de Mokkery. Para un componente propio con anotación compatible, crea un escenario con <code dir="auto">@Ignore</code> que debes completar y habilitar.</td>
 </tr>
 <tr>
 <td><code dir="auto">kore docs</code></td>

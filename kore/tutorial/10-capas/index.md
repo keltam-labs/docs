@@ -93,7 +93,57 @@ cuando recibe la tarea guardada. Al borrar, quita del estado la tarea con el id 
 
 ## Pruébalo
 
-El escenario `editing` se ejecuta con el repositorio fake. En `reload`, un doble que falla una vez prueba la recuperación sin tocar el origen de datos de la app.
+`buildTask` da valores por defecto para que el test solo indique el título de la tarea.
+El test crea un mock de `TasksRepository` con Mokkery. `everySuspend` define cómo responde al cargar y
+agregar. El ViewModel y `SaveTaskUC` son reales. Después de `awaitIdle`, `verifySuspend` comprueba que
+el repositorio recibe el título sin espacios en los extremos. El test comprueba también el estado y el efecto.
+
+```kotlin
+@Test
+fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
+    val repository = mock<TasksRepository>()
+    val added = buildTask(title = "Ordenar la mesa")
+    everySuspend { repository.reload() } returns emptyList()
+    everySuspend { repository.add(title = added.title) } returns added
+    val vm = TasksViewModel(
+        handle = SavedStateHandle(),
+        repository = repository,
+    )
+    vm.bindKoreIntents {
+        dispatchTasksViewModelIntent(
+            viewModel = vm,
+            intent = it,
+        )
+    }
+    val effects = collectUiEffects(handler = vm)
+    try {
+        vm.execUiIntent(intent = TasksIntent.Init)
+        awaitIdle(owner = vm)
+        vm.execUiIntent(intent = TasksIntent.Draft(title = "  Ordenar la mesa  "))
+        vm.execUiIntent(intent = TasksIntent.Add)
+        runCurrent()
+        assertEquals(
+            expected = Notice(message = "Tarea agregada"),
+            actual = vm.getUiSubstate<Notice>(),
+        )
+        awaitIdle(owner = vm)
+        verifySuspend { repository.add(title = added.title) }
+        assertEquals(
+            expected = added,
+            actual = vm.uiState.tasks.last(),
+        )
+        assertEquals(
+            expected = "",
+            actual = vm.uiState.draft,
+        )
+        assertEquals(
+            expected = listOf(element = TasksEffect.FocusDraft),
+            actual = effects,
+        )
+```
+
+El escenario `editing` comprueba las llamadas al agregar, editar y borrar. En `reload`, la primera
+consulta falla y la segunda devuelve las tareas iniciales.
 
 EventoAgregar, editar y borrar tareas · local-initAgregar, editar y borrar tareas · draftAgregar, editar y borrar tareas · addAgregar, editar y borrar tareas · notice-pendingAgregar, editar y borrar tareas · notice-expiresAgregar, editar y borrar tareas · empty-addAgregar, editar y borrar tareas · editAgregar, editar y borrar tareas · replace-editAgregar, editar y borrar tareas · saveAgregar, editar y borrar tareas · ask-deleteAgregar, editar y borrar tareas · deleteCarga, error y reintento · loadingCarga, error y reintento · errorCarga, error y reintento · retryRecargar desde otra pantalla · signal-initRecargar desde otra pantalla · open-refreshRecargar desde otra pantalla · send-refreshRecargar desde otra pantalla · receive-refreshRecargar desde otra pantalla · back-to-tasks
 

@@ -6010,6 +6010,10 @@ La prueba del escenario de señales también recoge las órdenes del ViewModel.
 `assertNavigated(route = RefreshRoute)` comprueba la apertura y `assertBack()` comprueba la vuelta.
 Consulta [Pruebas de ViewModel](https://docs.keltam.com/kore/guias/pruebas/#navegaci%C3%B3n).
 
+Este ViewModel guarda las tareas en su estado. En [Capas](https://docs.keltam.com/kore/tutorial/10-capas/) aparece
+la interfaz del repositorio y el test usa Mokkery para controlar sus respuestas. El ViewModel
+y el caso de uso siguen siendo reales.
+
 ## Pruébalo
 
 Compara `add`, `notice-pending` y `notice-expires`. En los dos últimos eventos el reloj avanza sin enviar otro intent.
@@ -7600,7 +7604,57 @@ cuando recibe la tarea guardada. Al borrar, quita del estado la tarea con el id 
 
 ## Pruébalo
 
-El escenario `editing` se ejecuta con el repositorio fake. En `reload`, un doble que falla una vez prueba la recuperación sin tocar el origen de datos de la app.
+`buildTask` da valores por defecto para que el test solo indique el título de la tarea.
+El test crea un mock de `TasksRepository` con Mokkery. `everySuspend` define cómo responde al cargar y
+agregar. El ViewModel y `SaveTaskUC` son reales. Después de `awaitIdle`, `verifySuspend` comprueba que
+el repositorio recibe el título sin espacios en los extremos. El test comprueba también el estado y el efecto.
+
+```kotlin
+@Test
+fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
+    val repository = mock<TasksRepository>()
+    val added = buildTask(title = "Ordenar la mesa")
+    everySuspend { repository.reload() } returns emptyList()
+    everySuspend { repository.add(title = added.title) } returns added
+    val vm = TasksViewModel(
+        handle = SavedStateHandle(),
+        repository = repository,
+    )
+    vm.bindKoreIntents {
+        dispatchTasksViewModelIntent(
+            viewModel = vm,
+            intent = it,
+        )
+    }
+    val effects = collectUiEffects(handler = vm)
+    try {
+        vm.execUiIntent(intent = TasksIntent.Init)
+        awaitIdle(owner = vm)
+        vm.execUiIntent(intent = TasksIntent.Draft(title = "  Ordenar la mesa  "))
+        vm.execUiIntent(intent = TasksIntent.Add)
+        runCurrent()
+        assertEquals(
+            expected = Notice(message = "Tarea agregada"),
+            actual = vm.getUiSubstate<Notice>(),
+        )
+        awaitIdle(owner = vm)
+        verifySuspend { repository.add(title = added.title) }
+        assertEquals(
+            expected = added,
+            actual = vm.uiState.tasks.last(),
+        )
+        assertEquals(
+            expected = "",
+            actual = vm.uiState.draft,
+        )
+        assertEquals(
+            expected = listOf(element = TasksEffect.FocusDraft),
+            actual = effects,
+        )
+```
+
+El escenario `editing` comprueba las llamadas al agregar, editar y borrar. En `reload`, la primera
+consulta falla y la segunda devuelve las tareas iniciales.
 
 EventoAgregar, editar y borrar tareas · local-initAgregar, editar y borrar tareas · draftAgregar, editar y borrar tareas · addAgregar, editar y borrar tareas · notice-pendingAgregar, editar y borrar tareas · notice-expiresAgregar, editar y borrar tareas · empty-addAgregar, editar y borrar tareas · editAgregar, editar y borrar tareas · replace-editAgregar, editar y borrar tareas · saveAgregar, editar y borrar tareas · ask-deleteAgregar, editar y borrar tareas · deleteCarga, error y reintento · loadingCarga, error y reintento · errorCarga, error y reintento · retryRecargar desde otra pantalla · signal-initRecargar desde otra pantalla · open-refreshRecargar desde otra pantalla · send-refreshRecargar desde otra pantalla · receive-refreshRecargar desde otra pantalla · back-to-tasks
 
@@ -12629,7 +12683,8 @@ del plugin de Kore y de las dependencias de `gradle/libs.versions.toml`. La vers
 se fija en `gradle/wrapper/gradle-wrapper.properties`.
 
 `apps/main` reúne las features, arranca Kore y aloja el `NavHost`. Cada capa de una feature es
-un proyecto Gradle. `fixture` es opcional y comparte datos y dobles entre tests.
+un proyecto Gradle. El módulo opcional `fixture` comparte builders de modelos entre los tests de `data` y `ui`.
+Los builders de `Params` y `Result` van junto al test del caso de uso en `commonTest` de `domain`.
 
 ## Cuándo crear una feature
 
@@ -12688,15 +12743,15 @@ infracción. El [plugin](https://docs.keltam.com/kore/referencia/plugin/) permit
 
 | Prueba | Qué comprueba |
 | --- | --- |
-| ViewModel | En `commonTest`, usa `kore-test` para conectar el despacho generado, enviar el intent y comprobar estado o efectos. |
-| Caso de uso | En `domain/commonTest`, llama a `invoke` con una entrada y comprueba la regla de negocio. |
-| Mapper | En `data/commonTest`, transforma un DTO y comprueba el modelo de dominio. |
-| Repositorio | En `data/commonTest`, conecta el repositorio real con sus fuentes y comprueba el resultado a través de su contrato de dominio. |
+| ViewModel | En `commonTest`, usa `kore-test` para conectar el despacho generado, enviar el intent y comprobar estado y efectos. Usa casos de uso reales y verifica las llamadas a los mocks de repositorios. |
+| Caso de uso | En `domain/commonTest`, llama a `invoke` con una entrada y comprueba el resultado y las llamadas al repositorio mockeado. |
+| Mapper | En `data/commonTest`, sin mocks, transforma un DTO y comprueba el modelo de dominio. |
+| Repositorio | En `data/commonTest`, conecta el repositorio real con mocks de sus fuentes y comprueba el resultado a través de su contrato de dominio. |
 | API | En `data/commonTest`, prueba la implementación generada con `fakeHttpClient` para comprobar método, ruta y decodificación. |
 | DI | Carga los módulos de Koin del escenario y resuelve los contratos, casos de uso o ViewModels que conecta el registro generado. |
 | UI | En `desktopTest`, usa `runComposeUiTest` para comprobar lo que muestra la pantalla y las interacciones. |
 
-Comparte los fakes escritos a mano y los builders en `fixture`. Nombra los tests con backticks,
+En `fixture`, crea funciones con valores por defecto para construir modelos y sobrescribe solo los datos del escenario. Crea los mocks con Mokkery en el test. Nombra los tests con backticks,
 en español, con ASCII y sin guiones bajos, por ejemplo
 `` `Dado un borrador cuando se agrega entonces aparece la nota` ``.
 
@@ -13944,6 +13999,15 @@ Ejecuta el despacho generado y verifica el estado, los efectos y el trabajo con 
 Activa `testing()` en el módulo que contiene el ViewModel. Agrega también `kotlin("test")` o la
 dependencia equivalente de tu catálogo. `kore-test` trae `kotlinx-coroutines-test` como API.
 
+Con Kotlin 2.5.x, Kore aplica Mokkery 3.7.0 a los tests de KMP, JVM y Android. El tipo bajo prueba
+y los casos de uso son reales. Sustituye por mocks los repositorios, fuentes de datos y servicios
+que consumes por interfaz. En un caso de uso comprueba el resultado de `invoke` y las llamadas al
+repositorio. Prueba los mappers como funciones puras.
+
+El módulo `fixture` reúne los builders de modelos que comparten los tests de `data` y `ui`.
+Los builders de `Params` y `Result` de cada caso de uso viven junto a su test en `commonTest` de `domain`.
+Puedes sobrescribir los valores por defecto, como en `buildNote(text = "Regar")`.
+
 ## Probar el mismo dispatch que usa Koin
 
 ```kotlin
@@ -13971,6 +14035,31 @@ El test conecta el despacho generado mediante `bindKoreIntents`. Aplica el opt-i
 `awaitIdle(owner = viewModel)` espera a que terminen los intents en curso, incluido el trabajo estructurado que
 lanzan. Después puedes leer `viewModel.uiState`, sus substates o la lista de efectos. Para observar una
 suscripción o trabajo lanzado por separado en `viewModelScope`, usa `awaitCondition { … }`.
+
+En este ejemplo, `buildNotes()` construye los datos de entrada. El ViewModel recibe el repositorio
+mockeado y el caso de uso real del helper anterior. Verifica la llamada después de esperar al intent.
+
+```kotlin
+@Test
+fun `Dadas dos notas cuando se inicia entonces se muestran ambas`() = runKoreTest {
+    val notes = buildNotes()
+    val repository = mock<NotesRepository>()
+    everySuspend { repository.notes() } returns Output.Success(data = notes)
+    val vm = viewModel(repository = repository)
+
+    vm.execUiIntent(intent = NotesUiIntent.Initialization)
+    awaitIdle(owner = vm)
+
+    assertEquals(
+        expected = successResource(data = notes),
+        actual = vm.uiState.notes,
+    )
+    verifySuspend { repository.notes() }
+}
+```
+
+Usa `mock`, `everySuspend` y `verifySuspend` de `dev.mokkery`, y `returns` de `dev.mokkery.answering`.
+Si el intent emite efectos, inicia `collectUiEffects(handler = vm)` antes de enviarlo y comprueba la lista al terminar.
 
 ## Navegación
 
@@ -14014,7 +14103,7 @@ assertEquals(
 advanceTimeBy(delayTimeMillis = 400)
 assertEquals(
     expected = listOf(
-        element = Note(
+        element = buildNote(
             id = 2,
             text = "Llamar a Ana",
         ),
@@ -14598,6 +14687,7 @@ kore {
 | `app()` | Marca el módulo como app. El plugin también lo infiere con `application` o `com.android.application`. | `kore.app=true` y `kore.start=false` en apps. |
 | `androidHost(sharedPackage = "…")` | Delega el arranque del launcher Android al paquete del módulo KMP. Permite activar el [puente MCP](https://docs.keltam.com/kore/guias/mcp/) únicamente en variantes depurables. | Ninguno. |
 | `formatting = false` | Impide que Kore agregue su formato Kotlin en este módulo. Conserva los formatos propios y la configuración de E3. | Ninguno. |
+| `mocks = false` | Desactiva Mokkery en este módulo. Es independiente de `testing()`. | Ninguno. |
 | `namedArguments = false` | Desactiva E3 en este módulo. Por defecto está activo y requiere Kotlin 2.5.x. | Ninguno. |
 | `design()` | Declara un módulo del [design system](https://docs.keltam.com/kore/guias/design-system/). | `kore.layer=design`. |
 | `designCheck` | Elige `Strict` (predeterminado), `Warn` u `Off` para las reglas del tema. | `kore.designCheck`. |
@@ -14609,6 +14699,20 @@ kore {
 | Ruta del proyecto | Identifica al módulo sin necesidad de configurar la extensión. | `kore.moduleId`, por ejemplo `:samples:desktop:feature:notes`. |
 
 La validación de la firma de `@KoreTheme` es estructural y no depende de `designCheck`.
+
+## Mocks
+
+Kore aplica `dev.mokkery` 3.7.0 por defecto con Kotlin 2.5.x. La regla de Mokkery selecciona los
+source sets cuyo nombre empieza por `test` o contiene `Test`. Incluye `commonTest`, `jvmTest`,
+`desktopTest`, `androidHostTest`, `iosTest` y `test` de JVM. Mokkery agrega su runtime a
+`testImplementation` en JVM y a `commonTest` en KMP. Las compilaciones de producción
+estándar quedan fuera. Consulta la [guía de pruebas](https://docs.keltam.com/kore/guias/pruebas/).
+
+Con otra versión de Kotlin, Kore omite Mokkery y emite un aviso por build, incluso con E3 desactivado.
+Para usar Mokkery en los tests unitarios de una app con Kotlin integrado de AGP 9, declara
+`id("org.jetbrains.kotlin.jvm") version "2.5.0" apply false` en los plugins de la raíz.
+Si usas la versión incompatible que trae AGP, puedes probar el módulo KMP compartido con
+`androidHostTest` y silenciar el aviso en la app con `kore { mocks = false }`.
 
 ## Argumentos nombrados y formato
 
@@ -14708,6 +14812,7 @@ con precedencia para la capa explícita de su script.
 | --- | --- | --- |
 | Runtime o anotaciones según la capa e integraciones opcionales | `implementation` | `commonMainImplementation` |
 | `kore-compiler` | `ksp` | `kspCommonMainMetadata` |
+| Runtime de Mokkery | `testImplementation` | `commonTestImplementation` en la jerarquía estándar |
 | `kore-test` con `testing()` | `testImplementation` | `commonTestImplementation` |
 
 El plugin agrega los artefactos de Kore con su misma versión. En multiplataforma agrega
@@ -14809,7 +14914,7 @@ En `@Single`, `@Factory`, `@HttpClientInstance` y `@Named`, un nombre formado so
 un error de compilación. Para usar el registro sin nombre, omite `name` en el proveedor y `@Named`
 en el parámetro. La cadena vacía (`""`) también indica que no hay calificador.
 
-Buscar por mensajeGrupoTodosEstilo de KotlinOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
+Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
 
 ## Estilo de Kotlin
 
@@ -14836,6 +14941,18 @@ Buscar por mensajeGrupoTodosEstilo de KotlinOpciones y descubrimientoDesign syst
   **Cuándo sale** · Una vez por build si un módulo solicita E3 con otra versión de Kotlin, incluido el integrado de AGP.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-6cf9421c2027)
+
+## Mocks
+
+- Aviso · Mocks
+
+  \[Kore\] Mokkery desactivado: requiere Kotlin 2.5.x, el proyecto usa \<versión\>.
+
+  **Qué hacer** · Usa Kotlin 2.5.x o desactiva los mocks con `kore { mocks = false }`.
+
+  **Cuándo sale** · Una vez por build si se solicitan mocks con otra versión de Kotlin.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-38f30eb12d37)
 
 ## Opciones y descubrimiento
 
@@ -16513,11 +16630,11 @@ kore new screen perfil Detalle --description "Muestra el perfil"
 | `kore new screen <feature> <Nombre>` | `--graph <Grafo>` selecciona el grafo. `--shell <Clave>` agrega `@InShell`. `--description <texto>` genera `@Description` en la clase de la ruta. `--route-args <campo,...>` agrega argumentos obligatorios al patrón predeterminado. `--deep-link <patrón>` elige el patrón completo y genera un argumento obligatorio por cada marcador `{campo}`. | Ruta tipada, pantalla con `@KoreScreen`, contrato MVI, ViewModel y test. |
 | `kore new graph <Nombre>` | `--shell <Clave>` y `--host <Clave>` eligen claves existentes de rutas. | Objeto `KoreGraph` en `navigation/routes`. |
 | `kore new shell <Nombre>` |  | Clave con sufijo `Shell` en rutas y composable `@KoreShell` en `apps/main`. |
-| `kore new usecase <feature> <Nombre>` | `--params` y `--result` agregan los tipos correspondientes. | Caso de uso con sufijo `UC` y test. |
-| `kore new repository <feature> <Nombre>` |  | Contrato `Repository` en dominio, `RepositoryImpl` en datos, fake en `fixture` y test. |
+| `kore new usecase <feature> <Nombre>` | `--params` y `--result` agregan los tipos correspondientes. | Caso de uso con sufijo `UC`, test y builders de los tipos solicitados en el archivo del test de `commonTest` de `domain`. |
+| `kore new repository <feature> <Nombre>` |  | Contrato `Repository` en dominio, `RepositoryImpl` en datos, builder de datos en `fixture` y test del repositorio real con un mock del almacén. |
 | `kore new datasource <feature> <Nombre>` | Exactamente uno de `--local` y `--remote`. | Fuente `LocalDS` o `RemoteDS` y test. |
 | `kore new api <feature> <Nombre>` |  | Interfaz `@RemoteDS`, modelo, DTO, mapper y prueba con `fakeHttpClient`. Configura `networking()`, `testing()` y serialización en datos. |
-| `kore new test <feature> <Clase>` |  | Test para una clase existente. Para un componente propio con anotación compatible, crea un escenario con `@Ignore` que debes completar y habilitar. |
+| `kore new test <feature> <Clase>` |  | Reproduce el test del componente generado, incluidos sus mocks de Mokkery. Para un componente propio con anotación compatible, crea un escenario con `@Ignore` que debes completar y habilitar. |
 | `kore docs` | `--spec`, `--out`, `--observed`, `--check`, `--force`. | Documentación a partir del Kore spec v4. La CLI también lee v2 y v3. |
 | `kore mcp` | `--dir <ruta>` selecciona la raíz del proyecto. | Servidor MCP por stdio para consultar el spec y operar una app depurable con el puente activo. |
 | `kore version` | `--json` permite leer la versión desde un script. | La versión de la CLI. |
@@ -17534,7 +17651,7 @@ Todos usan el grupo Maven `com.keltam.kore`.
 | `kore-test` | Helpers de ViewModel, reloj virtual y `fakeHttpClient`. |
 | `kore-compiler` | Procesador KSP2, para la configuración de procesamiento. |
 | `kore-networking` | Contratos HTTP, clientes Ktor y errores de red tipados. |
-| `kore-gradle-plugin` | Implementación del plugin Gradle `com.keltam.kore`, publicado con su marcador. |
+| `kore-gradle-plugin` | Implementación del plugin Gradle `com.keltam.kore`, con su marcador y Mokkery para tests. |
 | `kore-ktlint-rules` | Reglas de formato de Kore para ktlint y Spotless. |
 | `kore-named-arguments` | Plugin FIR para comprobar y migrar los argumentos nombrados (E3). |
 
@@ -17620,6 +17737,7 @@ desde el repositorio de tu app se requiere el token clásico.
 | Requisito | Versión o plataforma |
 | --- | --- |
 | Kotlin | 2.5 o superior para las bibliotecas. E3 y su migración requieren 2.5.x. Con otra versión se omite E3 y se avisa una vez por build. |
+| Mokkery | 3.7.0 con Kotlin 2.5.x. Tests de KMP, JVM y Android. [Configuración para AGP 9](https://docs.keltam.com/kore/referencia/plugin/#mocks). |
 | Gradle | 9.6.0 o superior para el plugin de Kore. |
 | KSP | KSP2 (2.3.15). |
 | JVM y Android | JDK 17 o superior. |
