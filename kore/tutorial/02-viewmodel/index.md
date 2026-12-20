@@ -1,10 +1,10 @@
-# ViewModel y acciones
+# ViewModel and actions
 
-`TasksState` describe lo que pinta la ventana y `TasksIntent.Init` describe lo que ocurre al montarla.
-`@KoreModel` identifica el ViewModel. `@Action(TasksIntent.Init::class)` asocia el intent con
-`initialize`, que deja una lista con dos tareas en el estado.
+`TasksState` describes what the window displays and `TasksIntent.Init` describes what happens when it mounts.
+`@KoreModel` identifies the ViewModel. `@Action(TasksIntent.Init::class)` binds the intent to
+`initialize`, which puts a list of two tasks in the state.
 
-## Del intent a la acción
+## From intent to action
 
 ```kotlin
 @KoreModel
@@ -35,11 +35,11 @@ class TasksViewModel(
 }
 ```
 
-Al enviar `Init`, Kore llama a `initialize()`.
+When you send `Init`, Kore calls `initialize()`.
 
-## Pruébalo
+## Try it
 
-Compara `tasks` antes y después del despacho de `Init`.
+Compare `tasks` before and after dispatching `Init`.
 
 EventInitialize the screen · init
 
@@ -109,9 +109,9 @@ Substate changes
 
 None.
 
-## Archivos del proyecto
+## Project files
 
-Archivos del proyecto`02-viewmodel/`
+Project files`02-viewmodel/`
 
 - app/
 
@@ -122,32 +122,32 @@ Archivos del proyecto`02-viewmodel/`
       - kotlin/
 
         - Main.kt
-        - TasksViewModel.ktcambia
+        - TasksViewModel.ktchanged
     - test/
 
       - kotlin/
 
-        - TasksTest.ktcambia
-  - build.gradle.ktscambia
+        - TasksTest.ktchanged
+  - build.gradle.ktschanged
 - gradle.properties
-- README.mdcambia
-- settings.gradle.ktscambia
+- README.mdchanged
+- settings.gradle.ktschanged
 
-Respecto de `01-installation`: 0 nuevos, 5 cambian.
+Compared with `01-installation`: 0 new, 5 changed.
 
-## Punto de control
+## Checkpoint
 
-Punto de control
+Checkpoint
 
-La prueba comprueba que el primer intent deja las dos tareas con sus identificadores fijos.
+The test checks that the first intent produces both tasks with their fixed IDs.
 
 `./gradlew -p site/tutorial/02-viewmodel -Pkore.ios=false :app:test`
 
-Comprueba lo que aprendiste¿Qué función ejecuta el despacho para Init?
-initializesetUiState directamentemain
+Check your understandingWhich function runs when you dispatch Init?
+initializesetUiState directlymain
 
-ViewModel y acciones
+ViewModel and actions
 
-0 de 13 completados
+0 of 13 completed
 
-[Paso 3Estado e intentsEdita el borrador y agrega tareas.](https://docs.keltam.com/kore/tutorial/03-estado-intents/)
+[Step 3State and intentsEdit the draft and add tasks.](https://docs.keltam.com/kore/tutorial/03-state-intents/)

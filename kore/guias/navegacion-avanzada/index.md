@@ -274,12 +274,12 @@ history.lastOrNull()?.let { Text(text = it.to.type) }
 En JS y Wasm, `KoreNavHost` conecta el host principal con el historial del navegador.
 Atrás y Adelante recorren sus entradas y los guards vuelven a comprobar las rutas al activarlas.
 Al arrancar, el host principal lee la URL inicial y resuelve el destino como un
-[deep link](https://docs.keltam.com/kore/guias/navegacion-avanzada/#deep-links). Para abrir otra URL con el host montado, usa `KoreNavigation.open(url = url)`.
+[deep link](https://docs.keltam.com/kore/es/guides/advanced-navigation/#deep-links). Para abrir otra URL con el host montado, usa `KoreNavigation.open(url = url)`.
 Si la URL llega antes de montar el host, encola el enlace con `KoreDeepLinks.open(url = url)`. Los fragmentos se ignoran.
 
 ## Deep links
 
-Consulta la [guía de Deep links](https://docs.keltam.com/kore/guias/deep-links/) para recibir URLs en cada plataforma.
+Consulta la [guía de Deep links](https://docs.keltam.com/kore/es/guides/deep-links/) para recibir URLs en cada plataforma.
 
 Declara un patrón en cada `@KoreScreen` de tipo `Screen`. Usa `KoreScreen.NO_LINK` para
 excluir una pantalla. En diálogos y hojas, el patrón es opcional.

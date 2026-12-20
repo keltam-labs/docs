@@ -30,7 +30,7 @@ kore init Notas --package com.ejemplo.notas
 `kore init` usa la versión de la CLI por defecto. `kore version` muestra la versión instalada y `kore --help` muestra la ayuda.
 
 Para compilar el proyecto generado, configura las
-[credenciales de GitHub Packages](https://docs.keltam.com/kore/tutorial/01-instalacion/#credenciales-de-github-packages).
+[credenciales de GitHub Packages](https://docs.keltam.com/kore/es/tutorial/01-installation/#credenciales-de-github-packages).
 Desde la raíz del proyecto, ejecuta `./gradlew spotlessCheck build`, igual que el workflow generado.
 Las plantillas ya nombran los argumentos y no requieren migración. Fuera de macOS, agrega `-Pkore.ios=false` para desactivar iOS.
 
@@ -162,8 +162,8 @@ configuración. Conserva los marcadores de cada bloque. Si un marcador que requi
 o es ambiguo, Kore indica el archivo y detiene el plan antes de escribir. `// kore:test …` identifica
 la plantilla de test de una clase generada.
 
-Consulta los campos de [`kore.json`](https://docs.keltam.com/kore/referencia/kore-json/). Para registrar
-`kore mcp` y activar el puente, sigue la [guía de MCP](https://docs.keltam.com/kore/guias/mcp/).
+Consulta los campos de [`kore.json`](https://docs.keltam.com/kore/es/reference/kore-json/). Para registrar
+`kore mcp` y activar el puente, sigue la [guía de MCP](https://docs.keltam.com/kore/es/guides/mcp/).
 
 ## Para agentes
 

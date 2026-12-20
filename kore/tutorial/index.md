@@ -1,34 +1,34 @@
-# Qué vas a construir
+# What you’ll build
 
-Empezarás con una ventana que carga tareas de ejemplo. Después podrás agregar y editar tareas, dar respuesta a
-errores de carga y separar el proyecto en módulos. En cada paso podrás leer el código y ver qué comprueban sus
-pruebas de estado, intents y efectos. Los 13 pasos incluyen el proyecto que puedes ejecutar por separado.
+Start with a window that loads sample tasks. Then add and edit tasks, handle loading errors and split
+the project into modules. In each step you can read the code and see what the tests check about state,
+intents and effects. Each of the 13 steps includes a project you can run on its own.
 
-## Pasos del tutorial
+## Tutorial steps
 
-Tu progreso
+Your progress
 
-0 de 13 completados
+0 of 13 completed
 
-1. [Instalación](https://docs.keltam.com/kore/tutorial/01-instalacion/)Configura Compose Desktop, KSP y el plugin de Kore.Pendiente
-2. [ViewModel y acciones](https://docs.keltam.com/kore/tutorial/02-viewmodel/)Carga tareas de ejemplo con el primer intent y su acción.Pendiente
-3. [Estado e intents](https://docs.keltam.com/kore/tutorial/03-estado-intents/)Edita el borrador y agrega tareas.Pendiente
-4. [Efectos](https://docs.keltam.com/kore/tutorial/04-efectos/)Devuelve el foco al campo de entrada después de agregar una tarea.Pendiente
-5. [Compose](https://docs.keltam.com/kore/tutorial/05-compose/)Conecta el estado, los gestos y los efectos a la pantalla con Stateful.Pendiente
-6. [Substates](https://docs.keltam.com/kore/tutorial/06-substates/)Confirma con un diálogo, edita en un panel inferior y avisa con un snackbar.Pendiente
-7. [Carga y errores](https://docs.keltam.com/kore/tutorial/07-carga-errores/)Muestra la carga global y permite reintentar una recarga fallida.Pendiente
-8. [Señales](https://docs.keltam.com/kore/tutorial/08-senales/)Pide a otra pantalla que recargue sus datos con AppSignal.Pendiente
-9. [Pruebas](https://docs.keltam.com/kore/tutorial/09-tests/)Comprueba estados, efectos y temporizadores con kore-test.Pendiente
-10. [Capas](https://docs.keltam.com/kore/tutorial/10-capas/)Extrae casos de uso, repositorios y fuentes de datos.Pendiente
-11. [Inyección](https://docs.keltam.com/kore/tutorial/11-inyeccion/)Declara registros con @Single, @Factory y @Named.Pendiente
-12. [Red](https://docs.keltam.com/kore/tutorial/12-red/)Conecta una API y prueba sus respuestas con un motor HTTP simulado.Pendiente
-13. [Multimódulo](https://docs.keltam.com/kore/tutorial/13-multimodulo/)Separa la app, las features y la red, y arranca con startKore().Pendiente
+1. [Installation](https://docs.keltam.com/kore/tutorial/01-installation/)Set up Compose Desktop, KSP and the Kore plugin.Pending
+2. [ViewModel and actions](https://docs.keltam.com/kore/tutorial/02-viewmodel/)Load sample tasks with your first intent and action.Pending
+3. [State and intents](https://docs.keltam.com/kore/tutorial/03-state-intents/)Edit the draft and add tasks.Pending
+4. [Effects](https://docs.keltam.com/kore/tutorial/04-effects/)Return focus to the input field after adding a task.Pending
+5. [Compose](https://docs.keltam.com/kore/tutorial/05-compose/)Connect state, gestures and effects to the screen with Stateful.Pending
+6. [Substates](https://docs.keltam.com/kore/tutorial/06-substates/)Confirm with a dialog, edit in a bottom sheet and show a snackbar.Pending
+7. [Loading and errors](https://docs.keltam.com/kore/tutorial/07-loading-errors/)Show global loading and let users retry a failed reload.Pending
+8. [Signals](https://docs.keltam.com/kore/tutorial/08-signals/)Ask another screen to reload its data with AppSignal.Pending
+9. [Testing](https://docs.keltam.com/kore/tutorial/09-tests/)Check states, effects and timers with kore-test.Pending
+10. [Layers](https://docs.keltam.com/kore/tutorial/10-layers/)Extract use cases, repositories and data sources.Pending
+11. [Dependency injection](https://docs.keltam.com/kore/tutorial/11-injection/)Declare registrations with @Single, @Factory and @Named.Pending
+12. [Networking](https://docs.keltam.com/kore/tutorial/12-networking/)Connect to an API and test responses with a mock HTTP engine.Pending
+13. [Multimodule](https://docs.keltam.com/kore/tutorial/13-multimodule/)Separate the app, features and networking, then call startKore().Pending
 
-## Guías para acompañar los pasos
+## Guides for each step
 
-| Pasos | Guías |
+| Steps | Guides |
 | --- | --- |
-| Instalación y primeras acciones | [Plugin de Gradle](https://docs.keltam.com/kore/referencia/plugin/), [Conceptos MVI](https://docs.keltam.com/kore/guias/conceptos/) y [ViewModel y acciones](https://docs.keltam.com/kore/guias/viewmodel/) |
-| Efectos y pantalla | [Navegación](https://docs.keltam.com/kore/guias/navegacion/), [Compose](https://docs.keltam.com/kore/guias/compose/) y [Substates](https://docs.keltam.com/kore/guias/substates/) |
-| Recarga, señales y verificación | [Carga y errores](https://docs.keltam.com/kore/guias/carga-errores/), [Señales entre pantallas](https://docs.keltam.com/kore/guias/senales/) y [Pruebas unitarias, de UI y de integración](https://docs.keltam.com/kore/guias/pruebas/) |
-| Dominio, red y módulos | [Capas e inyección](https://docs.keltam.com/kore/guias/capas/), [Resultado](https://docs.keltam.com/kore/guias/resultado/), [Coordinación](https://docs.keltam.com/kore/guias/coordinacion/), [Red](https://docs.keltam.com/kore/guias/red/) y [Multimódulo y plugin](https://docs.keltam.com/kore/guias/multimodulo/) |
+| Installation and first actions | [Gradle plugin](https://docs.keltam.com/kore/reference/plugin/), [MVI concepts](https://docs.keltam.com/kore/guides/concepts/) and [ViewModel and actions](https://docs.keltam.com/kore/guides/viewmodel/) |
+| Effects and screen | [Navigation](https://docs.keltam.com/kore/guides/navigation/), [Compose](https://docs.keltam.com/kore/guides/compose/) and [Substates](https://docs.keltam.com/kore/guides/substates/) |
+| Reloading, signals and verification | [Loading and errors](https://docs.keltam.com/kore/guides/loading-errors/), [Signals between screens](https://docs.keltam.com/kore/guides/signals/) and [Unit, UI and integration tests](https://docs.keltam.com/kore/guides/testing/) |
+| Domain, networking and modules | [Layers and dependency injection](https://docs.keltam.com/kore/guides/layers/), [Result](https://docs.keltam.com/kore/guides/result/), [Coordination](https://docs.keltam.com/kore/guides/coordination/), [Networking](https://docs.keltam.com/kore/guides/networking/) and [Multiple modules and the plugin](https://docs.keltam.com/kore/guides/multimodule/) |

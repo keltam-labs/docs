@@ -1,13 +1,13 @@
 # Compose
 
-`Main.kt` se encarga de Koin, la ventana y el tema. La pantalla `TasksApp` concentra ahora la
-conexión con el ViewModel en el paquete `tutorial.tasks`.
+`Main.kt` handles Koin, the window and the theme. The `TasksApp` screen now handles
+the connection to the ViewModel in the `tutorial.tasks` package.
 
-## Conecta el foco
+## Connect the focus handler
 
-`Stateful<TasksViewModel>` toma el ViewModel de Koin. `uiState()` alimenta el texto y la lista,
-`OnInit` envía `Init` una vez por ViewModel, y los gestos envían `Draft` y `Add` con `execUiIntent`.
-`OnUiEffect` recibe `FocusDraft` y usa el `FocusRequester` asociado al campo.
+`Stateful<TasksViewModel>` gets the ViewModel from Koin. `uiState()` supplies the text and list,
+`OnInit` sends `Init` once per ViewModel and gestures send `Draft` and `Add` with `execUiIntent`.
+`OnUiEffect` receives `FocusDraft` and uses the field’s `FocusRequester`.
 
 ```kotlin
 @Composable
@@ -43,11 +43,11 @@ Button(
 }
 ```
 
-La [guía de Compose](https://docs.keltam.com/kore/guias/compose/) reúne los interactores de `Stateful`.
+The [Compose guide](https://docs.keltam.com/kore/guides/compose/) lists the `Stateful` interactors.
 
-## Pruébalo
+## Try it
 
-En `add` puedes ver el contrato que consume la pantalla. Para probar el foco en la ventana, corre `:app:run` como indica el README y agrega una tarea con el botón.
+In `add` you can see the contract the screen uses. To test focus in the window, run `:app:run` as described in the README and use the button to add a task.
 
 EventEnter and add a task · local-initEnter and add a task · draftEnter and add a task · addEnter and add a task · empty-addEnter and add a task · second-draftEnter and add a task · second-add
 
@@ -574,9 +574,9 @@ Substate changes
 
 None.
 
-## Archivos del proyecto
+## Project files
 
-Archivos del proyecto`05-compose/`
+Project files`05-compose/`
 
 - app/
 
@@ -586,34 +586,34 @@ Archivos del proyecto`05-compose/`
 
       - kotlin/
 
-        - Main.ktcambia
-        - TasksScreen.ktnuevo
-        - TasksViewModel.ktcambia
+        - Main.ktchanged
+        - TasksScreen.ktnew
+        - TasksViewModel.ktchanged
     - test/
 
       - kotlin/
 
-        - TasksTest.ktcambia
-  - build.gradle.ktscambia
+        - TasksTest.ktchanged
+  - build.gradle.ktschanged
 - gradle.properties
-- README.mdcambia
-- settings.gradle.ktscambia
+- README.mdchanged
+- settings.gradle.ktschanged
 
-Respecto de `04-effects`: 1 nuevo, 6 cambian.
+Compared with `04-effects`: 1 new, 6 changed.
 
-## Punto de control
+## Checkpoint
 
-Punto de control
+Checkpoint
 
-La prueba JVM comprueba el estado y el efecto que consume Compose. El foco se comprueba en la ventana.
+The JVM test checks the state and effect that Compose uses. Check focus in the window.
 
 `./gradlew -p site/tutorial/05-compose -Pkore.ios=false :app:test`
 
-Comprueba lo que aprendiste¿Qué ejecuta requestFocus?
-OnUiEffect en TasksAppLa acción Add del ViewModelOnInit al cargar la lista
+Check your understandingWhat calls requestFocus?
+OnUiEffect in TasksAppThe Add action in the ViewModelOnInit when loading the list
 
 Compose
 
-0 de 13 completados
+0 of 13 completed
 
-[Paso 6SubstatesConfirma con un diálogo, edita en un panel inferior y avisa con un snackbar.](https://docs.keltam.com/kore/tutorial/06-substates/)
+[Step 6SubstatesConfirm with a dialog, edit in a bottom sheet and show a snackbar.](https://docs.keltam.com/kore/tutorial/06-substates/)

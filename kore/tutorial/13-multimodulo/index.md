@@ -48,43 +48,43 @@ Abre Sincronización y vuelve a Tareas para recorrer la pila. En la línea de ti
 dentro de la feature. El test de `:app` comprueba que el arranque descubre las capas
 y que `Init` llega hasta la API.
 
-EventReload from another screen · send-refreshReload from another screen · receive-refresh
+EventoRecarga desde otra pantalla · send-refreshRecarga desde otra pantalla · receive-refresh
 
-Reload from another screen · `send-refresh`
+Recarga desde otra pantalla · `send-refresh`
 
 UI · `RefreshViewModel`
 
 `Request` → `refresh`
 
-Related event `receive-refresh`
+Evento relacionado `receive-refresh`
 
-New state
+Nuevo estado
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {}
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Reload from another screen · `receive-refresh`
+Recarga desde otra pantalla · `receive-refresh`
 
-Signal · `TasksViewModel` · `onSignal`
+Señal · `TasksViewModel` · `onSignal`
 
 `ReloadFromSignal` → `reloadFromSignal`
 
-Related event `send-refresh`
+Evento relacionado `send-refresh`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -113,7 +113,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -132,15 +132,15 @@ Previous state and changes
 }
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
 ## Archivos del proyecto
 
@@ -224,4 +224,4 @@ Multimódulo
 
 0 de 13 completados
 
-[TutorialVer todos los pasosVuelve al índice para repasar el recorrido.](https://docs.keltam.com/kore/tutorial/)
+[TutorialVer todos los pasosVuelve al índice para repasar el recorrido.](https://docs.keltam.com/kore/es/tutorial/)

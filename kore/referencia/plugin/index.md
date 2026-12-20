@@ -18,11 +18,11 @@ kore {
 | Opción | Efecto | Argumento KSP |
 | --- | --- | --- |
 | `app()` | Marca el módulo como app. El plugin también lo infiere con `application` o `com.android.application`. | `kore.app=true` y `kore.start=false` en apps. |
-| `androidHost(sharedPackage = "…")` | Delega el arranque del launcher Android al paquete del módulo KMP. Permite activar el [puente MCP](https://docs.keltam.com/kore/guias/mcp/) únicamente en variantes depurables. | Ninguno. |
+| `androidHost(sharedPackage = "…")` | Delega el arranque del launcher Android al paquete del módulo KMP. Permite activar el [puente MCP](https://docs.keltam.com/kore/es/guides/mcp/) únicamente en variantes depurables. | Ninguno. |
 | `formatting = false` | Impide que Kore agregue su formato Kotlin en este módulo. Conserva los formatos propios y la configuración de E3. | Ninguno. |
 | `mocks = false` | Desactiva Mokkery en este módulo. Es independiente de `testing()`. | Ninguno. |
 | `namedArguments = false` | Desactiva E3 en este módulo. Por defecto está activo y requiere Kotlin 2.5.x. | Ninguno. |
-| `design()` | Declara un módulo del [design system](https://docs.keltam.com/kore/guias/design-system/). | `kore.layer=design`. |
+| `design()` | Declara un módulo del [design system](https://docs.keltam.com/kore/es/guides/design-system/). | `kore.layer=design`. |
 | `designCheck` | Elige `Strict` (predeterminado), `Warn` u `Off` para las reglas del tema. | `kore.designCheck`. |
 | `compose()` | Agrega `kore-compose` a `implementation` en JVM o a `commonMainImplementation` en multiplataforma. Configura Compose por separado. | Ninguno. |
 | `testing()` | Agrega `kore-test` a las dependencias de test. | Ninguno. |
@@ -43,7 +43,7 @@ Kore aplica `dev.mokkery` 3.7.0 por defecto con Kotlin 2.5.x. La regla de Mokker
 source sets cuyo nombre empieza por `test` o contiene `Test`. Incluye `commonTest`, `jvmTest`,
 `desktopTest`, `androidHostTest`, `iosTest` y `test` de JVM. Mokkery agrega su runtime a
 `testImplementation` en JVM y a `commonTest` en KMP. Las compilaciones de producción
-estándar quedan fuera. Consulta la [guía de pruebas](https://docs.keltam.com/kore/guias/pruebas/).
+estándar quedan fuera. Consulta la [guía de pruebas](https://docs.keltam.com/kore/es/guides/testing/).
 
 Con otra versión de Kotlin, Kore omite Mokkery y emite un aviso por build, incluso con E3 desactivado.
 Para usar Mokkery en los tests unitarios de una app con Kotlin integrado de AGP 9, declara
@@ -129,13 +129,13 @@ Si la ruta no identifica la capa, acompaña `feature()` de `layer()` o `app()`.
 | Todas salvo Navigation | `kore-output` |
 | Todos los módulos que configuran KSP | `kore-sync` |
 | Si la capa `Ui` o `App` está en la ruta o se declara con `layer()`, Kore incluye `kore-compose` |  |
-| para la integración con Compose. Las plantillas de la [CLI](https://docs.keltam.com/kore/referencia/cli/) configuran |  |
+| para la integración con Compose. Las plantillas de la [CLI](https://docs.keltam.com/kore/es/reference/cli/) configuran |  |
 | el plugin de serialización de Kotlin donde lo requieren los intents y las rutas. |  |
 
 Para módulos con capa, `check` ejecuta `koreCheckModules`, que revisa las dependencias de proyecto
 y escribe `build/reports/kore/modules.txt`. `moduleCheck` admite `Strict` (falla ante infracciones,
 por defecto), `Warn` (avisa) y `Off` (omite la validación). Puedes ejecutar la tarea directamente.
-Consulta el [grafo permitido](https://docs.keltam.com/kore/guias/organizacion/#dependencias-de-proyecto).
+Consulta el [grafo permitido](https://docs.keltam.com/kore/es/guides/organization/#dependencias-de-proyecto).
 El plugin pasa `kore.layer` con la capa inferida o declarada y `kore.design=true` cuando
 detecta un módulo `Design`. Usa la ruta convencional `:core:design` o declara
 `kore { design() }` en el proyecto de tu tema. Si la configuración bajo demanda puede
@@ -165,5 +165,5 @@ En Android, el plugin entrega el directorio a AGP como fuente Kotlin generada de
 KSP genera `koreModules` al compilar. Hasta la primera compilación, el IDE puede marcar esa referencia
 dentro de `KoreStart.kt` y aun así resolver las llamadas a `startKore()`.
 
-Consulta los [argumentos del procesador](https://docs.keltam.com/kore/referencia/ksp/) o sigue el ejemplo
-[Multimódulo y plugin](https://docs.keltam.com/kore/guias/multimodulo/).
+Consulta los [argumentos del procesador](https://docs.keltam.com/kore/es/reference/ksp/) o sigue el ejemplo
+[Multimódulo y plugin](https://docs.keltam.com/kore/es/guides/multimodule/).

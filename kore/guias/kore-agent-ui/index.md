@@ -6,7 +6,7 @@ Agrega `kore-agent-ui` a la app. En Android, iOS, Desktop y Web puedes ponerlo e
 `commonMain.dependencies`. En una app Desktop JVM, usa el bloque `dependencies` del módulo.
 Alinea la versión con la del resto de Kore.
 
-Configura el [acceso a GitHub Packages](https://docs.keltam.com/kore/referencia/versiones/#resolver-desde-github-packages).
+Configura el [acceso a GitHub Packages](https://docs.keltam.com/kore/es/reference/versions/#resolver-desde-github-packages).
 
 ```kotlin
 implementation("com.keltam.kore:kore-agent-ui:0.2.0")
@@ -15,7 +15,7 @@ implementation("com.keltam.kore:kore-agent-ui:0.2.0")
 La app aporta un `LlmClient` y el `KoreDriver` de su navegación. Registra el cliente en Koin
 y pásalo en un módulo a `startKore`. El plugin de Kore descubre el módulo del chat y registra
 su ViewModel. Si KSP no tiene el driver en su classpath, añade `kore-driver` como dependencia
-directa de la app. Consulta la [guía del agente](https://docs.keltam.com/kore/guias/agente/) para elegir el cliente y conectar
+directa de la app. Consulta la [guía del agente](https://docs.keltam.com/kore/es/guides/agent/) para elegir el cliente y conectar
 tu backend.
 
 ```kotlin
@@ -109,7 +109,7 @@ un control de la app o sustituir el slot `input` del scaffold e interceptar
 
 Con Whisper, si se intenta escuchar sin permiso, el motor devuelve `SpeechError.PermissionDenied`.
 Los controles integrados muestran el aviso y permiten seguir escribiendo. Consulta la
-[guía de instalación y permisos de voz](https://docs.keltam.com/kore/guias/kore-speech/).
+[guía de instalación y permisos de voz](https://docs.keltam.com/kore/es/guides/kore-speech/).
 
 El dictado añade texto editable al borrador. El modo voz envía la frase al detectar silencio,
 pausa la escucha durante el turno o la aprobación y reanuda si el modo sigue activo.

@@ -10,7 +10,7 @@ propia, el MCP conectado y un build validado. La primera descarga de dependencia
 ## 1. Instala la CLI e inicializa
 
 Necesitas Go 1.26 o posterior y acceso privado configurado en Git. Para compilar, prepara el JDK y el Android SDK.
-Consulta la [CLI](https://docs.keltam.com/kore/referencia/cli/#instalar) y las [credenciales de GitHub Packages](https://docs.keltam.com/kore/referencia/versiones/#resolver-desde-github-packages).
+Consulta la [CLI](https://docs.keltam.com/kore/es/reference/cli/#instalar) y las [credenciales de GitHub Packages](https://docs.keltam.com/kore/es/reference/versions/#resolver-desde-github-packages).
 
 Copia el bloque en tu terminal. En el editor, agrega las dos propiedades indicadas con tus credenciales de
 GitHub Packages. Conserva las demás propiedades del archivo.
@@ -80,7 +80,7 @@ codex mcp add kore -- kore mcp --dir "$PWD"
 
 Abre una sesión nueva en el cliente y comprueba que aparezca `kore_spec`. Tras validar el build, pídele al
 agente que consulte el spec con esa herramienta. Para operar una app en ejecución, sigue la
-[guía de MCP](https://docs.keltam.com/kore/guias/mcp/).
+[guía de MCP](https://docs.keltam.com/kore/es/guides/mcp/).
 
 ## 3. Genera la primera feature propia
 
@@ -127,11 +127,11 @@ Ejecuta el build desde la raíz. Fuera de macOS, agrega `-Pkore.ios=false`.
 ```
 
 Kore emite este diagnóstico de nombres para el caso de uso
-([kore-e7c78b507995](https://docs.keltam.com/kore/referencia/errores/#kore-e7c78b507995)).
+([kore-e7c78b507995](https://docs.keltam.com/kore/es/reference/errors/#kore-e7c78b507995)).
 
 ```text
 [Kore] @UseCase com.ejemplo.notas.features.perfil.domain.Read must be named <Base>UC
 ```
 
 Renombra la clase y el archivo a `ReadUC` y `ReadUC.kt`. Repite el build y comprueba que termina correctamente.
-Sigue con [Conceptos](https://docs.keltam.com/kore/guias/conceptos/) y la [referencia de anotaciones](https://docs.keltam.com/kore/referencia/anotaciones/).
+Sigue con [Conceptos](https://docs.keltam.com/kore/es/guides/concepts/) y la [referencia de anotaciones](https://docs.keltam.com/kore/es/reference/annotations/).

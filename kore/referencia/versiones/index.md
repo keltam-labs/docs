@@ -12,12 +12,12 @@ Todos usan el grupo Maven `com.keltam.kore`.
 | `kore-annotations` | Anotaciones de capa, registro en Koin, navegación y campos del Kore spec. |
 | `kore-compose` | Interactores y componentes para Compose Multiplatform. |
 | `kore-navigation` | Rutas tipadas, destinos generados y hosts sobre Navigation Compose. |
-| `kore-driver` | Consulta pantallas activas, despacha intents y opera la navegación en proceso. Es opcional. [Guía del driver](https://docs.keltam.com/kore/guias/driver/). |
-| `kore-mcp` | Conecta la app depurable con `kore mcp` por WebSocket local. Es opcional. [Guía de MCP](https://docs.keltam.com/kore/guias/mcp/). |
-| `kore-agent` | Integra un agente embebido con permisos por herramienta y cliente de Claude. Es opcional. [Guía del agente](https://docs.keltam.com/kore/guias/agente/). |
-| `kore-agent-ui` | ViewModel y componentes del chat, con confirmaciones, dictado y modo voz. Es opcional. [Guía del chat](https://docs.keltam.com/kore/guias/kore-agent-ui/). |
-| `kore-speech` | Contrato y controladores de voz multiplataforma, con reconocedor integrado en Web JS y Wasm. Incluye `WakeWord`, `WakeWordMatcher`, `WakeWordMatch`, `WakeWordRecognizer`, `WakeWordDetector`, `WakeWordState` y `FakeWakeWordRecognizer`. Usa `KoreSpeech.wakeWordRecognizer()` para consultar la disponibilidad de activación con el módulo base. Los eventos de texto admiten audio opcional del tramo en `SpeechAudio` (PCM mono de 16 bits con signo). Es opcional. [Guía de voz](https://docs.keltam.com/kore/guias/kore-speech/). `WakeWordState.AwaitingCommand` indica que el detector oyó la frase sola y espera la orden. |
-| `kore-speech-whisper` | Reconocimiento local opcional en Android, iOS y Desktop, con `KoreSpeechWhisper.wakeWordRecognizer()` para la activación. Usa `WhisperSpeechRecognizer.wakeWordRecognizer()` cuando la app también dicta y quieres compartir el motor, el modelo y el micrófono. El dictado adjunta el PCM a 16 kHz de los tramos transcritos al resultado final. En activación, el aviso de espera y el resultado final adjuntan el tramo de la frase, con la orden si viene en el mismo tramo. Requiere Android API 26 y JVM 21 en Desktop. [Guía de voz](https://docs.keltam.com/kore/guias/kore-speech/). |
+| `kore-driver` | Consulta pantallas activas, despacha intents y opera la navegación en proceso. Es opcional. [Guía del driver](https://docs.keltam.com/kore/es/guides/driver/). |
+| `kore-mcp` | Conecta la app depurable con `kore mcp` por WebSocket local. Es opcional. [Guía de MCP](https://docs.keltam.com/kore/es/guides/mcp/). |
+| `kore-agent` | Integra un agente embebido con permisos por herramienta y cliente de Claude. Es opcional. [Guía del agente](https://docs.keltam.com/kore/es/guides/agent/). |
+| `kore-agent-ui` | ViewModel y componentes del chat, con confirmaciones, dictado y modo voz. Es opcional. [Guía del chat](https://docs.keltam.com/kore/es/guides/kore-agent-ui/). |
+| `kore-speech` | Contrato y controladores de voz multiplataforma, con reconocedor integrado en Web JS y Wasm. Incluye `WakeWord`, `WakeWordMatcher`, `WakeWordMatch`, `WakeWordRecognizer`, `WakeWordDetector`, `WakeWordState` y `FakeWakeWordRecognizer`. Usa `KoreSpeech.wakeWordRecognizer()` para consultar la disponibilidad de activación con el módulo base. Los eventos de texto admiten audio opcional del tramo en `SpeechAudio` (PCM mono de 16 bits con signo). Es opcional. [Guía de voz](https://docs.keltam.com/kore/es/guides/kore-speech/). `WakeWordState.AwaitingCommand` indica que el detector oyó la frase sola y espera la orden. |
+| `kore-speech-whisper` | Reconocimiento local opcional en Android, iOS y Desktop, con `KoreSpeechWhisper.wakeWordRecognizer()` para la activación. Usa `WhisperSpeechRecognizer.wakeWordRecognizer()` cuando la app también dicta y quieres compartir el motor, el modelo y el micrófono. El dictado adjunta el PCM a 16 kHz de los tramos transcritos al resultado final. En activación, el aviso de espera y el resultado final adjuntan el tramo de la frase, con la orden si viene en el mismo tramo. Requiere Android API 26 y JVM 21 en Desktop. [Guía de voz](https://docs.keltam.com/kore/es/guides/kore-speech/). |
 | `kore-output` | Resultados tipados con `Output<T, E>`. |
 | `kore-sync` | Colas por clave para los repositorios generados. |
 | `kore-test` | Helpers de ViewModel, reloj virtual y `fakeHttpClient` con MockEngine para integración en `commonTest`. Compose UI Test y Robolectric se declaran por target. |
@@ -109,7 +109,7 @@ desde el repositorio de tu app se requiere el token clásico.
 | Requisito | Versión o plataforma |
 | --- | --- |
 | Kotlin | 2.5 o superior para las bibliotecas. E3 y su migración requieren 2.5.x. Con otra versión se omite E3 y se avisa una vez por build. |
-| Mokkery | 3.7.0 con Kotlin 2.5.x. Tests de KMP, JVM y Android. [Configuración para AGP 9](https://docs.keltam.com/kore/referencia/plugin/#mocks). |
+| Mokkery | 3.7.0 con Kotlin 2.5.x. Tests de KMP, JVM y Android. [Configuración para AGP 9](https://docs.keltam.com/kore/es/reference/plugin/#mocks). |
 | Compose UI Test | 1.13.0. Pantallas y raíz de la app en `desktopTest` y pruebas JVM de escritorio. |
 | Robolectric | 4.17. Arranque de la app Android en `androidHostTest`, sobre la JVM. |
 | Gradle | 9.6.0 o superior para el plugin de Kore. |

@@ -40,4 +40,4 @@ class CounterViewModel(savedStateHandle: SavedStateHandle) :
 ```
 
 KSP genera el despacho de `Increment` hacia `increment()` y el registro del ViewModel en Koin.
-Sigue con [ViewModel e intents](https://docs.keltam.com/kore/guias/viewmodel/) para conectarlo a la UI.
+Sigue con [ViewModel e intents](https://docs.keltam.com/kore/es/guides/viewmodel/) para conectarlo a la UI.

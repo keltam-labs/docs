@@ -4,7 +4,7 @@ Integra un asistente que consulta y opera tu app mediante las herramientas de Ko
 
 Agrega el módulo opcional en `commonMain` con la misma versión de Kore que usa la app:
 
-Configura el [acceso a GitHub Packages](https://docs.keltam.com/kore/referencia/versiones/#resolver-desde-github-packages).
+Configura el [acceso a GitHub Packages](https://docs.keltam.com/kore/es/reference/versions/#resolver-desde-github-packages).
 
 ```kotlin
 implementation("com.keltam.kore:kore-agent:0.2.0")
@@ -13,7 +13,7 @@ implementation("com.keltam.kore:kore-agent:0.2.0")
 Crea un `KoreAgent` con el `KoreDriver` del ámbito de navegación de la app.
 El agente ofrece al modelo las herramientas del driver y ejecuta las llamadas en orden.
 La app aporta las instrucciones y los permisos. Para montar una interfaz con los componentes
-de Kore, consulta la [guía del chat](https://docs.keltam.com/kore/guias/kore-agent-ui/).
+de Kore, consulta la [guía del chat](https://docs.keltam.com/kore/es/guides/kore-agent-ui/).
 
 ```kotlin
 import com.keltam.kore.agent.ClaudeClient

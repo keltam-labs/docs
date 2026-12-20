@@ -7,7 +7,7 @@ En este ejemplo, `app` depende de `feature:notes` y `feature:about`. Las dos fea
 Al cargar ambas, Koin recibe la misma instancia del módulo de red.
 
 1. Declara las versiones del plugin y KSP en la configuración Gradle, como en el
-   [instalación del plugin](https://docs.keltam.com/kore/tutorial/01-instalacion/). Aplica `com.keltam.kore` en cada módulo que aporte
+   [instalación del plugin](https://docs.keltam.com/kore/es/tutorial/01-installation/). Aplica `com.keltam.kore` en cada módulo que aporte
    registros y activa las integraciones que use ese módulo.
 2. Configura el plugin y las dependencias de las features en la app.
 

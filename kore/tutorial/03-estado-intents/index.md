@@ -51,15 +51,15 @@ setUiState {
 
 Abre `draft` para ver el texto nuevo con la lista intacta. En `add` aparece la tercera tarea y se vacía el borrador.
 
-EventEnter and add a task · local-initEnter and add a task · draftEnter and add a task · add
+EventoEscribe y agrega una tarea · local-initEscribe y agrega una tarea · draftEscribe y agrega una tarea · add
 
-Enter and add a task · `local-init`
+Escribe y agrega una tarea · `local-init`
 
-Initialization · `TasksViewModel` · `OnInit`
+Inicialización · `TasksViewModel` · `OnInit`
 
 `Init` → `initialize`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -67,13 +67,13 @@ New state
 ""
 ```
 
-`ready`Changed
+`ready`Modificado
 
 ```
 true
 ```
 
-`tasks`Changed
+`tasks`Modificado
 
 ```
 [
@@ -88,7 +88,7 @@ true
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -98,12 +98,12 @@ Previous state and changes
 }
 ```
 
-- Changed · `ready`
+- Modificado · `ready`
 
   ```
   false → true
   ```
-- Changed · `tasks`
+- Modificado · `tasks`
 
   ```
   [] → [
@@ -118,15 +118,15 @@ Previous state and changes
   ]
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Enter and add a task · `draft`
+Escribe y agrega una tarea · `draft`
 
 UI · `TasksViewModel`
 
@@ -138,9 +138,9 @@ UI · `TasksViewModel`
 }
 ```
 
-New state
+Nuevo estado
 
-`draft`Changed
+`draft`Modificado
 
 ```
 "Tidy the desk"
@@ -167,7 +167,7 @@ true
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -186,29 +186,29 @@ Previous state and changes
 }
 ```
 
-- Changed · `draft`
+- Modificado · `draft`
 
   ```
   "" → "Tidy the desk"
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Enter and add a task · `add`
+Escribe y agrega una tarea · `add`
 
 UI · `TasksViewModel`
 
 `Add` → `add`
 
-New state
+Nuevo estado
 
-`draft`Changed
+`draft`Modificado
 
 ```
 ""
@@ -220,7 +220,7 @@ New state
 true
 ```
 
-`tasks`Changed
+`tasks`Modificado
 
 ```
 [
@@ -239,7 +239,7 @@ true
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -258,12 +258,12 @@ Previous state and changes
 }
 ```
 
-- Changed · `draft`
+- Modificado · `draft`
 
   ```
   "Tidy the desk" → ""
   ```
-- Changed · `tasks`
+- Modificado · `tasks`
 
   ```
   [
@@ -291,13 +291,13 @@ Previous state and changes
   ]
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
 ## Archivos del proyecto
 
@@ -340,4 +340,4 @@ Estado e intents
 
 0 de 13 completados
 
-[Paso 4EfectosDevuelve el foco al campo de entrada después de agregar una tarea.](https://docs.keltam.com/kore/tutorial/04-efectos/)
+[Paso 4EfectosDevuelve el foco al campo de entrada después de agregar una tarea.](https://docs.keltam.com/kore/es/tutorial/04-effects/)

@@ -17,8 +17,8 @@ Configuración del proyecto para la CLI de Kore.
 | `mcp.module` | Ruta del módulo de app relativa a la raíz, como `apps/main`. |
 
 `kore init` usa `deepLinks` al generar los puntos de entrada. Si editas el bloque
-después, aplica los cambios a los archivos nativos con la [guía de Deep links](https://docs.keltam.com/kore/guias/deep-links/).
-Consulta [MCP de desarrollo](https://docs.keltam.com/kore/guias/mcp/) para activar el puente.
+después, aplica los cambios a los archivos nativos con la [guía de Deep links](https://docs.keltam.com/kore/es/guides/deep-links/).
+Consulta [MCP de desarrollo](https://docs.keltam.com/kore/es/guides/mcp/) para activar el puente.
 
 `kore init --web --web-base-path /mi-app/` escribe la base en
 `kore.json` y en el HTML de JS y Wasm. Si cambias el campo después, actualiza también

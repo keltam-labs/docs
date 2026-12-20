@@ -70,9 +70,9 @@ negocio se declaran en el dominio de la feature que los mantiene.
 | `ui` | Pantallas Compose, contratos de estado, intent y efecto, ViewModels con `@KoreModel` y acciones con `@Action`. Aquí se registran los destinos de la feature. |
 
 El dominio usa `kore-annotations` y el registro de Koin. Mantén Compose, lifecycle y clientes HTTP
-en las capas que los usan. Consulta las reglas de nombres en la [guía de capas](https://docs.keltam.com/kore/guias/capas/).
+en las capas que los usan. Consulta las reglas de nombres en la [guía de capas](https://docs.keltam.com/kore/es/guides/layers/).
 
-El tema de marca y los componentes comunes viven en [`design`](https://docs.keltam.com/kore/guias/design-system/).
+El tema de marca y los componentes comunes viven en [`design`](https://docs.keltam.com/kore/es/guides/design-system/).
 
 ## Navegación
 
@@ -95,7 +95,7 @@ los registros al `NavHost`.
 
 Reserva las dependencias a `fixture` para los source sets de test. `koreCheckModules` comprueba
 las dependencias al ejecutar `check` e indica el proyecto, la configuración y el destino de cada
-infracción. El [plugin](https://docs.keltam.com/kore/referencia/plugin/) permite elegir `Strict` (falla, por defecto),
+infracción. El [plugin](https://docs.keltam.com/kore/es/reference/plugin/) permite elegir `Strict` (falla, por defecto),
 `Warn` (avisa) u `Off` (omite la validación del módulo).
 
 ## Pruebas por nivel
@@ -111,7 +111,7 @@ infracción. El [plugin](https://docs.keltam.com/kore/referencia/plugin/) permit
 | UI | En `ui/desktopTest`, `<X>ScreenTest` monta la pantalla y el ViewModel reales con `runComposeUiTest`, Koin y repositorios de Mokkery. Usa `<X>Tags` junto a la Screen. |
 | UI de Android | En `apps/main/src/androidHostTest`, Robolectric comprueba la raíz, los recursos y la configuración. |
 
-Consulta los [ejemplos y comandos de los tres niveles](https://docs.keltam.com/kore/guias/pruebas/).
+Consulta los [ejemplos y comandos de los tres niveles](https://docs.keltam.com/kore/es/guides/testing/).
 
 En `fixture`, crea funciones con valores por defecto para construir modelos y sobrescribe solo los datos del escenario. Crea los mocks con Mokkery en el test. Nombra los tests con backticks,
 en español, con ASCII y sin guiones bajos, por ejemplo

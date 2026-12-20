@@ -5,7 +5,7 @@ Captura texto y frases por turno en Android, iOS, Desktop y Web.
 Agrega `kore-speech` a `commonMain.dependencies` o a `dependencies` en una app JVM.
 Usa la misma versión que el resto de Kore.
 
-Configura el [acceso a GitHub Packages](https://docs.keltam.com/kore/referencia/versiones/#resolver-desde-github-packages).
+Configura el [acceso a GitHub Packages](https://docs.keltam.com/kore/es/reference/versions/#resolver-desde-github-packages).
 
 ```kotlin
 implementation("com.keltam.kore:kore-speech:0.2.0")
@@ -93,7 +93,7 @@ reiniciar la pausa. `SpeechAudio.size` indica el número de muestras mono de 16 
 Whisper entrega la última ventana transcrita de hasta 30 segundos.
 
 Para reunir estas acciones con la conversación y las confirmaciones, consulta la
-[guía del chat](https://docs.keltam.com/kore/guias/kore-agent-ui/).
+[guía del chat](https://docs.keltam.com/kore/es/guides/kore-agent-ui/).
 
 ## Palabra de activación
 

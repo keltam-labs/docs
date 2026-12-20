@@ -50,7 +50,7 @@ esta tabla se importan desde `com.keltam.kore.navigation`.
 | `@KoreGuard` | `CLASS` | `SOURCE` | Vincula una clave a una clase concreta que implementa `Guard` y que Koin construye. |
 | `@KoreTransition` | `CLASS` | `SOURCE` | Vincula una clave propia a un objeto que implementa `NavTransition`. |
 
-Consulta [Navegación](https://docs.keltam.com/kore/guias/navegacion/) y [Navegación avanzada](https://docs.keltam.com/kore/guias/navegacion-avanzada/). Para configurar URLs, consulta [Deep links](https://docs.keltam.com/kore/guias/deep-links/).
+Consulta [Navegación](https://docs.keltam.com/kore/es/guides/navigation/) y [Navegación avanzada](https://docs.keltam.com/kore/es/guides/advanced-navigation/). Para configurar URLs, consulta [Deep links](https://docs.keltam.com/kore/es/guides/deep-links/).
 
 ## Campos del Kore spec
 
@@ -64,7 +64,7 @@ Consulta [Navegación](https://docs.keltam.com/kore/guias/navegacion/) y [Navega
 | `@Pattern` | `PROPERTY` | `BINARY` | Busca una coincidencia en un `String` y requiere `@Length(max = …)`. |
 | `@NotBlank` | `PROPERTY` | `BINARY` | Exige al menos un carácter que no sea un espacio. |
 
-Consulta el [Kore spec](https://docs.keltam.com/kore/referencia/kore-spec/) para ver cómo se publican y validan.
+Consulta el [Kore spec](https://docs.keltam.com/kore/es/reference/kore-spec/) para ver cómo se publican y validan.
 
 ## Coordinación
 
@@ -76,7 +76,7 @@ Importa estas anotaciones desde `com.keltam.kore.sync`.
 | `@QueueKey` | `VALUE_PARAMETER` | `BINARY` | Añade el valor del parámetro a la clave de la cola. |
 | `@SharedQueue` | `FUNCTION` | `BINARY` | Comparte la cola con las funciones que usan la misma clase marcadora. |
 
-Consulta [Coordinación](https://docs.keltam.com/kore/guias/coordinacion/).
+Consulta [Coordinación](https://docs.keltam.com/kore/es/guides/coordination/).
 
 ## Red
 
@@ -96,4 +96,4 @@ Importa estas anotaciones desde `com.keltam.kore.networking` y `@RemoteDS` desde
 | `@DtoMapper` | `FUNCTION` | `BINARY` | Marca una extensión de primer nivel que convierte respuestas o cuerpos HTTP. |
 
 `@Path`, `@Query` y `@Header` usan el nombre del parámetro de Kotlin si se omite el nombre.
-Consulta [Red](https://docs.keltam.com/kore/guias/red/) y los [diagnósticos](https://docs.keltam.com/kore/referencia/errores/).
+Consulta [Red](https://docs.keltam.com/kore/es/guides/networking/) y los [diagnósticos](https://docs.keltam.com/kore/es/reference/errors/).

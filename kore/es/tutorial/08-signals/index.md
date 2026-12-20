@@ -1,0 +1,1507 @@
+# Señales
+
+El botón «Reload tasks» envía `RefreshIntent.Request` al ViewModel de Sincronización.
+
+## Abre Sincronización con una ruta
+
+`TasksRoute` y `RefreshRoute` identifican las pantallas. El host parte de Tareas y
+KSP registra los composables anotados con `@KoreScreen`. Cada destino de tipo
+`Screen` declara `deepLink`. Tareas usa el patrón `tasks` y Sincronización se excluye con
+`KoreScreen.NO_LINK`. Consulta la [guía de Deep links](https://docs.keltam.com/kore/es/guides/deep-links/).
+
+```kotlin
+package tutorial.tasks
+
+import com.keltam.kore.Description
+import kotlinx.serialization.Serializable
+
+@Serializable
+@Description(value = "View and edit tasks.")
+data object TasksRoute
+
+@Serializable
+@Description(value = "Request a task reload.")
+data object RefreshRoute
+```
+
+```kotlin
+@Composable
+fun TasksApp() = KoreNavHost(start = TasksRoute)
+```
+
+Para `RefreshScreen`, KSP busca `RefreshViewModel` con `@KoreModel` en el mismo paquete.
+La pantalla llama a `Stateful<RefreshViewModel>` sin recibir parámetros.
+
+```kotlin
+@KoreScreen(
+    route = RefreshRoute::class,
+    deepLink = KoreScreen.NO_LINK,
+)
+@Composable
+internal fun RefreshScreen() = Stateful<RefreshViewModel> {
+    Column(
+        modifier = Modifier.padding(all = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(space = 12.dp),
+    ) {
+        Button(onClick = { execUiIntent(intent = RefreshIntent.Request) }) {
+            Text(text = "Reload tasks")
+        }
+        Button(onClick = { execUiIntent(intent = RefreshIntent.Back) }) {
+            Text(text = "Back to tasks")
+        }
+    }
+}
+```
+
+El botón «Open sync» envía `OpenRefresh`. Su acción declara la ruta en
+`navigatesTo` y usa el `Navigator` que recibe del despacho.
+
+```kotlin
+@Action(
+    TasksIntent.OpenRefresh::class,
+    navigatesTo = [RefreshRoute::class],
+)
+fun openRefresh(nav: Navigator) {
+    nav.navigate(route = RefreshRoute)
+}
+```
+
+En Sincronización, «Back to tasks» envía `RefreshIntent.Back`. La acción llama a
+`nav.back()` y el host vuelve a la entrada de Tareas.
+
+## Envía y recibe la señal
+
+`RefreshViewModel` publica la clave `tutorial.tasks.refresh` con `AppSignal.send`.
+
+```kotlin
+@Action(RefreshIntent.Request::class)
+fun refresh() {
+    AppSignal.send(key = REFRESH)
+}
+```
+
+`TasksViewModel` escucha la misma clave con `onSignal` y despacha `ReloadFromSignal`,
+que llama a la carga del paso anterior.
+
+```kotlin
+@Action(TasksIntent.ReloadFromSignal::class)
+suspend fun reloadFromSignal() = load()
+```
+
+## Pruébalo
+
+Busca `send-refresh` en `RefreshViewModel` y sigue el vínculo a `receive-refresh`, donde `TasksViewModel` despacha `ReloadFromSignal` y aparece «Fold the laundry» en la lista.
+
+EventoAgrega, edita y elimina tareas · local-initAgrega, edita y elimina tareas · draftAgrega, edita y elimina tareas · addAgrega, edita y elimina tareas · notice-expiresAgrega, edita y elimina tareas · empty-addAgrega, edita y elimina tareas · editAgrega, edita y elimina tareas · replace-editAgrega, edita y elimina tareas · saveAgrega, edita y elimina tareas · ask-deleteAgrega, edita y elimina tareas · deleteCarga, error y reintento · loadingCarga, error y reintento · errorCarga, error y reintento · retryRecarga desde otra pantalla · signal-initRecarga desde otra pantalla · open-refreshRecarga desde otra pantalla · send-refreshRecarga desde otra pantalla · receive-refreshRecarga desde otra pantalla · back-to-tasks
+
+Agrega, edita y elimina tareas · `local-init`
+
+Inicialización · `TasksViewModel` · `OnInit`
+
+`Init` → `reload`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`Modificado
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": []
+}
+```
+
+- Modificado · `tasks`
+
+  ```
+  [] → [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    }
+  ]
+  ```
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+Ninguno.
+
+Agrega, edita y elimina tareas · `draft`
+
+UI · `TasksViewModel`
+
+`Draft` → `draft`
+
+```
+{
+  "title": "Tidy the desk"
+}
+```
+
+Nuevo estado
+
+`draft`Modificado
+
+```
+"Tidy the desk"
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    }
+  ]
+}
+```
+
+- Modificado · `draft`
+
+  ```
+  "" → "Tidy the desk"
+  ```
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+Ninguno.
+
+Agrega, edita y elimina tareas · `add`
+
+UI · `TasksViewModel`
+
+`Add` → `add`
+
+Nuevo estado
+
+`draft`Modificado
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`Modificado
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  },
+  {
+    "id": 3,
+    "title": "Tidy the desk"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "Tidy the desk",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    }
+  ]
+}
+```
+
+- Modificado · `draft`
+
+  ```
+  "Tidy the desk" → ""
+  ```
+- Modificado · `tasks`
+
+  ```
+  [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    }
+  ] → [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+  ```
+
+Efectos en orden
+
+1. ```
+   {
+     "type": "FocusDraft"
+   }
+   ```
+
+Cambios de subestado
+
+- `Notice` · Abierto
+
+  ```
+  null → {
+    "message": "Task added"
+  }
+  ```
+
+Agrega, edita y elimina tareas · `notice-expires`
+
+Temporizador · `TasksViewModel` · `enable(3.seconds)`
+
+Evento relacionado `add`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  },
+  {
+    "id": 3,
+    "title": "Tidy the desk"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+}
+```
+
+Sin cambios.
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+- `Notice` · Cerrado
+
+  ```
+  {
+    "message": "Task added"
+  } → null
+  ```
+
+Agrega, edita y elimina tareas · `empty-add`
+
+UI · `TasksViewModel`
+
+`Add` → `add`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  },
+  {
+    "id": 3,
+    "title": "Tidy the desk"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+}
+```
+
+Sin cambios.
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+Ninguno.
+
+Agrega, edita y elimina tareas · `edit`
+
+UI · `TasksViewModel`
+
+`Edit` → `edit`
+
+```
+{
+  "task": {
+    "id": 1,
+    "title": "Buy bread"
+  }
+}
+```
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  },
+  {
+    "id": 3,
+    "title": "Tidy the desk"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+}
+```
+
+Sin cambios.
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+- `EditTask` · Abierto
+
+  ```
+  null → {
+    "id": 1,
+    "title": "Buy bread"
+  }
+  ```
+
+Agrega, edita y elimina tareas · `replace-edit`
+
+UI · `TasksViewModel`
+
+`Edit` → `edit`
+
+```
+{
+  "task": {
+    "id": 2,
+    "title": "Water the plants"
+  }
+}
+```
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  },
+  {
+    "id": 3,
+    "title": "Tidy the desk"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+}
+```
+
+Sin cambios.
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+- `EditTask` · Reemplazado
+
+  ```
+  {
+    "id": 1,
+    "title": "Buy bread"
+  } → {
+    "id": 2,
+    "title": "Water the plants"
+  }
+  ```
+
+Agrega, edita y elimina tareas · `save`
+
+UI · `TasksViewModel`
+
+`Save` → `save`
+
+```
+{
+  "id": 2,
+  "title": "Water the garden"
+}
+```
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`Modificado
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the garden"
+  },
+  {
+    "id": 3,
+    "title": "Tidy the desk"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+}
+```
+
+- Modificado · `tasks`
+
+  ```
+  [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ] → [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the garden"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+  ```
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+- `EditTask` · Cerrado
+
+  ```
+  {
+    "id": 2,
+    "title": "Water the plants"
+  } → null
+  ```
+- `Notice` · Abierto
+
+  ```
+  null → {
+    "message": "Task updated"
+  }
+  ```
+
+Agrega, edita y elimina tareas · `ask-delete`
+
+UI · `TasksViewModel`
+
+`AskDelete` → `askDelete`
+
+```
+{
+  "task": {
+    "id": 1,
+    "title": "Buy bread"
+  }
+}
+```
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the garden"
+  },
+  {
+    "id": 3,
+    "title": "Tidy the desk"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the garden"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+}
+```
+
+Sin cambios.
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+- `ConfirmDelete` · Abierto
+
+  ```
+  null → {
+    "id": 1,
+    "title": "Buy bread"
+  }
+  ```
+
+Agrega, edita y elimina tareas · `delete`
+
+UI · `TasksViewModel`
+
+`Delete` → `delete`
+
+```
+{
+  "id": 1
+}
+```
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`Modificado
+
+```
+[
+  {
+    "id": 2,
+    "title": "Water the garden"
+  },
+  {
+    "id": 3,
+    "title": "Tidy the desk"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the garden"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+}
+```
+
+- Modificado · `tasks`
+
+  ```
+  [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the garden"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ] → [
+    {
+      "id": 2,
+      "title": "Water the garden"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+  ```
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+- `ConfirmDelete` · Cerrado
+
+  ```
+  {
+    "id": 1,
+    "title": "Buy bread"
+  } → null
+  ```
+- `Notice` · Reemplazado
+
+  ```
+  {
+    "message": "Task updated"
+  } → {
+    "message": "Task deleted"
+  }
+  ```
+
+Carga, error y reintento · `loading`
+
+Inicialización · `TasksViewModel` · `OnInit`
+
+`Init` → `reload`
+
+Evento relacionado `error`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`Modificado
+
+```
+true
+```
+
+`tasks`
+
+```
+[]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": []
+}
+```
+
+- Modificado · `loading`
+
+  ```
+  false → true
+  ```
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+Ninguno.
+
+Carga, error y reintento · `error`
+
+UI · `TasksViewModel`
+
+Evento relacionado `loading`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`Modificado
+
+```
+false
+```
+
+`tasks`
+
+```
+[]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": true,
+  "tasks": []
+}
+```
+
+- Modificado · `loading`
+
+  ```
+  true → false
+  ```
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+- `Failure` · Abierto
+
+  ```
+  null → {
+    "message": "Could not complete the request"
+  }
+  ```
+
+Carga, error y reintento · `retry`
+
+UI · `TasksViewModel`
+
+`Reload` → `reload`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`Modificado
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": []
+}
+```
+
+- Modificado · `tasks`
+
+  ```
+  [] → [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    }
+  ]
+  ```
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+- `Failure` · Cerrado
+
+  ```
+  {
+    "message": "Could not complete the request"
+  } → null
+  ```
+
+Recarga desde otra pantalla · `signal-init`
+
+Inicialización · `TasksViewModel` · `OnInit`
+
+`Init` → `reload`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`Modificado
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": []
+}
+```
+
+- Modificado · `tasks`
+
+  ```
+  [] → [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    }
+  ]
+  ```
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+Ninguno.
+
+Recarga desde otra pantalla · `open-refresh`
+
+UI · `TasksViewModel`
+
+`OpenRefresh` → `openRefresh`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    }
+  ]
+}
+```
+
+Sin cambios.
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+Ninguno.
+
+Recarga desde otra pantalla · `send-refresh`
+
+UI · `RefreshViewModel` · `AppSignal.send`
+
+`Request` → `refresh`
+
+Evento relacionado `receive-refresh`
+
+Nuevo estado
+
+Estado anterior y cambios
+
+```
+{}
+```
+
+Sin cambios.
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+Ninguno.
+
+Recarga desde otra pantalla · `receive-refresh`
+
+Señal · `TasksViewModel` · `onSignal`
+
+`ReloadFromSignal` → `reloadFromSignal`
+
+Evento relacionado `send-refresh`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`Modificado
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  },
+  {
+    "id": 3,
+    "title": "Fold the laundry"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    }
+  ]
+}
+```
+
+- Modificado · `tasks`
+
+  ```
+  [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    }
+  ] → [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    },
+    {
+      "id": 3,
+      "title": "Fold the laundry"
+    }
+  ]
+  ```
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+Ninguno.
+
+Recarga desde otra pantalla · `back-to-tasks`
+
+UI · `RefreshViewModel`
+
+`Back` → `back`
+
+Nuevo estado
+
+Estado anterior y cambios
+
+```
+{}
+```
+
+Sin cambios.
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+Ninguno.
+
+## Archivos del proyecto
+
+Archivos del proyecto`08-signals/`
+
+- app/
+
+  - src/
+
+    - main/
+
+      - kotlin/
+
+        - Main.kt
+        - TasksRoutes.ktnuevo
+        - TasksScreen.ktcambia
+        - TasksViewModel.ktcambia
+    - test/
+
+      - kotlin/
+
+        - TasksTest.ktcambia
+  - build.gradle.ktscambia
+- gradle.properties
+- README.mdcambia
+- settings.gradle.ktscambia
+
+Respecto de `07-loading-errors`: 1 nuevo, 6 cambian.
+
+## Punto de control
+
+Punto de control
+
+La prueba comprueba las órdenes de abrir y volver, y observa el despacho de ReloadFromSignal en el receptor.
+
+`./gradlew -p site/tutorial/08-signals -Pkore.ios=false :app:test`
+
+Comprueba lo que aprendiste¿Quién convierte la señal en el intent ReloadFromSignal?
+TasksViewModel en onSignalRefreshViewModel en el botónEl procesador KSP al compilar
+
+Señales
+
+0 de 13 completados
+
+[Paso 9PruebasComprueba estados, efectos y temporizadores con kore-test.](https://docs.keltam.com/kore/es/tutorial/09-tests/)

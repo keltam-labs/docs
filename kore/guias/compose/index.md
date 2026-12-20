@@ -2,7 +2,7 @@
 
 Observa estado, envía intents y prepara una vista previa de la pantalla.
 
-Activa `compose()` en el [plugin de Kore](https://docs.keltam.com/kore/referencia/plugin/) en el módulo de la pantalla. Configura
+Activa `compose()` en el [plugin de Kore](https://docs.keltam.com/kore/es/reference/plugin/) en el módulo de la pantalla. Configura
 también los plugins y dependencias de Compose que use esa pantalla. Inicia Koin con los módulos generados
 antes de entrar en `Stateful<NotesViewModel>`.
 
@@ -83,4 +83,4 @@ La demo llama a `NotesScreen()` tanto en el destino como en la preview. Dentro d
 En la preview de notas puedes editar el borrador y pedir el diálogo de borrado, con los handlers del ejemplo.
 En la preview se omite `OnInit` y `OnUiEffect` no recibe efectos.
 
-Sigue con [Substates](https://docs.keltam.com/kore/guias/substates/).
+Sigue con [Substates](https://docs.keltam.com/kore/es/guides/substates/).

@@ -34,7 +34,7 @@ omite la propiedad `client`. Si usa un cliente con nombre, `client` contiene ese
 
 En una pantalla, `guards` reúne las claves activas en orden. `shell` y `transition` indican
 sobrescrituras cuando corresponden. Un `shell: null` indica que la pantalla omite la Shell del grafo.
-Usa `route.type` e `inputSchema` con la [navegación por texto](https://docs.keltam.com/kore/guias/navegacion-avanzada/#navega-por-texto).
+Usa `route.type` e `inputSchema` con la [navegación por texto](https://docs.keltam.com/kore/es/guides/advanced-navigation/#navega-por-texto).
 
 Dentro de cada `action`, `navigatesTo` lista objetos con `name` y `type` de las rutas declaradas.
 `returnsResult` lista los nombres calificados de los tipos de resultado. `navigates: true` indica

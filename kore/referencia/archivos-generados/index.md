@@ -43,7 +43,7 @@ arranque falla con `allowOverride(override = false)`. Para reemplazar una defini
 
 Koin puede resolver instancias de los casos de uso, repositorios y fuentes de datos registrados como fábricas.
 Para una interfaz `@RemoteDS`, pide la interfaz, por ejemplo `get<NotesRemoteDS>()`. Consulta
-[Capas](https://docs.keltam.com/kore/guias/capas/) y [Red](https://docs.keltam.com/kore/guias/red/).
+[Capas](https://docs.keltam.com/kore/es/guides/layers/) y [Red](https://docs.keltam.com/kore/es/guides/networking/).
 
 ## Registro de destinos
 
@@ -54,4 +54,4 @@ composable y su ViewModel. El registro incluye los enlaces de Shells, transicion
 La app reúne los destinos de sus dependencias transitivas.
 `KoreModules.kt` de la app expone `koreDestinationRegistry`. Con `startKore()`, Koin carga el
 registro que consume `KoreNavHost`. Un host propio también puede usarlo con
-`koreDestinations`. Consulta [Navegación](https://docs.keltam.com/kore/guias/navegacion/).
+`koreDestinations`. Consulta [Navegación](https://docs.keltam.com/kore/es/guides/navigation/).

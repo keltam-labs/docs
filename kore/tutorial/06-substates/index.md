@@ -1,11 +1,11 @@
 # Substates
 
-La confirmación de borrado y el aviso tienen su propio slot de `UiSubstate`.
+The delete confirmation and the notification each have their own `UiSubstate` slot.
 
-## Abre y cierra una confirmación
+## Open and close a confirmation dialog
 
-`AskDelete` abre la confirmación con `enableOrReplace()`. Si el usuario confirma,
-`Delete` quita la tarea, cierra el slot y muestra un aviso que vence en tres segundos.
+`AskDelete` opens the confirmation dialog with `enableOrReplace()`. If the user confirms,
+`Delete` removes the task, closes the slot and shows a notification that expires after three seconds.
 
 ```kotlin
 @Action(TasksIntent.AskDelete::class)
@@ -21,8 +21,8 @@ fun delete(intent: TasksIntent.Delete) {
 }
 ```
 
-`DialogUiSubstate` muestra el diálogo mientras el slot está abierto. «Cancel» lo cierra
-con `dismiss()`. La edición usa el mismo patrón en una hoja.
+`DialogUiSubstate` displays the dialog while the slot is open. “Cancel” closes it
+with `dismiss()`. Editing uses the same pattern in a sheet.
 
 ```kotlin
 DialogUiSubstate<ConfirmDelete> { confirm ->
@@ -40,9 +40,9 @@ DialogUiSubstate<ConfirmDelete> { confirm ->
 }
 ```
 
-## Pruébalo
+## Try it
 
-Compara `ask-delete` y `delete` para ver cómo se abre y se cierra la confirmación. En `add` y `notice-expires` puedes observar el aviso temporizado.
+Compare `ask-delete` and `delete` to see how the confirmation dialog opens and closes. In `add` and `notice-expires` you can see the timed notification.
 
 EventAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · delete
 
@@ -958,9 +958,9 @@ Substate changes
   }
   ```
 
-## Archivos del proyecto
+## Project files
 
-Archivos del proyecto`06-substates/`
+Project files`06-substates/`
 
 - app/
 
@@ -971,33 +971,33 @@ Archivos del proyecto`06-substates/`
       - kotlin/
 
         - Main.kt
-        - TasksScreen.ktcambia
-        - TasksViewModel.ktcambia
+        - TasksScreen.ktchanged
+        - TasksViewModel.ktchanged
     - test/
 
       - kotlin/
 
-        - TasksTest.ktcambia
-  - build.gradle.ktscambia
+        - TasksTest.ktchanged
+  - build.gradle.ktschanged
 - gradle.properties
-- README.mdcambia
-- settings.gradle.ktscambia
+- README.mdchanged
+- settings.gradle.ktschanged
 
-Respecto de `05-compose`: 0 nuevos, 6 cambian.
+Compared with `05-compose`: 0 new, 6 changed.
 
-## Punto de control
+## Checkpoint
 
-Punto de control
+Checkpoint
 
-La prueba verifica apertura, reemplazo y cierre, y comprueba que guardar y borrar modifican la lista.
+The test checks opening, replacement and closing and verifies that saving and deleting change the list.
 
 `./gradlew -p site/tutorial/06-substates -Pkore.ios=false :app:test`
 
-Comprueba lo que aprendiste¿Qué llamada cierra la confirmación después de borrar?
+Check your understandingWhich call closes the confirmation dialog after deletion?
 disableUiSubstate\<ConfirmDelete\>()enableOrReplace()Notice.enable(3.seconds)
 
 Substates
 
-0 de 13 completados
+0 of 13 completed
 
-[Paso 7Carga y erroresMuestra la carga global y permite reintentar una recarga fallida.](https://docs.keltam.com/kore/tutorial/07-carga-errores/)
+[Step 7Loading and errorsShow global loading and let users retry a failed reload.](https://docs.keltam.com/kore/tutorial/07-loading-errors/)

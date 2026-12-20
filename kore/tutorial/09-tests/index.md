@@ -1,11 +1,11 @@
-# Pruebas
+# Tests
 
-Prueba el efecto de foco y el tiempo de vida del snackbar.
+Test the focus effect and the lifetime of the snackbar.
 
-## Controla el reloj
+## Control the clock
 
-`runKoreTest` instala un dispatcher de prueba. El test conecta el despacho generado,
-envía los intents y observa `FocusDraft` y `Notice`.
+`runKoreTest` installs a test dispatcher. The test connects the generated dispatch code,
+sends the intents and observes `FocusDraft` and `Notice`.
 
 ```kotlin
 @Test
@@ -48,22 +48,22 @@ fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
 }
 ```
 
-`advanceTimeBy` mueve el reloj virtual. A los 2 999 ms el aviso sigue abierto.
-`runCurrent()` ejecuta el vencimiento al llegar a los 3 000 ms.
+`advanceTimeBy` moves the virtual clock. At 2,999 ms the notification is still open.
+`runCurrent()` runs the expiration task at 3,000 ms.
 
-La prueba del escenario de señales también recoge las órdenes del ViewModel.
-`assertNavigated(route = RefreshRoute)` comprueba la apertura y `assertBack()` comprueba la vuelta.
-Consulta [Pruebas unitarias, de UI y de integración](https://docs.keltam.com/kore/guias/pruebas/#navegaci%C3%B3n).
+The signal scenario test also collects the ViewModel’s commands.
+`assertNavigated(route = RefreshRoute)` checks that the screen opens and `assertBack()` checks the return.
+See [Unit, UI and integration tests](https://docs.keltam.com/kore/guides/testing/#navigation).
 
-Este ViewModel guarda las tareas en su estado. En [Capas](https://docs.keltam.com/kore/tutorial/10-capas/) aparece
-la interfaz del repositorio y el test usa Mokkery para controlar sus respuestas. El ViewModel
-y el caso de uso siguen siendo reales.
+This ViewModel stores tasks in its state. [Layers](https://docs.keltam.com/kore/tutorial/10-layers/) introduces
+the repository interface and the test uses Mokkery to control its responses. The ViewModel
+and use case remain real.
 
-## Comprueba el destino visible
+## Check the visible destination
 
-`TasksScreenTest` monta la app con el registro generado. El botón lleva el tag `tasks.refresh`,
-definido en `TasksTags` junto a la pantalla. Tras el clic, el test espera al destino y comprueba su texto.
-`@AfterTest` cierra Koin.
+`TasksScreenTest` mounts the app with the generated registry. The button carries the `tasks.refresh` tag,
+defined in `TasksTags` alongside the screen. After the click, the test waits for the destination and checks its text.
+`@AfterTest` closes Koin.
 
 ```kotlin
 @Composable
@@ -111,9 +111,9 @@ fun `openingSyncFromTasksShowsReloadButton`() = runComposeUiTest {
 }
 ```
 
-## Pruébalo
+## Try it
 
-Compara `add`, `notice-pending` y `notice-expires`. En los dos últimos eventos el reloj avanza sin enviar otro intent.
+Compare `add`, `notice-pending` and `notice-expires`. In the last two events the clock advances without sending another intent.
 
 EventAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-pendingAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · deleteLoading, error, and retry · loadingLoading, error, and retry · errorLoading, error, and retry · retryReload from another screen · signal-initReload from another screen · open-refreshReload from another screen · send-refreshReload from another screen · receive-refreshReload from another screen · back-to-tasks
 
@@ -1556,9 +1556,9 @@ Substate changes
 
 None.
 
-## Archivos del proyecto
+## Project files
 
-Archivos del proyecto`09-tests/`
+Project files`09-tests/`
 
 - app/
 
@@ -1569,38 +1569,38 @@ Archivos del proyecto`09-tests/`
       - kotlin/
 
         - Main.kt
-        - RefreshScreen.ktnuevo
-        - TasksApp.ktnuevo
+        - RefreshScreen.ktnew
+        - TasksApp.ktnew
         - TasksRoutes.kt
-        - TasksScreen.ktcambia
+        - TasksScreen.ktchanged
         - TasksViewModel.kt
     - test/
 
       - kotlin/
 
-        - SnackbarTest.ktnuevo
-        - TasksScreenTest.ktnuevo
-        - TasksTest.ktcambia
-  - build.gradle.ktscambia
+        - SnackbarTest.ktnew
+        - TasksScreenTest.ktnew
+        - TasksTest.ktchanged
+  - build.gradle.ktschanged
 - gradle.properties
-- README.mdcambia
-- settings.gradle.ktscambia
+- README.mdchanged
+- settings.gradle.ktschanged
 
-Respecto de `08-signals`: 4 nuevos, 5 cambian.
+Compared with `08-signals`: 4 new, 5 changed.
 
-## Punto de control
+## Checkpoint
 
-Punto de control
+Checkpoint
 
-La prueba comprueba el efecto de foco, el aviso antes del plazo y su cierre justo al vencer. La prueba de UI abre la sincronización.
+The test checks the focus effect, the notification before the deadline and its dismissal at expiration. The UI test opens Sync.
 
 `./gradlew -p site/tutorial/09-tests -Pkore.ios=false :app:test`
 
-Comprueba lo que aprendiste¿Qué ejecuta las tareas programadas para el instante exacto al que acabas de avanzar?
+Check your understandingWhat runs tasks scheduled for the exact instant you just advanced to?
 runCurrent()collectUiEffects()bindKoreIntents()
 
-Pruebas
+Testing
 
-0 de 13 completados
+0 of 13 completed
 
-[Paso 10CapasExtrae casos de uso, repositorios y fuentes de datos.](https://docs.keltam.com/kore/tutorial/10-capas/)
+[Step 10LayersExtract use cases, repositories and data sources.](https://docs.keltam.com/kore/tutorial/10-layers/)

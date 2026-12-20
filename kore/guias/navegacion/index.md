@@ -135,5 +135,5 @@ Si también comparten una operación, declara su interfaz en un módulo de `core
 implementa la operación registra la implementación en Koin y la consumidora inyecta la interfaz.
 El módulo de rutas contiene los tipos que identifican destinos, grafos y claves de navegación.
 
-Continúa con [Navegación avanzada](https://docs.keltam.com/kore/guias/navegacion-avanzada/) o practica con el
-[paso de Sincronización](https://docs.keltam.com/kore/tutorial/08-senales/).
+Continúa con [Navegación avanzada](https://docs.keltam.com/kore/es/guides/advanced-navigation/) o practica con el
+[paso de Sincronización](https://docs.keltam.com/kore/es/tutorial/08-signals/).

@@ -78,4 +78,4 @@ Punto de control
 Abre «Delete» en una nota y cancela. La nota sigue en la lista. Confirma el borrado en el siguiente intento
 y comprueba que el diálogo se cierra y la nota desaparece.
 
-Continúa con [Carga y errores](https://docs.keltam.com/kore/guias/carga-errores/).
+Continúa con [Carga y errores](https://docs.keltam.com/kore/es/guides/loading-errors/).

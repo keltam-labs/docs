@@ -60,4 +60,4 @@ suspend fun add(intent: NotesIntent.Add) {
 }
 ```
 
-Consulta [Red](https://docs.keltam.com/kore/guias/red/) para los fallos que devuelve una fuente HTTP.
+Consulta [Red](https://docs.keltam.com/kore/es/guides/networking/) para los fallos que devuelve una fuente HTTP.

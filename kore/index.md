@@ -1,17 +1,17 @@
-Kore 0.2.0 · Kotlin y Compose Multiplatform
+Kore 0.2.0 · Kotlin and Compose Multiplatform
 
-# Arquitectura MVI verificada al compilar, para desarrollar con agentes
+# Compile-time MVI checks for development with agents
 
-KSP genera el despacho de intents, los registros de Koin, las implementaciones de RemoteDS y las colas durante el build, fuera del control de versiones. El plugin y el procesador validan capas, nombres y contratos al compilar. La CLI crea la estructura y `kore mcp` le permite al agente consultarla.
+KSP generates intent dispatch, Koin registrations, RemoteDS implementations and queues at build time. The generated code stays out of version control. The plugin and processor check layers, names and contracts at compile time. The CLI creates the project structure. Agents use `kore mcp` to inspect it.
 
-[Inicio rápido](https://docs.keltam.com/kore/inicio-rapido/) · [Conectar el MCP](https://docs.keltam.com/kore/inicio-rapido/#2-conecta-kore-mcp)
+[Quickstart](https://docs.keltam.com/kore/quickstart/) · [Connect MCP](https://docs.keltam.com/kore/quickstart/#2-connect-kore-mcp)
 
-Validación
+Validation
 
-## Una regla escrita también tiene que pasar el build
+## Enforce written rules in the build
 
-Un `AGENTS.md` orienta al agente, pero su contenido puede perderse entre cambios y sesiones. Kore comprueba la regla
-en cada compilación. Por ejemplo, una clase con `@UseCase` debe llevar el sufijo `UC`.
+An `AGENTS.md` file guides the agent, but its instructions can get lost across changes and sessions.
+Kore checks the rule on every build. For example, a class with `@UseCase` must have the suffix `UC`.
 
 ```kotlin
 package app.products
@@ -28,50 +28,50 @@ class Read {
 [Kore] @UseCase app.products.Read must be named <Base>UC
 ```
 
-Renombra la clase a `ReadUC`. Consulta la [regla kore-e7c78b507995](https://docs.keltam.com/kore/referencia/errores/#kore-e7c78b507995).
+Rename the class to `ReadUC`. See [rule kore-e7c78b507995](https://docs.keltam.com/kore/reference/errors/#kore-e7c78b507995).
 
-Pilares
+Core features
 
-## Qué hace Kore en el proyecto
+## What Kore does in your project
 
-Generación con KSP
+Code generation with KSP
 
-Declara intents, acciones y contratos. El código repetitivo se genera durante el build y el IDE lo resuelve.
+Declare intents, actions and contracts. The build generates the boilerplate and the IDE resolves it.
 
-Reglas de compilación
+Compile-time rules
 
-El plugin y KSP comprueban nombres, límites de capas y contratos antes de ejecutar la app.
+The plugin and KSP check names, layer boundaries and contracts before you run the app.
 
-CLI y MCP
+CLI and MCP
 
-La CLI escribe los módulos en sus carpetas. Con el MCP, el agente consulta el spec y el índice del proyecto.
+The CLI writes modules to their directories. The agent uses MCP to query the spec and project index.
 
-Flujo
+Workflow
 
-## Del pedido al build
+## From request to build
 
-1. **Persona**
+1. **User**
 
-   Pide una feature de perfil.
-2. **Agente**
+   Requests a profile feature.
+2. **Agent**
 
-   Consulta el proyecto con el MCP o usa la CLI directamente.
+   Queries the project with MCP or uses the CLI directly.
 3. **CLI**
 
-   `kore new feature perfil` crea los módulos y los registra.
-4. **Compilador**
+   `kore new feature perfil` creates and registers the modules.
+4. **Compiler**
 
-   Gradle y KSP comprueban la estructura y los contratos.
+   Gradle and KSP check the structure and contracts.
 
-[Cómo se ve un ViewModel mínimo](https://docs.keltam.com/kore/muestra/)
+[What a minimal ViewModel looks like](https://docs.keltam.com/kore/sample/)
 
-Empezar
+Get started
 
-## Crea un proyecto y compila tu primera feature
+## Create a project and build your first feature
 
-Configura primero el acceso privado. El inicio rápido incluye las credenciales y la conexión al MCP.
+Set up private access first. The quickstart covers credentials and the MCP connection.
 
-[Ir al inicio rápido](https://docs.keltam.com/kore/inicio-rapido/)
+[Go to the quickstart](https://docs.keltam.com/kore/quickstart/)
 
 ```sh
 go install github.com/keltam-labs/kore/cli/cmd/kore@v0.2.0

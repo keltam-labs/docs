@@ -21,7 +21,7 @@ ksp {
 | `kore.package` | Paquete de entrada de la app. | `packageName`, `namespace` de Android o `group`, en ese orden. |
 | `kore.exclude` | Lista de ids separados por comas. Se aplica al descubrimiento de una feature o app. | Los ids de `exclude(…)` o una cadena vacía. |
 | `kore.layer` | Identifica la capa de las fuentes. | Nombre de la capa en minúsculas. |
-| `kore.design` | Activa las reglas del [design system](https://docs.keltam.com/kore/guias/design-system/). | `true` si el build tiene un módulo `Design`. |
+| `kore.design` | Activa las reglas del [design system](https://docs.keltam.com/kore/es/guides/design-system/). | `true` si el build tiene un módulo `Design`. |
 | `kore.designCheck` | Define el nivel de verificación. | `strict` por defecto, `warn` u `off`. |
 
 La validación de la firma de `@KoreTheme` es estructural y no depende de `designCheck`.
@@ -54,6 +54,6 @@ dependencies {
 
 Agrega también `kore` a `implementation` en JVM o a las dependencias de `commonMain` en
 multiplataforma. En multiplataforma, agrega las fuentes generadas a `commonMain` y conecta
-las tareas, tal como hace el [plugin](https://docs.keltam.com/kore/referencia/plugin/).
+las tareas, tal como hace el [plugin](https://docs.keltam.com/kore/es/reference/plugin/).
 
-Consulta [Archivos generados](https://docs.keltam.com/kore/referencia/archivos-generados/) y [Errores del procesador](https://docs.keltam.com/kore/referencia/errores/).
+Consulta [Archivos generados](https://docs.keltam.com/kore/es/reference/generated-files/) y [Errores del procesador](https://docs.keltam.com/kore/es/reference/errors/).

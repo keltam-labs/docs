@@ -63,15 +63,15 @@ class SaveTaskUC(
 
 Revisa `draft` y `add` para ver cómo se conserva el contrato al separar las dependencias. La prueba de inyección verifica además la normalización del título y la recarga de la lista desde el almacén compartido.
 
-EventAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-pendingAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · deleteLoading, error, and retry · loadingLoading, error, and retry · errorLoading, error, and retry · retryReload from another screen · signal-initReload from another screen · open-refreshReload from another screen · send-refreshReload from another screen · receive-refreshReload from another screen · back-to-tasks
+EventoAgrega, edita y elimina tareas · local-initAgrega, edita y elimina tareas · draftAgrega, edita y elimina tareas · addAgrega, edita y elimina tareas · notice-pendingAgrega, edita y elimina tareas · notice-expiresAgrega, edita y elimina tareas · empty-addAgrega, edita y elimina tareas · editAgrega, edita y elimina tareas · replace-editAgrega, edita y elimina tareas · saveAgrega, edita y elimina tareas · ask-deleteAgrega, edita y elimina tareas · deleteCarga, error y reintento · loadingCarga, error y reintento · errorCarga, error y reintento · retryRecarga desde otra pantalla · signal-initRecarga desde otra pantalla · open-refreshRecarga desde otra pantalla · send-refreshRecarga desde otra pantalla · receive-refreshRecarga desde otra pantalla · back-to-tasks
 
-Add, edit, and delete tasks · `local-init`
+Agrega, edita y elimina tareas · `local-init`
 
-Initialization · `TasksViewModel` · `OnInit`
+Inicialización · `TasksViewModel` · `OnInit`
 
 `Init` → `reload`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -85,7 +85,7 @@ New state
 false
 ```
 
-`tasks`Changed
+`tasks`Modificado
 
 ```
 [
@@ -100,7 +100,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -110,7 +110,7 @@ Previous state and changes
 }
 ```
 
-- Changed · `tasks`
+- Modificado · `tasks`
 
   ```
   [] → [
@@ -125,15 +125,15 @@ Previous state and changes
   ]
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Add, edit, and delete tasks · `draft`
+Agrega, edita y elimina tareas · `draft`
 
 UI · `TasksViewModel`
 
@@ -145,9 +145,9 @@ UI · `TasksViewModel`
 }
 ```
 
-New state
+Nuevo estado
 
-`draft`Changed
+`draft`Modificado
 
 ```
 "Tidy the desk"
@@ -174,7 +174,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -193,29 +193,29 @@ Previous state and changes
 }
 ```
 
-- Changed · `draft`
+- Modificado · `draft`
 
   ```
   "" → "Tidy the desk"
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Add, edit, and delete tasks · `add`
+Agrega, edita y elimina tareas · `add`
 
 UI · `TasksViewModel`
 
 `Add` → `add`
 
-New state
+Nuevo estado
 
-`draft`Changed
+`draft`Modificado
 
 ```
 ""
@@ -227,7 +227,7 @@ New state
 false
 ```
 
-`tasks`Changed
+`tasks`Modificado
 
 ```
 [
@@ -246,7 +246,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -265,12 +265,12 @@ Previous state and changes
 }
 ```
 
-- Changed · `draft`
+- Modificado · `draft`
 
   ```
   "Tidy the desk" → ""
   ```
-- Changed · `tasks`
+- Modificado · `tasks`
 
   ```
   [
@@ -298,7 +298,7 @@ Previous state and changes
   ]
   ```
 
-Effects in order
+Efectos en orden
 
 1. ```
    {
@@ -306,9 +306,9 @@ Effects in order
    }
    ```
 
-Substate changes
+Cambios de subestado
 
-- `Notice` · Opened
+- `Notice` · Abierto
 
   ```
   null → {
@@ -316,85 +316,13 @@ Substate changes
   }
   ```
 
-Add, edit, and delete tasks · `notice-pending`
+Agrega, edita y elimina tareas · `notice-pending`
 
-Timer · `TasksViewModel`
+Temporizador · `TasksViewModel`
 
-Related event `notice-expires`
+Evento relacionado `notice-expires`
 
-New state
-
-`draft`
-
-```
-""
-```
-
-`loading`
-
-```
-false
-```
-
-`tasks`
-
-```
-[
-  {
-    "id": 1,
-    "title": "Buy bread"
-  },
-  {
-    "id": 2,
-    "title": "Water the plants"
-  },
-  {
-    "id": 3,
-    "title": "Tidy the desk"
-  }
-]
-```
-
-Previous state and changes
-
-```
-{
-  "draft": "",
-  "loading": false,
-  "tasks": [
-    {
-      "id": 1,
-      "title": "Buy bread"
-    },
-    {
-      "id": 2,
-      "title": "Water the plants"
-    },
-    {
-      "id": 3,
-      "title": "Tidy the desk"
-    }
-  ]
-}
-```
-
-No changes.
-
-Effects in order
-
-None.
-
-Substate changes
-
-None.
-
-Add, edit, and delete tasks · `notice-expires`
-
-Timer · `TasksViewModel` · `enable(3.seconds)`
-
-Related event `add`
-
-New state
+Nuevo estado
 
 `draft`
 
@@ -427,7 +355,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -450,15 +378,87 @@ Previous state and changes
 }
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-- `Notice` · Closed
+Ninguno.
+
+Agrega, edita y elimina tareas · `notice-expires`
+
+Temporizador · `TasksViewModel` · `enable(3.seconds)`
+
+Evento relacionado `add`
+
+Nuevo estado
+
+`draft`
+
+```
+""
+```
+
+`loading`
+
+```
+false
+```
+
+`tasks`
+
+```
+[
+  {
+    "id": 1,
+    "title": "Buy bread"
+  },
+  {
+    "id": 2,
+    "title": "Water the plants"
+  },
+  {
+    "id": 3,
+    "title": "Tidy the desk"
+  }
+]
+```
+
+Estado anterior y cambios
+
+```
+{
+  "draft": "",
+  "loading": false,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Buy bread"
+    },
+    {
+      "id": 2,
+      "title": "Water the plants"
+    },
+    {
+      "id": 3,
+      "title": "Tidy the desk"
+    }
+  ]
+}
+```
+
+Sin cambios.
+
+Efectos en orden
+
+Ninguno.
+
+Cambios de subestado
+
+- `Notice` · Cerrado
 
   ```
   {
@@ -466,13 +466,13 @@ Substate changes
   } → null
   ```
 
-Add, edit, and delete tasks · `empty-add`
+Agrega, edita y elimina tareas · `empty-add`
 
 UI · `TasksViewModel`
 
 `Add` → `add`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -505,7 +505,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -528,17 +528,17 @@ Previous state and changes
 }
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Add, edit, and delete tasks · `edit`
+Agrega, edita y elimina tareas · `edit`
 
 UI · `TasksViewModel`
 
@@ -553,7 +553,7 @@ UI · `TasksViewModel`
 }
 ```
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -586,7 +586,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -609,15 +609,15 @@ Previous state and changes
 }
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-- `EditTask` · Opened
+- `EditTask` · Abierto
 
   ```
   null → {
@@ -626,7 +626,7 @@ Substate changes
   }
   ```
 
-Add, edit, and delete tasks · `replace-edit`
+Agrega, edita y elimina tareas · `replace-edit`
 
 UI · `TasksViewModel`
 
@@ -641,7 +641,7 @@ UI · `TasksViewModel`
 }
 ```
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -674,7 +674,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -697,15 +697,15 @@ Previous state and changes
 }
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-- `EditTask` · Replaced
+- `EditTask` · Reemplazado
 
   ```
   {
@@ -717,7 +717,7 @@ Substate changes
   }
   ```
 
-Add, edit, and delete tasks · `save`
+Agrega, edita y elimina tareas · `save`
 
 UI · `TasksViewModel`
 
@@ -730,7 +730,7 @@ UI · `TasksViewModel`
 }
 ```
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -744,7 +744,7 @@ New state
 false
 ```
 
-`tasks`Changed
+`tasks`Modificado
 
 ```
 [
@@ -763,7 +763,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -786,7 +786,7 @@ Previous state and changes
 }
 ```
 
-- Changed · `tasks`
+- Modificado · `tasks`
 
   ```
   [
@@ -818,13 +818,13 @@ Previous state and changes
   ]
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-- `EditTask` · Closed
+- `EditTask` · Cerrado
 
   ```
   {
@@ -832,7 +832,7 @@ Substate changes
     "title": "Water the plants"
   } → null
   ```
-- `Notice` · Opened
+- `Notice` · Abierto
 
   ```
   null → {
@@ -840,7 +840,7 @@ Substate changes
   }
   ```
 
-Add, edit, and delete tasks · `ask-delete`
+Agrega, edita y elimina tareas · `ask-delete`
 
 UI · `TasksViewModel`
 
@@ -855,7 +855,7 @@ UI · `TasksViewModel`
 }
 ```
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -888,7 +888,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -911,15 +911,15 @@ Previous state and changes
 }
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-- `ConfirmDelete` · Opened
+- `ConfirmDelete` · Abierto
 
   ```
   null → {
@@ -928,7 +928,7 @@ Substate changes
   }
   ```
 
-Add, edit, and delete tasks · `delete`
+Agrega, edita y elimina tareas · `delete`
 
 UI · `TasksViewModel`
 
@@ -940,7 +940,7 @@ UI · `TasksViewModel`
 }
 ```
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -954,7 +954,7 @@ New state
 false
 ```
 
-`tasks`Changed
+`tasks`Modificado
 
 ```
 [
@@ -969,7 +969,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -992,7 +992,7 @@ Previous state and changes
 }
 ```
 
-- Changed · `tasks`
+- Modificado · `tasks`
 
   ```
   [
@@ -1020,13 +1020,13 @@ Previous state and changes
   ]
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-- `ConfirmDelete` · Closed
+- `ConfirmDelete` · Cerrado
 
   ```
   {
@@ -1034,7 +1034,7 @@ Substate changes
     "title": "Buy bread"
   } → null
   ```
-- `Notice` · Replaced
+- `Notice` · Reemplazado
 
   ```
   {
@@ -1044,15 +1044,15 @@ Substate changes
   }
   ```
 
-Loading, error, and retry · `loading`
+Carga, error y reintento · `loading`
 
-Initialization · `TasksViewModel` · `OnInit`
+Inicialización · `TasksViewModel` · `OnInit`
 
 `Init` → `reload`
 
-Related event `error`
+Evento relacionado `error`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -1060,7 +1060,7 @@ New state
 ""
 ```
 
-`loading`Changed
+`loading`Modificado
 
 ```
 true
@@ -1072,7 +1072,7 @@ true
 []
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -1082,27 +1082,27 @@ Previous state and changes
 }
 ```
 
-- Changed · `loading`
+- Modificado · `loading`
 
   ```
   false → true
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Loading, error, and retry · `error`
+Carga, error y reintento · `error`
 
 UI · `TasksViewModel`
 
-Related event `loading`
+Evento relacionado `loading`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -1110,7 +1110,7 @@ New state
 ""
 ```
 
-`loading`Changed
+`loading`Modificado
 
 ```
 false
@@ -1122,7 +1122,7 @@ false
 []
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -1132,19 +1132,19 @@ Previous state and changes
 }
 ```
 
-- Changed · `loading`
+- Modificado · `loading`
 
   ```
   true → false
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-- `Failure` · Opened
+- `Failure` · Abierto
 
   ```
   null → {
@@ -1152,13 +1152,13 @@ Substate changes
   }
   ```
 
-Loading, error, and retry · `retry`
+Carga, error y reintento · `retry`
 
 UI · `TasksViewModel`
 
 `Reload` → `reload`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -1172,7 +1172,7 @@ New state
 false
 ```
 
-`tasks`Changed
+`tasks`Modificado
 
 ```
 [
@@ -1187,7 +1187,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -1197,7 +1197,7 @@ Previous state and changes
 }
 ```
 
-- Changed · `tasks`
+- Modificado · `tasks`
 
   ```
   [] → [
@@ -1212,13 +1212,13 @@ Previous state and changes
   ]
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-- `Failure` · Closed
+- `Failure` · Cerrado
 
   ```
   {
@@ -1226,13 +1226,13 @@ Substate changes
   } → null
   ```
 
-Reload from another screen · `signal-init`
+Recarga desde otra pantalla · `signal-init`
 
-Initialization · `TasksViewModel` · `OnInit`
+Inicialización · `TasksViewModel` · `OnInit`
 
 `Init` → `reload`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -1246,7 +1246,7 @@ New state
 false
 ```
 
-`tasks`Changed
+`tasks`Modificado
 
 ```
 [
@@ -1261,7 +1261,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -1271,7 +1271,7 @@ Previous state and changes
 }
 ```
 
-- Changed · `tasks`
+- Modificado · `tasks`
 
   ```
   [] → [
@@ -1286,21 +1286,21 @@ Previous state and changes
   ]
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Reload from another screen · `open-refresh`
+Recarga desde otra pantalla · `open-refresh`
 
 UI · `TasksViewModel`
 
 `OpenRefresh` → `openRefresh`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -1329,7 +1329,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -1348,51 +1348,51 @@ Previous state and changes
 }
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Reload from another screen · `send-refresh`
+Recarga desde otra pantalla · `send-refresh`
 
 UI · `RefreshViewModel` · `AppSignal.send`
 
 `Request` → `refresh`
 
-Related event `receive-refresh`
+Evento relacionado `receive-refresh`
 
-New state
+Nuevo estado
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {}
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Reload from another screen · `receive-refresh`
+Recarga desde otra pantalla · `receive-refresh`
 
-Signal · `TasksViewModel` · `onSignal`
+Señal · `TasksViewModel` · `onSignal`
 
 `ReloadFromSignal` → `reloadFromSignal`
 
-Related event `send-refresh`
+Evento relacionado `send-refresh`
 
-New state
+Nuevo estado
 
 `draft`
 
@@ -1406,7 +1406,7 @@ New state
 false
 ```
 
-`tasks`Changed
+`tasks`Modificado
 
 ```
 [
@@ -1425,7 +1425,7 @@ false
 ]
 ```
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {
@@ -1444,7 +1444,7 @@ Previous state and changes
 }
 ```
 
-- Changed · `tasks`
+- Modificado · `tasks`
 
   ```
   [
@@ -1472,37 +1472,37 @@ Previous state and changes
   ]
   ```
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
-Reload from another screen · `back-to-tasks`
+Recarga desde otra pantalla · `back-to-tasks`
 
 UI · `RefreshViewModel`
 
 `Back` → `back`
 
-New state
+Nuevo estado
 
-Previous state and changes
+Estado anterior y cambios
 
 ```
 {}
 ```
 
-No changes.
+Sin cambios.
 
-Effects in order
+Efectos en orden
 
-None.
+Ninguno.
 
-Substate changes
+Cambios de subestado
 
-None.
+Ninguno.
 
 ## Archivos del proyecto
 
@@ -1550,4 +1550,4 @@ Inyección
 
 0 de 13 completados
 
-[Paso 12RedConecta una API y prueba sus respuestas con un motor HTTP simulado.](https://docs.keltam.com/kore/tutorial/12-red/)
+[Paso 12RedConecta una API y prueba sus respuestas con un motor HTTP simulado.](https://docs.keltam.com/kore/es/tutorial/12-networking/)
