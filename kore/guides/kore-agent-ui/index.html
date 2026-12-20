@@ -137,6 +137,10 @@ description and its arguments, or the destination route and its arguments.
 A custom UI can show the same text with <code dir="auto">AgentChatApproval.description</code>. You can adjust
 <code dir="auto">AgentChatApprovalPolicy</code> from the app. The driver still applies its exclusions, filters
 and active screen validation.</p>
+<p>If the screen instance changes while approval is pending, <code dir="auto">kore_dispatch</code> can return <code dir="auto">stale</code>.
+The tool’s <code dir="auto">screen</code> ID identifies the entry returned by <code dir="auto">KoreDriver.screens()</code> in
+<code dir="auto">KoreDriverScreen.Visible.screen</code>. A ViewModel cancellation after the turn starts can also produce
+<code dir="auto">stale</code> or <code dir="auto">unavailable</code>. Check the outcome before retrying.</p>
 <p>In a custom UI, show <code dir="auto">pendingApproval.description</code> and send
 <code dir="auto">AgentChatUiIntent.Approve(id = request.id)</code> or <code dir="auto">AgentChatUiIntent.Reject(id = request.id)</code> with that
 request’s ID. The agent receives the rejection. For <code dir="auto">kore_screen</code> to publish the state of a screen

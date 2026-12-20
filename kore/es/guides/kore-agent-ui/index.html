@@ -136,6 +136,10 @@ la descripción del intent y sus argumentos, o la ruta de destino y sus argument
 La UI propia puede mostrar el mismo texto con <code dir="auto">AgentChatApproval.description</code>. Puedes ajustar
 <code dir="auto">AgentChatApprovalPolicy</code> desde la app. El driver sigue aplicando sus exclusiones, filtros
 y validación de la pantalla activa.</p>
+<p>Si cambia la instancia de pantalla mientras esperas la aprobación, <code dir="auto">kore_dispatch</code> puede devolver
+<code dir="auto">stale</code>. El ID <code dir="auto">screen</code> de la herramienta identifica la instancia que devuelve <code dir="auto">KoreDriver.screens()</code>
+en <code dir="auto">KoreDriverScreen.Visible.screen</code>. También puede aparecer <code dir="auto">stale</code> o <code dir="auto">unavailable</code> si se cancela
+el ViewModel después de iniciar el turno. Comprueba el resultado antes de reintentar.</p>
 <p>En una UI propia, muestra <code dir="auto">pendingApproval.description</code> y envía
 <code dir="auto">AgentChatUiIntent.Approve(id = request.id)</code> o <code dir="auto">AgentChatUiIntent.Reject(id = request.id)</code> con el ID
 de esa solicitud. El rechazo se comunica al agente. Para que <code dir="auto">kore_screen</code> publique el estado
