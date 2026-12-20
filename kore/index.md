@@ -58,7 +58,7 @@ Workflow
    Queries the project with MCP or uses the CLI directly.
 3. **CLI**
 
-   `kore new feature perfil` creates and registers the modules.
+   `kore new feature profile` creates and registers the modules.
 4. **Compiler**
 
    Gradle and KSP check the structure and contracts.

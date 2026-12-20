@@ -66,7 +66,7 @@ Workflow
    Queries the project with MCP or uses the CLI directly.
 3. **CLI**
 
-   `kore new feature perfil` creates and registers the modules.
+   `kore new feature profile` creates and registers the modules.
 4. **Compiler**
 
    Gradle and KSP check the structure and contracts.
@@ -123,15 +123,15 @@ fi
 
 go install github.com/keltam-labs/kore/cli/cmd/kore@v0.3.0 &&
   export PATH="$kore_bin:$PATH" &&
-  kore init Notas --package com.ejemplo.notas &&
-  cd Notas
+  kore init Notes --package com.example.notes &&
+  cd Notes
 ```
 
 If your editor cannot find `kore`, specify the absolute path to the binary.
 
 ## 2. Connect `kore mcp`
 
-Register the server from the root of `Notas`. In Cursor, replace `/absolute/path/Notas` with your project path.
+Register the server from the root of `Notes`. In Cursor, replace `/absolute/path/Notes` with your project path.
 
 **Claude Code**
 
@@ -141,19 +141,19 @@ claude mcp add kore -- kore mcp --dir "$PWD"
 
 **Cursor**
 
-Save this in `.cursor/mcp.json` at the root of Notas.
+Save this in `.cursor/mcp.json` at the root of Notes.
 
 ```json
 {
   "mcpServers": {
-    "kore": { "command": "kore", "args": ["mcp", "--dir", "/absolute/path/Notas"] }
+    "kore": { "command": "kore", "args": ["mcp", "--dir", "/absolute/path/Notes"] }
   }
 }
 ```
 
 **VS Code**
 
-Save this in `.vscode/mcp.json` at the root of Notas.
+Save this in `.vscode/mcp.json` at the root of Notes.
 
 ```json
 {
@@ -175,7 +175,7 @@ agent to query the spec with that tool. To control a running app, follow the [MC
 ## 3. Generate your first feature
 
 ```sh
-kore new feature perfil
+kore new feature profile
 ```
 
 You can also ask the agent to run the command in the terminal. MCP exposes queries and operations for
@@ -183,7 +183,7 @@ the debuggable app. The CLI generates the code.
 
 ```text
 features/
-└── perfil/
+└── profile/
     ├── domain/
     │   └── build.gradle.kts
     ├── data/
@@ -198,10 +198,10 @@ a sample feature.
 ## 4. Check compile-time validation
 
 Create the file `Read.kt` in
-`features/perfil/domain/src/commonMain/kotlin/com/ejemplo/notas/features/perfil/domain/`.
+`features/profile/domain/src/commonMain/kotlin/com/example/notes/features/profile/domain/`.
 
 ```kotlin
-package com.ejemplo.notas.features.perfil.domain
+package com.example.notes.features.profile.domain
 
 import com.keltam.kore.UseCase
 
@@ -221,7 +221,7 @@ Kore reports this naming diagnostic for the use case
 ([kore-e7c78b507995](https://docs.keltam.com/kore/reference/errors/#kore-e7c78b507995)).
 
 ```text
-[Kore] @UseCase com.ejemplo.notas.features.perfil.domain.Read must be named <Base>UC
+[Kore] @UseCase com.example.notes.features.profile.domain.Read must be named <Base>UC
 ```
 
 Rename the class and file to `ReadUC` and `ReadUC.kt`. Run the build again and check that it succeeds.
@@ -12700,13 +12700,13 @@ URL: https://docs.keltam.com/kore/guides/organization/
 
 Organize features, layers, navigation and tests in a Kore project.
 
-`kore init Notas --package com.ejemplo.notas` creates an app for Android, iOS and Desktop.
+`kore init Notes --package com.example.notes` creates an app for Android, iOS and Desktop.
 Use `--web` to add JS and Wasm.
 
 The tree outlines the generated project’s configuration and modules.
 
 ```text
-Notas/
+Notes/
 ├── settings.gradle.kts
 ├── build.gradle.kts
 ├── gradle.properties
@@ -12812,9 +12812,9 @@ run `check` and reports the project, configuration and target for each violation
 See [examples and commands for all three levels](https://docs.keltam.com/kore/guides/testing/).
 
 In `fixture`, write functions with default values to build models and override only the scenario data.
-Create mocks with Mokkery in the test. Write test names in Spanish with backticks, ASCII characters
+Create mocks with Mokkery in the test. Write test names in English with backticks, ASCII characters
 and no underscores, for example
-`` `Dado un borrador cuando se agrega entonces aparece la nota` ``.
+`` `Given a draft when added then the note appears` ``.
 
 ---
 
@@ -12834,7 +12834,7 @@ When you load both, Koin receives the same instance of the networking module.
 2. Configure the plugin and feature dependencies in the app.
 
    ```kotlin
-   group = "com.ejemplo.app"
+   group = "com.example.app"
    
    kore {
        app()
@@ -13548,7 +13548,7 @@ of link resolution. Dialogs and sheets can omit `deepLink`.
 @Serializable
 data class NoteRoute(
     @SerialName(value = "id") val noteId: Long,
-    val tab: String = "texto",
+    val tab: String = "text",
 )
 
 @Composable
@@ -13574,7 +13574,7 @@ Write the pattern without a scheme, domain or leading slash. Each placeholder oc
 segment and uses the property’s serial name, such as `{id}` for `noteId` in the example.
 Every argument without a default value must appear in the path. The query accepts arguments
 with defaults that the path omits. For example,
-`https://notas.example/notes/42?tab=historial` opens `NoteRoute` with `noteId = 42` and `tab = "historial"`.
+`https://notes.example/notes/42?tab=history` opens `NoteRoute` with `noteId = 42` and `tab = "history"`.
 Use percent encoding for URL values. If several patterns match, a literal segment takes priority
 at the first position where it differs from a placeholder.
 The registry rejects patterns that differ only in a placeholder name.
@@ -13591,28 +13591,28 @@ If the host hasn’t mounted yet, Kore keeps the URL until `MainHost` mounts.
 
 ```json
 {
-  "basePackage": "com.ejemplo.notas",
+  "basePackage": "com.example.notes",
   "koreVersion": "0.2.0",
   "deepLinks": {
-    "scheme": "notas",
-    "domains": ["notas.example"]
+    "scheme": "notes",
+    "domains": ["notes.example"]
   }
 }
 ```
 
 The default scheme comes from `basePackage` with `_` replaced by `-`. For
-`com.ejemplo.notas`, `kore init` generates the scheme `com.ejemplo.notas` if you omit
+`com.example.notes`, `kore init` generates the scheme `com.example.notes` if you omit
 `--link-scheme`.
 
-To use the `notas` scheme and the example domain, generate the project with this command.
+To use the `notes` scheme and the example domain, generate the project with this command.
 
 ```sh
-kore init Notas --package com.ejemplo.notas --link-scheme notas --link-domains notas.example --web
-cd Notas
+kore init Notes --package com.example.notes --link-scheme notes --link-domains notes.example --web
+cd Notes
 ```
 
-Open `notas://notes/notes` to test the start screen. If you used the default scheme,
-open `com.ejemplo.notas://notes/notes`.
+Open `notes://notes/notes` to test the start screen. If you used the default scheme,
+open `com.example.notes://notes/notes`.
 
 To test the `notes/{id}` pattern, first generate the parameterized screen from the project root.
 
@@ -13621,8 +13621,8 @@ kore new screen notes NoteDetail --route-args id
 ```
 
 Change the generated `deepLink` in `NoteDetailScreen.kt` from `notes/note-detail/{id}`
-to `notes/{id}`. Rebuild and open `notas://notes/42` (or
-`com.ejemplo.notas://notes/42` with the default scheme). The generated route
+to `notes/{id}`. Rebuild and open `notes://notes/42` (or
+`com.example.notes://notes/42` with the default scheme). The generated route
 takes `id` as a `String`.
 
 In an existing project, synchronize the values in `kore.json` with the manifest,
@@ -13639,7 +13639,7 @@ add this filter to the Activity that mounts the host and set
     <action android:name="android.intent.action.VIEW" />
     <category android:name="android.intent.category.DEFAULT" />
     <category android:name="android.intent.category.BROWSABLE" />
-    <data android:scheme="notas" />
+    <data android:scheme="notes" />
 </intent-filter>
 ```
 
@@ -13679,11 +13679,11 @@ from the domains in `--link-domains`.
     <category android:name="android.intent.category.BROWSABLE" />
     <data android:scheme="http" />
     <data android:scheme="https" />
-    <data android:host="notas.example" />
+    <data android:host="notes.example" />
 </intent-filter>
 ```
 
-Serve `https://notas.example/.well-known/assetlinks.json` over HTTPS without redirects.
+Serve `https://notes.example/.well-known/assetlinks.json` over HTTPS without redirects.
 Use the `applicationId` and SHA-256 fingerprint of the certificate that signs the installed app.
 [Verify App Links](https://developer.android.com/training/app-links/verify-applinks)
 
@@ -13693,7 +13693,7 @@ Use the `applicationId` and SHA-256 fingerprint of the certificate that signs th
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.ejemplo.notas",
+      "package_name": "com.example.notes",
       "sha256_cert_fingerprints": ["<SHA-256 certificate fingerprint>"]
     }
   }
@@ -13714,7 +13714,7 @@ In the target’s `Info.plist`, add these keys to the root dictionary.
         <key>CFBundleURLName</key>
         <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
         <key>CFBundleURLSchemes</key>
-        <array><string>notas</string></array>
+        <array><string>notes</string></array>
     </dict>
 </array>
 ```
@@ -13738,8 +13738,8 @@ KotlinView()
 ```
 
 For Universal Links, add the **Associated Domains** capability to the signed target in
-Xcode and add an entry like `applinks:notas.example` for each domain. Serve
-`https://notas.example/.well-known/apple-app-site-association` over HTTPS with no redirects
+Xcode and add an entry like `applinks:notes.example` for each domain. Serve
+`https://notes.example/.well-known/apple-app-site-association` over HTTPS with no redirects
 or file extension. In `appIDs`, combine the app ID prefix and bundle ID.
 Adjust `components` to match your app’s paths.
 [Configure associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains)
@@ -13749,7 +13749,7 @@ Adjust `components` to match your app’s paths.
   "applinks": {
     "details": [
       {
-        "appIDs": ["ABCDE12345.com.ejemplo.notas"],
+        "appIDs": ["ABCDE12345.com.example.notes"],
         "components": [{ "/": "/notes/*" }]
       }
     ]
@@ -13760,7 +13760,7 @@ Adjust `components` to match your app’s paths.
 ## Desktop
 
 Pass the URL as the first argument at startup. For Compose Desktop with Gradle, you can
-use `./gradlew :apps:main:run --args='notas://notes/notes'`.
+use `./gradlew :apps:main:run --args='notes://notes/notes'`.
 
 ```kotlin
 import androidx.compose.ui.window.Window
@@ -13815,29 +13815,29 @@ The fallback accepts paths with dots, such as `/notes/release-1.2`, and only rew
 navigation requests that accept HTML. The server serves assets such as `main.js`
 and `.wasm` files directly. During development, open the app at
 `http://localhost:8080<basePath>`, for example `http://localhost:8080/` with the default
-base or `http://localhost:8080/mi-app/` with the example subpath.
+base or `http://localhost:8080/my-app/` with the example subpath.
 
 ### Deploy to a subpath
 
-To deploy under a subpath such as `/mi-app/`, use `--web-base-path` when generating the project.
+To deploy under a subpath such as `/my-app/`, use `--web-base-path` when generating the project.
 
 ```sh
-kore init Notas --package com.ejemplo.notas --web --web-base-path /mi-app/
+kore init Notes --package com.example.notes --web --web-base-path /my-app/
 ```
 
-The template writes `<base href="/mi-app/">` to both `index.html` files
+The template writes `<base href="/my-app/">` to both `index.html` files
 and stores the path in `web.basePath` in `kore.json`. By default it uses
 `<base href="/">` so the browser loads `main.js` from the root even when you open
 a deep link. To configure the base manually, use the `index.html` files in `jsMain` and `wasmJsMain`
 and adjust `webpack.config.d/history-api-fallback.js` to serve the app under that base in development.
 
 Publish the files under that subpath and configure the server to serve existing assets first
-and rewrite app navigation paths to `/mi-app/index.html`. The browser loads assets from
-`/mi-app/` even when you reload `/mi-app/notes/42`. Kore reads the `notes/{id}` pattern
-under the base and writes history URLs within `/mi-app/`.
+and rewrite app navigation paths to `/my-app/index.html`. The browser loads assets from
+`/my-app/` even when you reload `/my-app/notes/42`. Kore reads the `notes/{id}` pattern
+under the base and writes history URLs within `/my-app/`.
 
-On GitHub Pages, if you publish at `https://user.github.io/mi-app/`, use
-`--web-base-path /mi-app/` and copy the generated `index.html` to `404.html` alongside
+On GitHub Pages, if you publish at `https://user.github.io/my-app/`, use
+`--web-base-path /my-app/` and copy the generated `index.html` to `404.html` alongside
 it in the root of the published files. Pages serves that HTML at the requested URL
 with HTTP status 404.
 
@@ -14903,7 +14903,7 @@ If you use the incompatible version bundled with AGP, you can test the shared KM
 ## Named arguments and formatting
 
 At compile time, E3 checks that each argument includes its parameter name, even for a single argument.
-For example, write `Text(text = "Notas")`. Exceptions include trailing lambdas outside parentheses,
+For example, write `Text(text = "Notes")`. Exceptions include trailing lambdas outside parentheses,
 `vararg` parameters and calls for which Kotlin disallows named arguments, such as Java calls.
 In common code, E3 also skips `expect` and `actual` declarations whose names can vary across platforms.
 
@@ -16789,7 +16789,7 @@ or add a token with read access to `~/.netrc`.
 
 ```sh
 go install github.com/keltam-labs/kore/cli/cmd/kore@v0.3.0
-kore init Notas --package com.ejemplo.notas
+kore init Notes --package com.example.notes
 ```
 
 By default, `kore init` uses the CLI version. Run `kore version` to see the installed version and
@@ -16804,10 +16804,10 @@ The templates already use named arguments and require no migration. Outside macO
 ## Commands
 
 ```sh
-kore init Notas --package com.ejemplo.notas
-cd Notas
-kore new feature perfil
-kore new screen perfil Detalle --description "Show the profile"
+kore init Notes --package com.example.notes
+cd Notes
+kore new feature profile
+kore new screen profile Detail --description "Show the profile"
 ```
 
 | Command | Command-specific options | What it generates |
@@ -16832,7 +16832,7 @@ accept `--force` to authorize replacements. Review the plan before using it. Eve
 
 By default, `init` mounts `KoreNavHost` and generates the `Public` and `Session` graphs with Notes in
 `Session`. Without `--graph`, `new screen` uses the feature’s common graph. It uses `Main` if the feature
-is empty or mixes graphs. For nested keys, include the container in the name, as in `Graphs.Cuenta`.
+is empty or mixes graphs. For nested keys, include the container in the name, as in `Graphs.Account`.
 The default host is `MainHost`.
 
 The `new` commands read `koreVersion` from `kore.json`. The `kore init` and `kore new` templates require
@@ -16849,7 +16849,7 @@ For example, the Notes screen imports its contract with aliases and generates th
 default theme.
 
 ```kotlin
-import com.ejemplo.notas.features.notes.ui.notes.NotesUiState as UiState
+import com.example.notes.features.notes.ui.notes.NotesUiState as UiState
 
 @Preview
 @Composable
@@ -16897,15 +16897,15 @@ the CLI looks for `build/kore/observed.jsonl` in the app module and reads it if 
 ## Dry runs and JSON output
 
 The `--dry-run` option shows the plan without writing files. With `--json`, the report goes to stdout.
-Here is the output of `kore new feature perfil --dry-run --json` from the root of `Notas`, formatted
+Here is the output of `kore new feature profile --dry-run --json` from the root of `Notes`, formatted
 for readability.
 
 ```json
 {
   "created": [
-    "features/perfil/data/build.gradle.kts",
-    "features/perfil/domain/build.gradle.kts",
-    "features/perfil/ui/build.gradle.kts"
+    "features/profile/data/build.gradle.kts",
+    "features/profile/domain/build.gradle.kts",
+    "features/profile/ui/build.gradle.kts"
   ],
   "modified": [
     "apps/main/build.gradle.kts",
@@ -16965,7 +16965,7 @@ Project configuration for the Kore CLI.
 [Deep links guide](https://docs.keltam.com/kore/guides/deep-links/) to apply the changes to the native files.
 See [Development MCP](https://docs.keltam.com/kore/guides/mcp/) to enable the bridge.
 
-`kore init --web --web-base-path /mi-app/` writes the base path to `kore.json` and to the JS and Wasm HTML
+`kore init --web --web-base-path /my-app/` writes the base path to `kore.json` and to the JS and Wasm HTML
 files. If you change the field later, update `<base href="…">` in both `index.html` files as well.
 
 ---
@@ -17018,12 +17018,12 @@ indicates that the action takes a `Navigator`.
 ## Intent input schema
 
 Here is the `Edit` intent object in `modules[].viewModels[].intents[]` from the notes sample generated
-by `kore init Notas --package com.ejemplo.notas`.
+by `kore init Notes --package com.example.notes`.
 
 ```json
 {
-  "name": "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
-  "type": "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
+  "name": "com.example.notes.features.notes.ui.notes.NotesUiIntent.Edit",
+  "type": "com.example.notes.features.notes.ui.notes.NotesUiIntent.Edit",
   "description": "Update the draft text",
   "inputSchema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -17036,7 +17036,7 @@ by `kore init Notas --package com.ejemplo.notas`.
   "fields": [{ "name": "text", "type": "kotlin.String", "required": true }],
   "action": {
     "name": "edit",
-    "handles": "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
+    "handles": "com.example.notes.features.notes.ui.notes.NotesUiIntent.Edit",
     "navigatesTo": [],
     "returnsResult": []
   }
@@ -17068,7 +17068,7 @@ Check `dispatchable` on the ViewModel in the spec. Call `dispatch` with the inte
 
 ```kotlin
 viewModel.dispatch(
-    type = "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
+    type = "com.example.notes.features.notes.ui.notes.NotesUiIntent.Edit",
     json = """{"text":"Buy bread"}""",
 )
 ```
@@ -17514,7 +17514,7 @@ and connect your backend.
 ```kotlin
 val chatDependencies = module {
     single<LlmClient> { client }
-    single { AgentChatConfig(voiceLanguageTag = "es-PE") }
+    single { AgentChatConfig(voiceLanguageTag = "en-US") }
 }
 startKore { modules(modules = chatDependencies) }
 ```
@@ -17666,7 +17666,7 @@ waiting for it. If native loading has started, task cancellation waits for that 
 
 ## Dictate and collect phrases
 
-Use a BCP 47 tag such as `es-PE` when starting a session. Web receives the full tag and
+Use a BCP 47 tag such as `en-US` when starting a session. Web receives the full tag and
 Whisper takes the base language. Controllers run in the UI scope. Call them from the same
 serialized context that processes their updates.
 
@@ -17678,7 +17678,7 @@ val dictation = DictationController(
     onUpdate = { update -> update.text?.let { text = it } },
 )
 // From the dictation button
-dictation.start(languageTag = "es-PE")
+dictation.start(languageTag = "en-US")
 ```
 
 When the user types during dictation, update the text and call `onUserTyped()`.
@@ -17691,7 +17691,7 @@ val voiceMode = VoiceModeController(
     onUpdate = { update -> update.utterance?.let { onPhrase(it) } },
 )
 // From the voice mode button
-voiceMode.start(languageTag = "es-PE")
+voiceMode.start(languageTag = "en-US")
 ```
 
 `VoiceModeController` delivers phrases when it detects silence. Adjust the criteria with
@@ -17733,9 +17733,9 @@ detection is unavailable.
 
 ```kotlin
 val wakeWord = WakeWord(
-    greeting = "Oye",
+    greeting = "Hey",
     name = "Luma",
-    greetings = setOf(element = "Hola"),
+    greetings = setOf(element = "Hello"),
     nameVariants = setOf(element = "Louna"),
     wholePhrases = setOf(element = "Luma"),
 )
@@ -17745,12 +17745,12 @@ val detector = WakeWordDetector(
     wakeWord = wakeWord,
     scope = scope,
 ) { match ->
-    // “Oye Luma, abre la lista” yields “abre la lista”.
+    // “Hey Luma, open the list” yields “open the list”.
     match.command?.let { onCommand(it) }
 }
 
 // After checking availability and getting microphone permission
-detector.start(languageTag = "es-PE")
+detector.start(languageTag = "en-US")
 ```
 
 Observe `detector.state` to show the listening status or error. If the phrase arrives alone,
@@ -17792,8 +17792,8 @@ If you cancel listening during inference, the microphone becomes available witho
 for the native call to finish.
 
 The final text may include the configured greeting and name to identify the command.
-For example, if the recognizer hears “Luma” and then “Abre la lista”, the final text may read
-“Oye Luma Abre la lista”. The audio in `AwaitingCommand` keeps the original wake word chunk.
+For example, if the recognizer hears “Luma” and then “Open the list”, the final text may read
+“Hey Luma Open the list”. The audio in `AwaitingCommand` keeps the original wake word chunk.
 The audio in `WakeWordMatch` adds the chunks that contribute the command, without synthesizing
 the greeting or filling the gaps between chunks.
 

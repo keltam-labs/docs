@@ -12,7 +12,7 @@ When you load both, Koin receives the same instance of the networking module.
 2. Configure the plugin and feature dependencies in the app.
 
    ```kotlin
-   group = "com.ejemplo.app"
+   group = "com.example.app"
    
    kore {
        app()
