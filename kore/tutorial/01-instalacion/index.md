@@ -61,17 +61,17 @@ Si configuras el proyecto a mano, sigue la
 Al montarse la pantalla, `OnInit` envía `Init`. La acción cambia `ready` de `false` a `true`.
 La próxima página agrega las tareas de ejemplo.
 
-EventoInicializar la pantalla · init
+EventInitialize the screen · init
 
-Inicializar la pantalla · `init`
+Initialize the screen · `init`
 
-Inicialización · `TasksViewModel` · `OnInit`
+Initialization · `TasksViewModel` · `OnInit`
 
 `Init` → `initialize`
 
-Estado nuevo
+New state
 
-`ready`Modificado
+`ready`Changed
 
 ```
 true
@@ -83,7 +83,7 @@ true
 []
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -92,23 +92,23 @@ Estado anterior y diferencias
 }
 ```
 
-- Modificado · `ready`
+- Changed · `ready`
 
   ```
   false → true
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
 ## Archivos del proyecto
 
-Archivos del proyecto`01-instalacion/`
+Archivos del proyecto`01-installation/`
 
 - app/
 
@@ -138,7 +138,7 @@ Punto de control
 
 La prueba comprueba el estado inicial y que el despacho cambia el indicador de inicio.
 
-`./gradlew -p site/tutorial/01-instalacion -Pkore.ios=false :app:test`
+`./gradlew -p site/tutorial/01-installation -Pkore.ios=false :app:test`
 
 Comprueba lo que aprendiste¿Qué carga el punto de entrada antes de abrir la ventana?
 La lista de módulos generada por KSPLos resultados de JUnitEl catálogo de Gradle

@@ -51,15 +51,15 @@ setUiState {
 
 Abre `draft` para ver el texto nuevo con la lista intacta. En `add` aparece la tercera tarea y se vacía el borrador.
 
-EventoEscribir y agregar una tarea · local-initEscribir y agregar una tarea · draftEscribir y agregar una tarea · add
+EventEnter and add a task · local-initEnter and add a task · draftEnter and add a task · add
 
-Escribir y agregar una tarea · `local-init`
+Enter and add a task · `local-init`
 
-Inicialización · `TasksViewModel` · `OnInit`
+Initialization · `TasksViewModel` · `OnInit`
 
 `Init` → `initialize`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -67,28 +67,28 @@ Estado nuevo
 ""
 ```
 
-`ready`Modificado
+`ready`Changed
 
 ```
 true
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -98,52 +98,52 @@ Estado anterior y diferencias
 }
 ```
 
-- Modificado · `ready`
+- Changed · `ready`
 
   ```
   false → true
   ```
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [] → [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Escribir y agregar una tarea · `draft`
+Enter and add a task · `draft`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Draft` → `draft`
 
 ```
 {
-  "title": "Ordenar el escritorio"
+  "title": "Tidy the desk"
 }
 ```
 
-Estado nuevo
+New state
 
-`draft`Modificado
+`draft`Changed
 
 ```
-"Ordenar el escritorio"
+"Tidy the desk"
 ```
 
 `ready`
@@ -158,16 +158,16 @@ true
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -176,39 +176,39 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
 }
 ```
 
-- Modificado · `draft`
+- Changed · `draft`
 
   ```
-  "" → "Ordenar el escritorio"
+  "" → "Tidy the desk"
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Escribir y agregar una tarea · `add`
+Enter and add a task · `add`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Add` → `add`
 
-Estado nuevo
+New state
 
-`draft`Modificado
+`draft`Changed
 
 ```
 ""
@@ -220,88 +220,88 @@ Estado nuevo
 true
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
-  "draft": "Ordenar el escritorio",
+  "draft": "Tidy the desk",
   "ready": true,
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
 }
 ```
 
-- Modificado · `draft`
+- Changed · `draft`
 
   ```
-  "Ordenar el escritorio" → ""
+  "Tidy the desk" → ""
   ```
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ] → [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
 ## Archivos del proyecto
 
-Archivos del proyecto`03-estado-intents/`
+Archivos del proyecto`03-state-intents/`
 
 - app/
 
@@ -331,7 +331,7 @@ Punto de control
 
 La prueba comprueba que escribir conserva la lista y que agregar guarda una tarea y limpia el borrador.
 
-`./gradlew -p site/tutorial/03-estado-intents -Pkore.ios=false :app:test`
+`./gradlew -p site/tutorial/03-state-intents -Pkore.ios=false :app:test`
 
 Comprueba lo que aprendiste¿Dónde vive el texto que estás escribiendo?
 En TasksState.draftEn el intent AddEn un efecto

@@ -28,7 +28,7 @@ fun main() = withDevServer { engine, url ->
         application {
             Window(
                 onCloseRequest = ::exitApplication,
-                title = "Tareas · Kore",
+                title = "Tasks · Kore",
             ) {
                 MaterialTheme { TasksApp() }
             }
@@ -48,43 +48,43 @@ Abre Sincronización y vuelve a Tareas para recorrer la pila. En la línea de ti
 dentro de la feature. El test de `:app` comprueba que el arranque descubre las capas
 y que `Init` llega hasta la API.
 
-EventoRecargar desde otra pantalla · send-refreshRecargar desde otra pantalla · receive-refresh
+EventReload from another screen · send-refreshReload from another screen · receive-refresh
 
-Recargar desde otra pantalla · `send-refresh`
+Reload from another screen · `send-refresh`
 
-Interfaz · `RefreshViewModel`
+UI · `RefreshViewModel`
 
 `Request` → `refresh`
 
-Evento relacionado `receive-refresh`
+Related event `receive-refresh`
 
-Estado nuevo
+New state
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {}
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Recargar desde otra pantalla · `receive-refresh`
+Reload from another screen · `receive-refresh`
 
-Señal · `TasksViewModel` · `onSignal`
+Signal · `TasksViewModel` · `onSignal`
 
 `ReloadFromSignal` → `reloadFromSignal`
 
-Evento relacionado `send-refresh`
+Related event `send-refresh`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -104,16 +104,16 @@ false
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -122,29 +122,29 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
 }
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
 ## Archivos del proyecto
 
-Archivos del proyecto`13-multimodulo/`
+Archivos del proyecto`13-multimodule/`
 
 - app/
 
@@ -207,7 +207,7 @@ Archivos del proyecto`13-multimodulo/`
 - README.mdcambia
 - settings.gradle.ktscambia
 
-Respecto de `12-red`: 11 nuevos, 3 cambian, 7 se quitan.
+Respecto de `12-networking`: 11 nuevos, 3 cambian, 7 se quitan.
 
 ## Punto de control
 
@@ -215,7 +215,7 @@ Punto de control
 
 Las pruebas verifican la resolución de Koin y el despacho de Init, además de los escenarios de la feature.
 
-`./gradlew -p site/tutorial/13-multimodulo -Pkore.ios=false :app:test :tasks:test`
+`./gradlew -p site/tutorial/13-multimodule -Pkore.ios=false :app:test :tasks:test`
 
 Comprueba lo que aprendiste¿Por qué puede cargarse la red desde la app?
 La app carga los registros de sus dependencias indirectasLa pantalla crea el clienteKoin lee los nombres de los proyectos Gradle

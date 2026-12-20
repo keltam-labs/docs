@@ -30,7 +30,7 @@ OutlinedTextField(
     value = state.draft,
     onValueChange = { execUiIntent(intent = TasksIntent.Draft(title = it)) },
     label = {
-        Text(text = "Nueva tarea")
+        Text(text = "New task")
     },
     singleLine = true,
     modifier = Modifier.focusRequester(focusRequester = draftFocus),
@@ -39,7 +39,7 @@ Button(
     enabled = state.draft.isNotBlank(),
     onClick = { execUiIntent(intent = TasksIntent.Add) },
 ) {
-    Text(text = "Agregar")
+    Text(text = "Add")
 }
 ```
 
@@ -49,15 +49,15 @@ La [guía de Compose](https://docs.keltam.com/kore/guias/compose/) reúne los in
 
 En `add` puedes ver el contrato que consume la pantalla. Para probar el foco en la ventana, corre `:app:run` como indica el README y agrega una tarea con el botón.
 
-EventoEscribir y agregar una tarea · local-initEscribir y agregar una tarea · draftEscribir y agregar una tarea · addEscribir y agregar una tarea · empty-addEscribir y agregar una tarea · second-draftEscribir y agregar una tarea · second-add
+EventEnter and add a task · local-initEnter and add a task · draftEnter and add a task · addEnter and add a task · empty-addEnter and add a task · second-draftEnter and add a task · second-add
 
-Escribir y agregar una tarea · `local-init`
+Enter and add a task · `local-init`
 
-Inicialización · `TasksViewModel` · `OnInit`
+Initialization · `TasksViewModel` · `OnInit`
 
 `Init` → `initialize`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -65,28 +65,28 @@ Estado nuevo
 ""
 ```
 
-`ready`Modificado
+`ready`Changed
 
 ```
 true
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -96,52 +96,52 @@ Estado anterior y diferencias
 }
 ```
 
-- Modificado · `ready`
+- Changed · `ready`
 
   ```
   false → true
   ```
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [] → [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Escribir y agregar una tarea · `draft`
+Enter and add a task · `draft`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Draft` → `draft`
 
 ```
 {
-  "title": "Ordenar el escritorio"
+  "title": "Tidy the desk"
 }
 ```
 
-Estado nuevo
+New state
 
-`draft`Modificado
+`draft`Changed
 
 ```
-"Ordenar el escritorio"
+"Tidy the desk"
 ```
 
 `ready`
@@ -156,16 +156,16 @@ true
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -174,39 +174,39 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
 }
 ```
 
-- Modificado · `draft`
+- Changed · `draft`
 
   ```
-  "" → "Ordenar el escritorio"
+  "" → "Tidy the desk"
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Escribir y agregar una tarea · `add`
+Enter and add a task · `add`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Add` → `add`
 
-Estado nuevo
+New state
 
-`draft`Modificado
+`draft`Changed
 
 ```
 ""
@@ -218,78 +218,78 @@ Estado nuevo
 true
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
-  "draft": "Ordenar el escritorio",
+  "draft": "Tidy the desk",
   "ready": true,
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
 }
 ```
 
-- Modificado · `draft`
+- Changed · `draft`
 
   ```
-  "Ordenar el escritorio" → ""
+  "Tidy the desk" → ""
   ```
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ] → [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
 1. ```
    {
@@ -297,17 +297,17 @@ Efectos en orden
    }
    ```
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Escribir y agregar una tarea · `empty-add`
+Enter and add a task · `empty-add`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Add` → `add`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -327,20 +327,20 @@ true
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -349,48 +349,48 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Escribir y agregar una tarea · `second-draft`
+Enter and add a task · `second-draft`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Draft` → `draft`
 
 ```
 {
-  "title": "Tender la ropa"
+  "title": "Hang up the laundry"
 }
 ```
 
-Estado nuevo
+New state
 
-`draft`Modificado
+`draft`Changed
 
 ```
-"Tender la ropa"
+"Hang up the laundry"
 ```
 
 `ready`
@@ -405,20 +405,20 @@ true
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -427,43 +427,43 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-- Modificado · `draft`
+- Changed · `draft`
 
   ```
-  "" → "Tender la ropa"
+  "" → "Hang up the laundry"
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Escribir y agregar una tarea · `second-add`
+Enter and add a task · `second-add`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Add` → `add`
 
-Estado nuevo
+New state
 
-`draft`Modificado
+`draft`Changed
 
 ```
 ""
@@ -475,94 +475,94 @@ Estado nuevo
 true
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   },
   {
     "id": 4,
-    "title": "Tender la ropa"
+    "title": "Hang up the laundry"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
-  "draft": "Tender la ropa",
+  "draft": "Hang up the laundry",
   "ready": true,
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-- Modificado · `draft`
+- Changed · `draft`
 
   ```
-  "Tender la ropa" → ""
+  "Hang up the laundry" → ""
   ```
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ] → [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     },
     {
       "id": 4,
-      "title": "Tender la ropa"
+      "title": "Hang up the laundry"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
 1. ```
    {
@@ -570,9 +570,9 @@ Efectos en orden
    }
    ```
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
 ## Archivos del proyecto
 
@@ -599,7 +599,7 @@ Archivos del proyecto`05-compose/`
 - README.mdcambia
 - settings.gradle.ktscambia
 
-Respecto de `04-efectos`: 1 nuevo, 6 cambian.
+Respecto de `04-effects`: 1 nuevo, 6 cambian.
 
 ## Punto de control
 

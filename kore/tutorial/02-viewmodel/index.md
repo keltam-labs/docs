@@ -22,11 +22,11 @@ class TasksViewModel(
                 tasks = listOf(
                     Task(
                         id = 1,
-                        label = "Comprar pan",
+                        label = "Buy bread",
                     ),
                     Task(
                         id = 2,
-                        label = "Regar las plantas",
+                        label = "Water the plants",
                     ),
                 ),
             )
@@ -41,38 +41,38 @@ Al enviar `Init`, Kore llama a `initialize()`.
 
 Compara `tasks` antes y después del despacho de `Init`.
 
-EventoInicializar la pantalla · init
+EventInitialize the screen · init
 
-Inicializar la pantalla · `init`
+Initialize the screen · `init`
 
-Inicialización · `TasksViewModel` · `OnInit`
+Initialization · `TasksViewModel` · `OnInit`
 
 `Init` → `initialize`
 
-Estado nuevo
+New state
 
-`ready`Modificado
+`ready`Changed
 
 ```
 true
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "label": "Comprar pan"
+    "label": "Buy bread"
   },
   {
     "id": 2,
-    "label": "Regar las plantas"
+    "label": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -81,33 +81,33 @@ Estado anterior y diferencias
 }
 ```
 
-- Modificado · `ready`
+- Changed · `ready`
 
   ```
   false → true
   ```
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [] → [
     {
       "id": 1,
-      "label": "Comprar pan"
+      "label": "Buy bread"
     },
     {
       "id": 2,
-      "label": "Regar las plantas"
+      "label": "Water the plants"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
 ## Archivos del proyecto
 
@@ -133,7 +133,7 @@ Archivos del proyecto`02-viewmodel/`
 - README.mdcambia
 - settings.gradle.ktscambia
 
-Respecto de `01-instalacion`: 0 nuevos, 5 cambian.
+Respecto de `01-installation`: 0 nuevos, 5 cambian.
 
 ## Punto de control
 

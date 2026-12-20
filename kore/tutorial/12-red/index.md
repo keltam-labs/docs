@@ -71,7 +71,7 @@ lista. Si falla un alta, recupera el título cuando el borrador sigue vacío.
 private suspend fun <T> request(send: suspend () -> NetworkOutput<T>): T? {
     disableUiSubstate<Failure>()
     return send()
-        .onFailure { Failure(message = "No se pudo completar la petición").enableOrReplace() }
+        .onFailure { Failure(message = "Could not complete the request").enableOrReplace() }
         .getOrNull()
 }
 ```
@@ -83,17 +83,17 @@ El servidor de desarrollo aporta un motor CIO y una URL local para ejecutar la a
 Avanza desde `http-loading` hasta `http-error` para ver cómo el HTTP 503 abre el aviso.
 El reintento cierra el aviso y carga las tareas.
 
-EventoCarga, error y reintento · http-loadingCarga, error y reintento · http-errorCarga, error y reintento · http-retryRecargar desde otra pantalla · open-refreshRecargar desde otra pantalla · send-refreshRecargar desde otra pantalla · receive-refreshRecargar desde otra pantalla · back-to-tasksAgregar, editar y borrar tareas · local-initAgregar, editar y borrar tareas · draftAgregar, editar y borrar tareas · addAgregar, editar y borrar tareas · notice-expiresAgregar, editar y borrar tareas · empty-addAgregar, editar y borrar tareas · editAgregar, editar y borrar tareas · replace-editAgregar, editar y borrar tareas · saveAgregar, editar y borrar tareas · ask-deleteAgregar, editar y borrar tareas · delete
+EventLoading, error, and retry · http-loadingLoading, error, and retry · http-errorLoading, error, and retry · http-retryReload from another screen · open-refreshReload from another screen · send-refreshReload from another screen · receive-refreshReload from another screen · back-to-tasksAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · delete
 
-Carga, error y reintento · `http-loading`
+Loading, error, and retry · `http-loading`
 
-Inicialización · `TasksViewModel` · `OnInit`
+Initialization · `TasksViewModel` · `OnInit`
 
 `Init` → `reload`
 
-Evento relacionado `http-error`
+Related event `http-error`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -101,7 +101,7 @@ Estado nuevo
 ""
 ```
 
-`loading`Modificado
+`loading`Changed
 
 ```
 true
@@ -113,7 +113,7 @@ true
 []
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -123,27 +123,27 @@ Estado anterior y diferencias
 }
 ```
 
-- Modificado · `loading`
+- Changed · `loading`
 
   ```
   false → true
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Carga, error y reintento · `http-error`
+Loading, error, and retry · `http-error`
 
-HTTP simulado · `TasksViewModel` · `HTTP 503`
+Mock HTTP · `TasksViewModel` · `HTTP 503`
 
-Evento relacionado `http-loading`
+Related event `http-loading`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -151,7 +151,7 @@ Estado nuevo
 ""
 ```
 
-`loading`Modificado
+`loading`Changed
 
 ```
 false
@@ -163,7 +163,7 @@ false
 []
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -173,33 +173,33 @@ Estado anterior y diferencias
 }
 ```
 
-- Modificado · `loading`
+- Changed · `loading`
 
   ```
   true → false
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-- `Failure` · Abierto
+- `Failure` · Opened
 
   ```
   null → {
-    "message": "No se pudo completar la petición"
+    "message": "Could not complete the request"
   }
   ```
 
-Carga, error y reintento · `http-retry`
+Loading, error, and retry · `http-retry`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Reload` → `reload`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -213,22 +213,22 @@ Estado nuevo
 false
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -238,42 +238,42 @@ Estado anterior y diferencias
 }
 ```
 
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [] → [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-- `Failure` · Cerrado
+- `Failure` · Closed
 
   ```
   {
-    "message": "No se pudo completar la petición"
+    "message": "Could not complete the request"
   } → null
   ```
 
-Recargar desde otra pantalla · `open-refresh`
+Reload from another screen · `open-refresh`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `OpenRefresh` → `openRefresh`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -293,16 +293,16 @@ false
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -311,61 +311,61 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
 }
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Recargar desde otra pantalla · `send-refresh`
+Reload from another screen · `send-refresh`
 
-Interfaz · `RefreshViewModel`
+UI · `RefreshViewModel`
 
 `Request` → `refresh`
 
-Evento relacionado `receive-refresh`
+Related event `receive-refresh`
 
-Estado nuevo
+New state
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {}
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Recargar desde otra pantalla · `receive-refresh`
+Reload from another screen · `receive-refresh`
 
-Señal · `TasksViewModel` · `onSignal`
+Signal · `TasksViewModel` · `onSignal`
 
 `ReloadFromSignal` → `reloadFromSignal`
 
-Evento relacionado `send-refresh`
+Related event `send-refresh`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -385,16 +385,16 @@ false
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -403,57 +403,57 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
 }
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Recargar desde otra pantalla · `back-to-tasks`
+Reload from another screen · `back-to-tasks`
 
-Interfaz · `RefreshViewModel`
+UI · `RefreshViewModel`
 
 `Back` → `back`
 
-Estado nuevo
+New state
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {}
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Agregar, editar y borrar tareas · `local-init`
+Add, edit, and delete tasks · `local-init`
 
-Inicialización · `TasksViewModel` · `OnInit`
+Initialization · `TasksViewModel` · `OnInit`
 
 `Init` → `reload`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -467,22 +467,22 @@ Estado nuevo
 false
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -492,47 +492,47 @@ Estado anterior y diferencias
 }
 ```
 
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [] → [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Agregar, editar y borrar tareas · `draft`
+Add, edit, and delete tasks · `draft`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Draft` → `draft`
 
 ```
 {
-  "title": "Ordenar el escritorio"
+  "title": "Tidy the desk"
 }
 ```
 
-Estado nuevo
+New state
 
-`draft`Modificado
+`draft`Changed
 
 ```
-"Ordenar el escritorio"
+"Tidy the desk"
 ```
 
 `loading`
@@ -547,16 +547,16 @@ false
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -565,39 +565,39 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
 }
 ```
 
-- Modificado · `draft`
+- Changed · `draft`
 
   ```
-  "" → "Ordenar el escritorio"
+  "" → "Tidy the desk"
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Agregar, editar y borrar tareas · `add`
+Add, edit, and delete tasks · `add`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Add` → `add`
 
-Estado nuevo
+New state
 
-`draft`Modificado
+`draft`Changed
 
 ```
 ""
@@ -609,78 +609,78 @@ Estado nuevo
 false
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
-  "draft": "Ordenar el escritorio",
+  "draft": "Tidy the desk",
   "loading": false,
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ]
 }
 ```
 
-- Modificado · `draft`
+- Changed · `draft`
 
   ```
-  "Ordenar el escritorio" → ""
+  "Tidy the desk" → ""
   ```
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     }
   ] → [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
 1. ```
    {
@@ -688,23 +688,23 @@ Efectos en orden
    }
    ```
 
-Cambios de substates
+Substate changes
 
-- `Notice` · Abierto
+- `Notice` · Opened
 
   ```
   null → {
-    "message": "Tarea agregada"
+    "message": "Task added"
   }
   ```
 
-Agregar, editar y borrar tareas · `notice-expires`
+Add, edit, and delete tasks · `notice-expires`
 
-Temporizador · `TasksViewModel` · `enable(3.seconds)`
+Timer · `TasksViewModel` · `enable(3.seconds)`
 
-Evento relacionado `add`
+Related event `add`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -724,20 +724,20 @@ false
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -746,43 +746,43 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-- `Notice` · Cerrado
+- `Notice` · Closed
 
   ```
   {
-    "message": "Tarea agregada"
+    "message": "Task added"
   } → null
   ```
 
-Agregar, editar y borrar tareas · `empty-add`
+Add, edit, and delete tasks · `empty-add`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Add` → `add`
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -802,20 +802,20 @@ false
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -824,33 +824,33 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-Ninguno.
+None.
 
-Agregar, editar y borrar tareas · `edit`
+Add, edit, and delete tasks · `edit`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Edit` → `edit`
 
@@ -858,12 +858,12 @@ Interfaz · `TasksViewModel`
 {
   "task": {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   }
 }
 ```
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -883,20 +883,20 @@ false
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -905,40 +905,40 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-- `EditTask` · Abierto
+- `EditTask` · Opened
 
   ```
   null → {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   }
   ```
 
-Agregar, editar y borrar tareas · `replace-edit`
+Add, edit, and delete tasks · `replace-edit`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Edit` → `edit`
 
@@ -946,12 +946,12 @@ Interfaz · `TasksViewModel`
 {
   "task": {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
 }
 ```
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -971,20 +971,20 @@ false
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -993,54 +993,54 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-- `EditTask` · Reemplazado
+- `EditTask` · Replaced
 
   ```
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   } → {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   }
   ```
 
-Agregar, editar y borrar tareas · `save`
+Add, edit, and delete tasks · `save`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Save` → `save`
 
 ```
 {
   "id": 2,
-  "title": "Regar el jardín"
+  "title": "Water the garden"
 }
 ```
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -1054,26 +1054,26 @@ Estado nuevo
 false
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar el jardín"
+    "title": "Water the garden"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -1082,77 +1082,77 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar las plantas"
+      "title": "Water the plants"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ] → [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar el jardín"
+      "title": "Water the garden"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-- `EditTask` · Cerrado
+- `EditTask` · Closed
 
   ```
   {
     "id": 2,
-    "title": "Regar las plantas"
+    "title": "Water the plants"
   } → null
   ```
-- `Notice` · Abierto
+- `Notice` · Opened
 
   ```
   null → {
-    "message": "Tarea editada"
+    "message": "Task updated"
   }
   ```
 
-Agregar, editar y borrar tareas · `ask-delete`
+Add, edit, and delete tasks · `ask-delete`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `AskDelete` → `askDelete`
 
@@ -1160,12 +1160,12 @@ Interfaz · `TasksViewModel`
 {
   "task": {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   }
 }
 ```
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -1185,20 +1185,20 @@ false
 [
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   },
   {
     "id": 2,
-    "title": "Regar el jardín"
+    "title": "Water the garden"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -1207,40 +1207,40 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar el jardín"
+      "title": "Water the garden"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-Sin cambios.
+No changes.
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-- `ConfirmDelete` · Abierto
+- `ConfirmDelete` · Opened
 
   ```
   null → {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   }
   ```
 
-Agregar, editar y borrar tareas · `delete`
+Add, edit, and delete tasks · `delete`
 
-Interfaz · `TasksViewModel`
+UI · `TasksViewModel`
 
 `Delete` → `delete`
 
@@ -1250,7 +1250,7 @@ Interfaz · `TasksViewModel`
 }
 ```
 
-Estado nuevo
+New state
 
 `draft`
 
@@ -1264,22 +1264,22 @@ Estado nuevo
 false
 ```
 
-`tasks`Modificado
+`tasks`Changed
 
 ```
 [
   {
     "id": 2,
-    "title": "Regar el jardín"
+    "title": "Water the garden"
   },
   {
     "id": 3,
-    "title": "Ordenar el escritorio"
+    "title": "Tidy the desk"
   }
 ]
 ```
 
-Estado anterior y diferencias
+Previous state and changes
 
 ```
 {
@@ -1288,75 +1288,75 @@ Estado anterior y diferencias
   "tasks": [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar el jardín"
+      "title": "Water the garden"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
 }
 ```
 
-- Modificado · `tasks`
+- Changed · `tasks`
 
   ```
   [
     {
       "id": 1,
-      "title": "Comprar pan"
+      "title": "Buy bread"
     },
     {
       "id": 2,
-      "title": "Regar el jardín"
+      "title": "Water the garden"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ] → [
     {
       "id": 2,
-      "title": "Regar el jardín"
+      "title": "Water the garden"
     },
     {
       "id": 3,
-      "title": "Ordenar el escritorio"
+      "title": "Tidy the desk"
     }
   ]
   ```
 
-Efectos en orden
+Effects in order
 
-Ninguno.
+None.
 
-Cambios de substates
+Substate changes
 
-- `ConfirmDelete` · Cerrado
+- `ConfirmDelete` · Closed
 
   ```
   {
     "id": 1,
-    "title": "Comprar pan"
+    "title": "Buy bread"
   } → null
   ```
-- `Notice` · Reemplazado
+- `Notice` · Replaced
 
   ```
   {
-    "message": "Tarea editada"
+    "message": "Task updated"
   } → {
-    "message": "Tarea borrada"
+    "message": "Task deleted"
   }
   ```
 
 ## Archivos del proyecto
 
-Archivos del proyecto`12-red/`
+Archivos del proyecto`12-networking/`
 
 - app/
 
@@ -1388,7 +1388,7 @@ Archivos del proyecto`12-red/`
 - README.mdcambia
 - settings.gradle.ktscambia
 
-Respecto de `11-inyeccion`: 3 nuevos, 8 cambian, 2 se quitan.
+Respecto de `11-injection`: 3 nuevos, 8 cambian, 2 se quitan.
 
 ## Punto de control
 
@@ -1396,7 +1396,7 @@ Punto de control
 
 Las pruebas comprueban la petición y el mapeo con `fakeHttpClient`, los títulos JSON y la recuperación tras un fallo.
 
-`./gradlew -p site/tutorial/12-red -Pkore.ios=false :app:test`
+`./gradlew -p site/tutorial/12-networking -Pkore.ios=false :app:test`
 
 Comprueba lo que aprendiste¿Qué tipo devuelve TasksRemoteDS.list()?
 NetworkOutput\<List\<Task\>\>List\<TaskPayload\>HttpResponse
