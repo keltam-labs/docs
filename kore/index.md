@@ -25,7 +25,7 @@ class Read {
 ```
 
 ```text
-[Kore] @UseCase app.products.Read debe llamarse <Base>UC
+[Kore] @UseCase app.products.Read must be named <Base>UC
 ```
 
 Renombra la clase a `ReadUC`. Consulta la [regla kore-e7c78b507995](https://docs.keltam.com/kore/referencia/errores/#kore-e7c78b507995).
