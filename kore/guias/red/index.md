@@ -16,7 +16,7 @@ cada interfaz encuentre su cliente entre los módulos cargados y que cada regist
 ```kotlin
 @HttpClientInstance
 fun notesClient(): HttpClient = HttpClient {
-    defaultRequest { url(urlString = "https://notas.example/") }
+    defaultRequest { url(urlString = "https://notes.example/") }
     install(plugin = ContentNegotiation) { json() }
 }
 ```
@@ -130,7 +130,7 @@ fun readsNotes() = runTest {
             actual = request.url.encodedPath,
         )
         respond(
-            content = """[{"id":1,"text":"Comprar pan"}]""",
+            content = """[{"id":1,"text":"Buy bread"}]""",
             headers = headersOf(
                 name = HttpHeaders.ContentType,
                 value = "application/json",
@@ -147,7 +147,7 @@ fun readsNotes() = runTest {
                 data = listOf(
                     element = Note(
                         id = 1,
-                        text = "Comprar pan",
+                        text = "Buy bread",
                     ),
                 ),
             ),

@@ -2,7 +2,7 @@
 
 Sigue el recorrido de un gesto desde Compose hasta el estado del ViewModel.
 
-En la demo de notas, lo que escribes en el campo «Nueva nota» se guarda en `NotesUiState.draft`. La pantalla lee ese
+En la demo de notas, lo que escribes en el campo «New note» se guarda en `NotesUiState.draft`. La pantalla lee ese
 valor y cada cambio del campo envía un `NotesUiIntent.UpdateDraft`. El ViewModel decide cómo incorporar el cambio al
 estado.
 
@@ -34,7 +34,7 @@ el filtro aplicado. Así, la lista visible siempre corresponde a esos dos valore
 ## Una entrega o un valor observable
 
 Un efecto de foco se entrega una vez a la UI. Para confirmar el borrado, la pantalla observa
-el substate `ConfirmDelete` mientras está abierto. Cuando el usuario pulsa «Acerca de», la acción
+el substate `ConfirmDelete` mientras está abierto. Cuando el usuario pulsa «About», la acción
 abre la ruta con `Navigator`, como se muestra en la [guía de navegación](https://docs.keltam.com/kore/guias/navegacion/).
 
 Comprueba lo que aprendiste¿Dónde queda la nota que un diálogo de confirmación sigue mostrando?

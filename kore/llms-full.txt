@@ -12651,7 +12651,7 @@ URL: https://docs.keltam.com/kore/guias/conceptos/
 
 Sigue el recorrido de un gesto desde Compose hasta el estado del ViewModel.
 
-En la demo de notas, lo que escribes en el campo «Nueva nota» se guarda en `NotesUiState.draft`. La pantalla lee ese
+En la demo de notas, lo que escribes en el campo «New note» se guarda en `NotesUiState.draft`. La pantalla lee ese
 valor y cada cambio del campo envía un `NotesUiIntent.UpdateDraft`. El ViewModel decide cómo incorporar el cambio al
 estado.
 
@@ -12683,7 +12683,7 @@ el filtro aplicado. Así, la lista visible siempre corresponde a esos dos valore
 ## Una entrega o un valor observable
 
 Un efecto de foco se entrega una vez a la UI. Para confirmar el borrado, la pantalla observa
-el substate `ConfirmDelete` mientras está abierto. Cuando el usuario pulsa «Acerca de», la acción
+el substate `ConfirmDelete` mientras está abierto. Cuando el usuario pulsa «About», la acción
 abre la ruta con `Navigator`, como se muestra en la [guía de navegación](https://docs.keltam.com/kore/guias/navegacion/).
 
 Comprueba lo que aprendiste¿Dónde queda la nota que un diálogo de confirmación sigue mostrando?
@@ -13027,15 +13027,15 @@ fun NotesScreenPreview() = MaterialTheme {
                 data = listOf(
                     Note(
                         id = 1,
-                        text = "Comprar pan",
+                        text = "Buy bread",
                     ),
                     Note(
                         id = 2,
-                        text = "Llamar a Ana",
+                        text = "Call Anna",
                     ),
                 ),
             ),
-            draft = "Regar las plantas",
+            draft = "Water the plants",
         ),
         intents = {
             on<NotesUiIntent.UpdateDraft> { intent -> setUiState { copy(draft = intent.text) } }
@@ -13271,10 +13271,10 @@ fun SessionMenu(content: @Composable () -> Unit) {
     viewModel.NavigateWithKore()
     Column {
         TextButton(onClick = { viewModel.execUiIntent(intent = SessionMenuIntent.OpenNotes) }) {
-            Text(text = "Notas")
+            Text(text = "Notes")
         }
         TextButton(onClick = { viewModel.execUiIntent(intent = SessionMenuIntent.OpenAbout) }) {
-            Text(text = "Acerca de")
+            Text(text = "About")
         }
         content()
     }
@@ -13884,7 +13884,7 @@ Para cambiarlo sin cerrar el elemento, usa `enableOrReplace()`. Para elegir la c
 `enableUiSubstate` con su `KClass`. `disableUiSubstate<T>()` cierra la clave correspondiente.
 
 Con `enable(duration = …)` el runtime reemplaza el valor, reinicia su temporizador y cierra el substate al
-vencer el plazo. En «Acerca de», el aviso `ResetDone` se habilita durante dos segundos.
+vencer el plazo. En «About», el aviso `ResetDone` se habilita durante dos segundos.
 
 ## Renderizar un substate
 
@@ -13901,7 +13901,7 @@ vencer el plazo. En «Acerca de», el aviso `ResetDone` se habilita durante dos 
 snackbarHost = {
     SnackbarHostUiSubstate(defaultDuration = 3.seconds) {
         SnackbarUiSubstate<NotesUiSubstate.NoteAdded> { added ->
-            Snackbar(modifier = Modifier.padding(all = 16.dp)) { Text(text = "Nota agregada: ${added.text}") }
+            Snackbar(modifier = Modifier.padding(all = 16.dp)) { Text(text = "Note added: ${added.text}") }
         }
     }
 },
@@ -13928,7 +13928,7 @@ su propio handler. Al llamar a `ErrorNotice(...).enable()`, el valor pertenece a
 
 Punto de control
 
-Abre «Borrar» en una nota y cancela. La nota sigue en la lista. Confirma el borrado en el siguiente intento
+Abre «Delete» en una nota y cancela. La nota sigue en la lista. Confirma el borrado en el siguiente intento
 y comprueba que el diálogo se cierra y la nota desaparece.
 
 Continúa con [Carga y errores](https://docs.keltam.com/kore/guias/carga-errores/).
@@ -13961,7 +13961,7 @@ suspend fun load() {
         setUiState {
             copy(
                 notes = errorResource(
-                    error = "No se pudieron cargar las notas",
+                    error = "Could not load notes",
                     cause = error,
                 ),
             )
@@ -13995,7 +13995,7 @@ if (loading) {
 val failure = state.notes as? ResourceState.Error
 if (failure != null) {
     Text(text = failure.error)
-    Button(onClick = { execUiIntent(intent = NotesUiIntent.Reload) }) { Text(text = "Reintentar") }
+    Button(onClick = { execUiIntent(intent = NotesUiIntent.Reload) }) { Text(text = "Retry") }
 }
 ```
 
@@ -14015,7 +14015,7 @@ URL: https://docs.keltam.com/kore/guias/senales/
 
 Publica un aviso con AppSignal y conecta la reacción al ciclo de vida de un ViewModel.
 
-«Acerca de» reinicia las notas. Si el ViewModel de Notas sigue escuchando, puede recargar en cuanto acaba el
+«About» reinicia las notas. Si el ViewModel de Notas sigue escuchando, puede recargar en cuanto acaba el
 reinicio, aunque el usuario ya haya vuelto a la lista. Ambas pantallas conocen la clave `NOTES_CHANGED`
 de la demo, cuyo valor es `"notes.changed"`.
 
@@ -14081,7 +14081,7 @@ repositorio. Prueba los mappers como funciones puras.
 
 El módulo `fixture` reúne los builders de modelos que comparten los tests de `data` y `ui`.
 Los builders de `Params` y `Result` de cada caso de uso viven junto a su test en `commonTest` de `domain`.
-Puedes sobrescribir los valores por defecto, como en `buildNote(text = "Regar")`.
+Puedes sobrescribir los valores por defecto, como en `buildNote(text = "Water plants")`.
 
 ## Probar el mismo dispatch que usa Koin
 
@@ -14168,7 +14168,7 @@ El filtro espera a que el usuario deje de escribir. Con el reloj virtual puedes 
 esa espera y después del debounce. Parte de un ViewModel inicializado con dos notas.
 
 ```kotlin
-viewModel.execUiIntent(intent = NotesUiIntent.UpdateFilter(text = "ana"))
+viewModel.execUiIntent(intent = NotesUiIntent.UpdateFilter(text = "anna"))
 runCurrent()
 assertEquals(
     expected = 2,
@@ -14180,7 +14180,7 @@ assertEquals(
     expected = listOf(
         element = buildNote(
             id = 2,
-            text = "Llamar a Ana",
+            text = "Call Anna",
         ),
     ),
     actual = (viewModel.uiState.visibleNotes as ResourceState.Success).data,
@@ -14261,14 +14261,14 @@ Solo la prueba de pantalla registra esa instancia en Koin y lo cierra en `@After
 @OptIn(ExperimentalTestApi::class)
 class NotesScreenTest {
     @AfterTest
-    fun cerrarKoin() {
+    fun stopKoinAfterTest() {
         stopKoin()
     }
 
     @Test
-    fun `Dada una lista vacia cuando se agrega una nota entonces aparece en pantalla`() = runComposeUiTest {
+    fun givenEmptyList_whenAddingNote_thenShowsNote() = runComposeUiTest {
         val repository = mock<NotesRepository>()
-        val note = buildNote(text = "Regar")
+        val note = buildNote(text = "Water plants")
         everySuspend { repository.notes() } returns Output.Success(data = emptyList())
         everySuspend { repository.add(text = note.text) } returns Output.Success(data = note)
         val vm = notesViewModel(repository = repository)
@@ -14540,7 +14540,7 @@ cada interfaz encuentre su cliente entre los módulos cargados y que cada regist
 ```kotlin
 @HttpClientInstance
 fun notesClient(): HttpClient = HttpClient {
-    defaultRequest { url(urlString = "https://notas.example/") }
+    defaultRequest { url(urlString = "https://notes.example/") }
     install(plugin = ContentNegotiation) { json() }
 }
 ```
@@ -14654,7 +14654,7 @@ fun readsNotes() = runTest {
             actual = request.url.encodedPath,
         )
         respond(
-            content = """[{"id":1,"text":"Comprar pan"}]""",
+            content = """[{"id":1,"text":"Buy bread"}]""",
             headers = headersOf(
                 name = HttpHeaders.ContentType,
                 value = "application/json",
@@ -14671,7 +14671,7 @@ fun readsNotes() = runTest {
                 data = listOf(
                     element = Note(
                         id = 1,
-                        text = "Comprar pan",
+                        text = "Buy bread",
                     ),
                 ),
             ),
@@ -17082,7 +17082,7 @@ nombre calificado, y un objeto JSON con los argumentos.
 ```kotlin
 viewModel.dispatch(
     type = "com.ejemplo.notas.features.notes.ui.notes.NotesUiIntent.Edit",
-    json = """{"text":"Comprar pan"}""",
+    json = """{"text":"Buy bread"}""",
 )
 ```
 
@@ -17367,7 +17367,7 @@ val main = driver
     .first { it["host"]?.jsonPrimitive?.content == MainHost.serialName }
 val result = driver.dispatch(
     type = "update-draft",
-    json = """{"text":"Comprar pan"}""",
+    json = """{"text":"Buy bread"}""",
     screen = main.getValue(key = "screen").jsonPrimitive.content,
 )
 ```
