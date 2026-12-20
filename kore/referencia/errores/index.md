@@ -20,21 +20,21 @@ Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign
 
 - Error · Estilo de Kotlin
 
-  \[Kore\] E3: nombra el argumento: `<nombre> = …`
+  \[Kore\] E3: name the argument: `<name> = …`
 
   **Qué hacer** · Escribe el nombre del parámetro o ejecuta `koreNameArguments` y luego `spotlessApply`.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-d0001)
 - Error · Estilo de Kotlin
 
-  \[Kore\] La migración koreNameArguments requiere Kotlin 2.5.x. Versión actual: \<versión\>.
+  \[Kore\] The koreNameArguments migration requires Kotlin 2.5.x. Current version: \<version\>.
 
   **Qué hacer** · Ejecuta la migración con Kotlin 2.5.x.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/referencia/errores/#kore-d0002)
 - Aviso · Estilo de Kotlin
 
-  \[Kore\] E3 desactivado: requiere Kotlin 2.5.x, el proyecto usa \<versión\>.
+  \[Kore\] E3 disabled: requires Kotlin 2.5.x, but the project uses \<version\>.
 
   **Qué hacer** · Usa Kotlin 2.5.x para activar E3 o silencia el aviso con `kore { namedArguments = false }`.
 
@@ -46,7 +46,7 @@ Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign
 
 - Aviso · Mocks
 
-  \[Kore\] Mokkery desactivado: requiere Kotlin 2.5.x, el proyecto usa \<versión\>.
+  \[Kore\] Mokkery disabled: requires Kotlin 2.5.x, but the project uses \<version\>.
 
   **Qué hacer** · Usa Kotlin 2.5.x o desactiva los mocks con `kore { mocks = false }`.
 
@@ -1616,25 +1616,25 @@ Si una acción usa una ruta o un tipo de resultado fuera de su contrato, `Naviga
 
 | Mensaje | Qué hacer |
 | --- | --- |
-| Kore (`<proyecto>`) requiere Gradle 9.6.0 o posterior. | Actualizar el wrapper. |
-| Kore (`<proyecto>`): el plugin de aplicación no coincide con la capa `<capa>`. Declara `kore { app() }` o mueve el módulo a `:apps:<nombre>`. | Declarar `app()` o usar la ruta de una app. |
-| Kore (`<proyecto>`): feature(…) requiere layer(…) si la ruta no identifica una capa. | Declarar `layer(...)` o usar una ruta reconocida. |
-| Kore (`<proyecto>`): el design system requiere KSP. Declara el plugin com.google.devtools.ksp. | Dejar KSP disponible para el launcher Android. |
-| El nombre de la feature de Kore no puede estar vacío. | Pasar un nombre a `feature(...)`. |
+| Kore (`<project>`) requires Gradle 9.6.0 or later. | Actualizar el wrapper. |
+| Kore (`<project>`): the application plugin does not match layer `<layer>`. Declare `kore { app() }` or move the module to `:apps:<name>`. | Declarar `app()` o usar la ruta de una app. |
+| Kore (`<project>`): feature(…) requires layer(…) if the path does not identify a layer. | Declarar `layer(...)` o usar una ruta reconocida. |
+| Kore (`<project>`): the design system requires KSP. Apply the com.google.devtools.ksp plugin. | Dejar KSP disponible para el launcher Android. |
+| The Kore feature name cannot be blank. | Pasar un nombre a `feature(...)`. |
 
-Los diagnósticos de `koreCheckModules` comienzan con `Kore (<proyecto>): <configuración> → <dependencia>.`
+Los diagnósticos de `koreCheckModules` comienzan con `Kore (<project>): <configuration> → <dependency>.`
 y añaden una regla y su corrección.
 
 | Regla | Qué hacer |
 | --- | --- |
-| fixture solo se admite en configuraciones de test. | Mover la dependencia a un source set de test. |
-| core no puede depender de features. / navigation no puede depender de features. | Mover el contrato compartido a `core`. |
-| fixture solo puede depender del domain de su feature. | Usar el contrato de su propio `domain`. |
-| Una feature no puede depender de ui ni de data de otra feature. | Depender de su `domain`. |
-| domain solo puede depender del domain de otras features. | Extraer el contrato a un `domain`. |
-| data solo puede depender de domain y core. | Usar un contrato en `domain` o un módulo de `core`. |
-| ui solo puede depender de domain, core, navigation y design. | Declarar el contrato en `domain` y conectarlo en `app`. |
-| design solo puede depender de core y design. | Mover el contrato a `core` o declarar la capa del destino. |
-| `<capa>` no puede depender de design. | Usar `design` desde `ui`, `app` o `navigation`. |
+| fixture is only allowed in test configurations. | Mover la dependencia a un source set de test. |
+| core cannot depend on feature modules. / navigation cannot depend on feature modules. | Mover el contrato compartido a `core`. |
+| fixture can only depend on its own feature’s domain. | Usar el contrato de su propio `domain`. |
+| A feature cannot depend on ui or data from another feature. | Depender de su `domain`. |
+| domain can only depend on the domain of other features. | Extraer el contrato a un `domain`. |
+| data can only depend on domain and core. | Usar un contrato en `domain` o un módulo de `core`. |
+| ui can only depend on domain, core, navigation and design. | Declarar el contrato en `domain` y conectarlo en `app`. |
+| design can only depend on core and design. | Mover el contrato a `core` o declarar la capa del destino. |
+| `<layer>` cannot depend on design. | Usar `design` desde `ui`, `app` o `navigation`. |
 
 Consulta el [grafo de capas](https://docs.keltam.com/kore/guias/organizacion/#dependencias-de-proyecto).
