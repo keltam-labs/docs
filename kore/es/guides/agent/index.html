@@ -72,6 +72,9 @@ La app aporta las instrucciones y los permisos. Para montar una interfaz con los
 de Kore, consulta la <a href="/kore/es/guides/kore-agent-ui/">guía del chat</a>.</p>
 <p>El modelo recibe el JSON de las herramientas. En <code dir="auto">kore_dispatch</code> ve el tipo de cada efecto y, cuando está
 disponible, su contenido serializado en <code dir="auto">effects[].content</code>.</p>
+<p>Para llegar a un destino, el modelo puede consultar <code dir="auto">kore_route</code> con su nombre serial en <code dir="auto">to</code>.
+Si <code dir="auto">direct</code> es <code dir="auto">true</code>, <code dir="auto">inputSchema</code> describe los argumentos de <code dir="auto">kore_navigate</code>. Para seguir <code dir="auto">path</code>,
+consulta <code dir="auto">kore_screen</code> antes de cada paso y usa el ID de instancia al despachar.</p>
 <p>Si tu app consulta el <a href="/kore/es/guides/driver/">driver</a>
 directamente, usa <code dir="auto">KoreDriverScreen.Visible.host</code> para despachar en Kotlin y la cadena <code dir="auto">host</code> de
 <code dir="auto">kore_screen</code> para llamar a las herramientas.</p>

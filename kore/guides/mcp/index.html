@@ -138,6 +138,11 @@ connect it to the computer and authorize the debugging connection on the device.
 <td>Object with state, effects and navigation.</td>
 </tr>
 <tr>
+<td><code dir="auto">kore_route</code></td>
+<td><code dir="auto">to</code>, (<code dir="auto">app</code>, <code dir="auto">host</code>)</td>
+<td>Direct access, argument schema if direct, and intent path.</td>
+</tr>
+<tr>
 <td><code dir="auto">kore_navigate</code></td>
 <td><code dir="auto">app</code>, <code dir="auto">type</code>, <code dir="auto">json</code></td>
 <td>Navigation object for the destination with serial name <code dir="auto">type</code>.</td>
@@ -171,17 +176,17 @@ connect it to the computer and authorize the debugging connection on the device.
 </table></div>
 <div class="sl-heading-wrapper level-h3"><h3 id="choose-the-session">Choose the session</h3><a class="sl-anchor-link" href="#choose-the-session"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Choose the session”</span></a></div>
 <ul>
-<li><strong>No apps.</strong> Omit <code dir="auto">app</code> in <code dir="auto">kore_spec</code> to query the project spec. <code dir="auto">kore_screen</code> and
+<li><strong>No apps.</strong> Omit <code dir="auto">app</code> in <code dir="auto">kore_spec</code> to query the project spec. <code dir="auto">kore_screen</code>, <code dir="auto">kore_route</code> and
 <code dir="auto">kore_history</code> return <code dir="auto">no app connected</code> if the bridge is available.</li>
-<li><strong>One app.</strong> You can omit <code dir="auto">app</code> in <code dir="auto">kore_screen</code>, <code dir="auto">kore_history</code> and <code dir="auto">kore_spec</code>. They use the connected session.</li>
-<li><strong>Several apps.</strong> Pass the session ID in <code dir="auto">app</code> for those three tools. Get the ID with <code dir="auto">kore_apps</code>.</li>
+<li><strong>One app.</strong> You can omit <code dir="auto">app</code> in <code dir="auto">kore_screen</code>, <code dir="auto">kore_route</code>, <code dir="auto">kore_history</code> and <code dir="auto">kore_spec</code>. They use the connected session.</li>
+<li><strong>Several apps.</strong> Pass the session ID in <code dir="auto">app</code> for those four tools. Get the ID with <code dir="auto">kore_apps</code>.</li>
 </ul>
 <p><code dir="auto">kore_dispatch</code>, <code dir="auto">kore_navigate</code> and <code dir="auto">kore_back</code> always require <code dir="auto">app</code>. If the app reconnects, call
 <code dir="auto">kore_apps</code> again. The <code dir="auto">kore://spec</code> resource returns the project spec as JSON, the same spec that <code dir="auto">kore docs</code> reads.</p>
 <p><code dir="auto">kore_find</code> and <code dir="auto">kore_explain</code> query the project even when an app is connected. They use <code dir="auto">docs/kore/index.jsonl</code>
 if it exists and the project spec otherwise. The CLI can reuse the spec and index between queries.
 Use <code dir="auto">"refresh": true</code> in <code dir="auto">kore_find</code> to reload the index, or in <code dir="auto">kore_spec</code> with no apps to reload
-the project spec from disk. The option doesn’t reload the spec published by a session.</p>
+the project spec from disk. A connected driver filters <code dir="auto">kore_spec</code> on each call, regardless of <code dir="auto">refresh</code>.</p>
 <p>In the <code dir="auto">kore_navigate</code> schema the app publishes, <code dir="auto">type.enum</code> contains the navigable destinations.
 <code dir="auto">type.description</code> lists each destination on one line as <code dir="auto">serial name: description</code> or just its serial name.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="response-fields">Response fields</h3><a class="sl-anchor-link" href="#response-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Response fields”</span></a></div>
@@ -241,7 +246,9 @@ and the arguments as an object in <code dir="auto">json</code>. Check the state 
 <p>App operations respect its guards, driver exclusions and <code dir="auto">KoreDriverPolicy</code>.
 If the session catalog omits a tool, the CLI returns <code dir="auto">forbidden</code>. Denying history disables capture
 of app navigation events. Denying the spec lets the app publish the catalog while keeping
-the spec contents private.</p>
+the spec contents private.
+If <code dir="auto">Spec</code> is allowed at connection time, the bridge sends the full document for project documentation
+and indexing, including declarations that <code dir="auto">driver = false</code> or the policy hides from <code dir="auto">kore_spec</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="files-port-and-credential">Files, port and credential</h2><a class="sl-anchor-link" href="#files-port-and-credential"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Files, port and credential”</span></a></div>
 <p>The WebSocket server listens on <code dir="auto">127.0.0.1</code>. The default fixed port is <strong>37941</strong>.
 If the port is busy, the CLI reports it on stderr and retries in the background.

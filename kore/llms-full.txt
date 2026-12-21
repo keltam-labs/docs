@@ -17175,6 +17175,7 @@ Pass arguments as a JSON object. Fields in parentheses are optional.
 | `kore_apps` | `{}` | List of sessions. `id`, `name`, `platform` and `version` are strings. |
 | `kore_screen` | (`app`) | Object with `app` (string) and `screens` (list of screens). |
 | `kore_dispatch` | `app`, `type`, `json`, `screen`, (`host`) | Object with state, effects and navigation. |
+| `kore_route` | `to`, (`app`, `host`) | Direct access, argument schema if direct, and intent path. |
 | `kore_navigate` | `app`, `type`, `json` | Navigation object for the destination with serial name `type`. |
 | `kore_back` | `app`, (`host`) | Navigation object. Without `host`, it goes back on the main host. |
 | `kore_history` | (`app`) | List of navigation events. |
@@ -17184,10 +17185,10 @@ Pass arguments as a JSON object. Fields in parentheses are optional.
 
 ### Choose the session
 
-- **No apps.** Omit `app` in `kore_spec` to query the project spec. `kore_screen` and
+- **No apps.** Omit `app` in `kore_spec` to query the project spec. `kore_screen`, `kore_route` and
   `kore_history` return `no app connected` if the bridge is available.
-- **One app.** You can omit `app` in `kore_screen`, `kore_history` and `kore_spec`. They use the connected session.
-- **Several apps.** Pass the session ID in `app` for those three tools. Get the ID with `kore_apps`.
+- **One app.** You can omit `app` in `kore_screen`, `kore_route`, `kore_history` and `kore_spec`. They use the connected session.
+- **Several apps.** Pass the session ID in `app` for those four tools. Get the ID with `kore_apps`.
 
 `kore_dispatch`, `kore_navigate` and `kore_back` always require `app`. If the app reconnects, call
 `kore_apps` again. The `kore://spec` resource returns the project spec as JSON, the same spec that `kore docs` reads.
@@ -17195,7 +17196,7 @@ Pass arguments as a JSON object. Fields in parentheses are optional.
 `kore_find` and `kore_explain` query the project even when an app is connected. They use `docs/kore/index.jsonl`
 if it exists and the project spec otherwise. The CLI can reuse the spec and index between queries.
 Use `"refresh": true` in `kore_find` to reload the index, or in `kore_spec` with no apps to reload
-the project spec from disk. The option doesn’t reload the spec published by a session.
+the project spec from disk. A connected driver filters `kore_spec` on each call, regardless of `refresh`.
 
 In the `kore_navigate` schema the app publishes, `type.enum` contains the navigable destinations.
 `type.description` lists each destination on one line as `serial name: description` or just its serial name.
@@ -17303,6 +17304,8 @@ App operations respect its guards, driver exclusions and `KoreDriverPolicy`.
 If the session catalog omits a tool, the CLI returns `forbidden`. Denying history disables capture
 of app navigation events. Denying the spec lets the app publish the catalog while keeping
 the spec contents private.
+If `Spec` is allowed at connection time, the bridge sends the full document for project documentation
+and indexing, including declarations that `driver = false` or the policy hides from `kore_spec`.
 
 ## Files, port and credential
 
@@ -17417,9 +17420,37 @@ The timeout includes time spent waiting in the intent queue and the router.
   the router. Its JSON contains only the `status` field.
 
 `navigate` and `back` go through the guards. In Kotlin, their result includes the outcome in `outcome`
-when the destination is visible. `spec()` returns the app’s static contract. `history()` returns a
+when the destination is visible. `spec()` returns the filtered app contract. `history()` returns a
 `Flow<List<KoreNavigationEvent>>`. It checks the policy when collection starts and on every router
 emission. It emits only changes to the visible list. Use `driver.history().first()` for a snapshot.
+
+## Find a route
+
+Use `driver.route(to = "note")` or call `kore_route` with `{"to":"note"}`. Supply the route serial name.
+The host defaults to `MainHost`. Unknown and hidden destinations return `unknown_route`.
+An unknown or ambiguous host name returns `unknown_host`.
+
+- When `direct` is `true`, pass `to` as the `type` of `kore_navigate` and build `json` from the destination’s
+  `inputSchema`. Navigation validates arguments and runs guards.
+- `path` is the shortest intent path from the active screen, even when direct access is available.
+  It is `[]` at the destination. Otherwise, it is `null` if the active screen is missing, hidden or lacks
+  a live ViewModel, or if there is no path.
+  Ties follow intent order in the spec, then the order of `navigatesTo`.
+- Each step identifies the host where you must dispatch the intent. For example, in
+  `{"host":"app.Panel","screen":"home","intent":"open","to":"note"}`, `screen` is the route serial name.
+  Read `kore_screen` on that host for the instance ID and intent arguments. Pass the host and ID to
+  `kore_dispatch`. Check the active screen again before continuing. The next step may use another host.
+- The search stops at intermediate screens whose host depends on the window size. If a step’s host
+  has no name, `kore_route` returns `path: null`. Kotlin steps expose the host key directly.
+
+`spec()` and `kore_spec` require `Spec` permission. They preserve the document version and order.
+They include only visible screens, their graphs and visible targets in `navigatesTo`. They omit ViewModels
+used only by hidden screens. A shared ViewModel lists an intent if at least one visible screen allows
+dispatching it.
+
+Even when `Spec` is denied, `kore_route` reveals the intents and destinations of visible screens along the path.
+Each step requires `Screen` for both screens and `Dispatch` for the intent on the source screen.
+`Navigate` controls direct access independently of whether an action can reach the destination.
 
 ## Tools and limits
 
@@ -17432,6 +17463,7 @@ Failures include `error.code` and `error.message`.
 | --- | --- |
 | `kore_screen` | `{}` |
 | `kore_dispatch` | `type`, `json`, `screen` and optional `host` |
+| `kore_route` | `to` and optional `host` |
 | `kore_navigate` | `type` and `json` |
 | `kore_back` | Optional `host` |
 | `kore_history` | `{}` |
@@ -17506,6 +17538,10 @@ see the [chat guide](https://docs.keltam.com/kore/guides/kore-agent-ui/).
 
 The model receives tool JSON. In `kore_dispatch` it sees each effect type and, when available,
 the serialized fields in `effects[].content`.
+
+To reach a destination, the model can call `kore_route` with its serial name in `to`.
+When `direct` is `true`, `inputSchema` describes the arguments for `kore_navigate`. To follow `path`,
+read `kore_screen` before each step and use the instance ID for dispatch.
 
 If your app queries the [driver](https://docs.keltam.com/kore/guides/driver/) directly,
 use `KoreDriverScreen.Visible.host` for Kotlin dispatch and the `host` string from `kore_screen` for tool calls.
@@ -17641,7 +17677,7 @@ If you render the entire UI, use `items` for messages and steps, `input` for the
 
 ## Confirm tool calls
 
-The default policy allows `kore_screen`, `kore_history` and `kore_spec`.
+The default policy allows `kore_screen`, `kore_route`, `kore_history` and `kore_spec`.
 Dispatch, navigation and other tools wait for confirmation. The card shows the intent
 description and its arguments, or the destination route and its arguments.
 A custom UI can show the same text with `AgentChatApproval.description`. You can adjust

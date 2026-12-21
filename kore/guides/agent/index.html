@@ -72,6 +72,9 @@ The app supplies instructions and permissions. To build a UI with Kore component
 see the <a href="/kore/guides/kore-agent-ui/">chat guide</a>.</p>
 <p>The model receives tool JSON. In <code dir="auto">kore_dispatch</code> it sees each effect type and, when available,
 the serialized fields in <code dir="auto">effects[].content</code>.</p>
+<p>To reach a destination, the model can call <code dir="auto">kore_route</code> with its serial name in <code dir="auto">to</code>.
+When <code dir="auto">direct</code> is <code dir="auto">true</code>, <code dir="auto">inputSchema</code> describes the arguments for <code dir="auto">kore_navigate</code>. To follow <code dir="auto">path</code>,
+read <code dir="auto">kore_screen</code> before each step and use the instance ID for dispatch.</p>
 <p>If your app queries the <a href="/kore/guides/driver/">driver</a> directly,
 use <code dir="auto">KoreDriverScreen.Visible.host</code> for Kotlin dispatch and the <code dir="auto">host</code> string from <code dir="auto">kore_screen</code> for tool calls.</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="kotlin"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">com.keltam.kore.agent.ClaudeClient</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">com.keltam.kore.agent.KoreAgent</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">com.keltam.kore.driver.KoreDriver</span></div></div><div class="ec-line"><div class="code">
