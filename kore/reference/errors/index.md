@@ -2,13 +2,14 @@
 
 Find Kore compiler messages and learn how to fix each issue.
 
-Kore prefixes diagnostics with `[Kore]`. Values in angle brackets, such as `<X>`, stand for data the
-processor inserts into the message. If KSP finds errors, it reports them and skips code generation.
+The Kore processor prefixes its error messages with `[Kore]`. In this catalog, placeholders such as
+`<X>` stand for values from your code. If the processor finds errors, it reports them and skips code
+generation for that module.
 
 The catalog includes errors and warnings about [E3 and Kotlin compatibility](https://docs.keltam.com/kore/reference/plugin/#named-arguments-and-formatting).
 
 Search by annotation, such as `@QueueKey`, `@RemoteDS` or `@DtoMapper`, or paste a line from the build.
-KSP emits messages in English. Search also recognizes older messages in Spanish.
+KSP emits messages in English. The search also recognizes Spanish messages from earlier versions.
 
 In `@Single`, `@Factory`, `@HttpClientInstance` and `@Named`, a name consisting only of whitespace causes
 a compile-time error. To use the unnamed registration, omit `name` on the provider and `@Named` on the
@@ -29,7 +30,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] The koreNameArguments migration requires Kotlin 2.5.x. Current version: \<version\>.
 
-  **Fix** · Run the migration with Kotlin 2.5.x.
+  **Fix** · Run `koreNameArguments` with Kotlin 2.5.x.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0002)
 - Warning · Kotlin style
@@ -95,21 +96,21 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] This Gradle module uses Kore but has no entry point. Pass kore.moduleId (the com.keltam.kore plugin does this) or declare @KoreModule
 
-  **Fix** · Apply the plugin or pass the id to KSP.
+  **Fix** · Apply the Kore plugin or pass `kore.moduleId` to KSP.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0010)
 - Error · Options and discovery
 
   \[Kore\] kore.moduleId cannot be empty
 
-  **Fix** · Pass a unique id with at least one non-whitespace character.
+  **Fix** · Use a unique ID with at least one non-whitespace character.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0011)
 - Error · Options and discovery
 
   \[Kore\] Multiple hints have the same id '`<id>`': `<classes>`
 
-  **Fix** · Give each dependency a unique id.
+  **Fix** · Give each dependency a unique ID.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0012)
 - Error · Options and discovery
@@ -123,21 +124,21 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] kore.moduleId '`<id>`' conflicts with the hint for '`<other id>`' (`<class>`)
 
-  **Fix** · Check for duplicate ids or generated classes and whether a dependency already includes this id.
+  **Fix** · Check for duplicate IDs or generated class names. A dependency may already include this ID.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0014)
 - Error · Options and discovery
 
   \[Kore\] kore.exclude lists `<id>`, but its hint was not found
 
-  **Fix** · Correct the id or check which dependencies are visible.
+  **Fix** · Check the ID and make sure KSP can see the dependency.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0015)
 - Error · Options and discovery
 
   \[Kore\] kore.exclude cannot remove `<id>` while `<ids>` remain included: each of these hints includes `<id>`
 
-  **Fix** · Also exclude the hints that include it or recompile them without that inclusion.
+  **Fix** · Exclude the modules whose hints include that ID, or recompile them without that dependency.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0016)
 
@@ -311,7 +312,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @KoreModel must annotate a class
 
-  **Fix** · Annotate the ViewModel class.
+  **Fix** · Annotate the view model class.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0040)
 - Error · ViewModels
@@ -325,14 +326,14 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @KoreModel `<X>` cannot be generic or inner because Koin calls its constructor
 
-  **Fix** · Remove the type parameters or move the class to the top level.
+  **Fix** · Remove the type parameters or move the inner class to the top level and drop `inner`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0042)
 - Error · ViewModels
 
   \[Kore\] @KoreModel `<X>` must be public or internal because the generated Koin module instantiates it
 
-  **Fix** · Make the ViewModel and all enclosing declarations public or `internal`.
+  **Fix** · Make the view model and all enclosing declarations public or `internal`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0043)
 - Error · ViewModels
@@ -381,7 +382,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] The constructor of @KoreModel `<X>` must be public or internal because the generated Koin module calls it
 
-  **Fix** · Remove `private` from the constructor.
+  **Fix** · Make the constructor public or `internal`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0050)
 
@@ -391,7 +392,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @Action `<X>` is outside a class annotated with @KoreModel and would never be called
 
-  **Fix** · Move the action into the ViewModel or annotate the ViewModel with `@KoreModel`.
+  **Fix** · Move the action into the view model or annotate the view model with `@KoreModel`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0051)
 - Error · Actions
@@ -405,14 +406,14 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @Action `<X>` does not support context parameters
 
-  **Fix** · Inject dependencies through the ViewModel constructor.
+  **Fix** · Inject dependencies through the view model constructor.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0053)
 - Error · Actions
 
   \[Kore\] @Action `<X>` cannot be an extension or generic
 
-  **Fix** · Use a regular member function.
+  **Fix** · Declare a member function without an extension receiver or type parameters.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0054)
 - Error · Actions
@@ -426,14 +427,14 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] `<I>` in @Action `<X>` is not an intent of `<Root>`
 
-  **Fix** · Specify intents from the ViewModel's sealed hierarchy.
+  **Fix** · Specify intents from the view model's sealed hierarchy.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0056)
 - Error · Actions
 
   \[Kore\] The parameter of @Action `<X>` must be `<T>`
 
-  **Fix** · Use the intent type or a common supertype for multiple intents.
+  **Fix** · Use a non-null intent type or a non-null common supertype for multiple intents.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0057)
 - Error · Actions
@@ -478,7 +479,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @KoreScreen requires an accessible top-level composable without a receiver or type parameters
 
-  **Fix** · Declare a public or internal top-level function without a receiver or type parameters.
+  **Fix** · Declare a public or `internal` top-level function without a receiver or type parameters.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0063)
 - Error · Navigation
@@ -513,7 +514,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] ViewModel `<VM>` must be accessible from the generated registry
 
-  **Fix** · Use a public or internal class in the module.
+  **Fix** · Use a public class or an `internal` class in the same module.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0068)
 - Error · Navigation
@@ -527,7 +528,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] Missing @KoreModel on `<VM>`
 
-  **Fix** · Annotate the ViewModel with `@KoreModel`.
+  **Fix** · Annotate the view model with `@KoreModel`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0070)
 - Error · Navigation
@@ -548,7 +549,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @KoreScreen route `<R>` must be @Serializable
 
-  **Fix** · Annotate the route and enable Kotlin serialization.
+  **Fix** · Annotate the route with `@Serializable` and enable Kotlin serialization.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0073)
 - Error · Navigation
@@ -597,7 +598,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] Missing required fields in the deepLink path: \<fields\>. Use deepLink = "\<pattern\>"
 
-  **Fix** · Add each field without a default to the path as `{field}`. Fields with defaults can go in the query.
+  **Fix** · Include each required field in the path as `{field}`. This includes fields marked `@Required` even if they have defaults. Optional fields can go in the query.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0080)
 - Error · Navigation
@@ -653,14 +654,14 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @KoreShell requires a top-level @Composable function with content: @Composable () -\> Unit and defaults for all other parameters
 
-  **Fix** · Adjust the shell composable's signature.
+  **Fix** · Declare a top-level `@Composable` function with `content: @Composable () -> Unit` and defaults for all other parameters.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0088)
 - Error · Navigation
 
   \[Kore\] @KoreTransition requires an accessible object that implements NavTransition
 
-  **Fix** · Declare the implementation as a visible object.
+  **Fix** · Declare a visible object that implements `NavTransition`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0089)
 - Error · Navigation
@@ -716,14 +717,14 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] The Navigator of @Action `<X>` must follow the intent
 
-  **Fix** · Place it at the end of the signature.
+  **Fix** · Put `Navigator` last, after the intent if present.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0097)
 - Error · Navigation
 
   \[Kore\] @Action `<X>` takes the intent or no argument, with an optional trailing Navigator
 
-  **Fix** · Adjust the action signature to match these parameters.
+  **Fix** · Accept the intent or omit it. If the action needs a `Navigator`, put it last.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0098)
 - Error · Navigation
@@ -762,7 +763,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   **Fix** · Annotate the state with `@Serializable` if the driver needs its values.
 
-  **When it appears** · The module includes `kore-driver` and the exposed screen uses a state without a serializer.
+  **When it appears** · The module includes `kore-driver` and the exposed screen uses a state without `@Serializable`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0103)
 - Warning · Navigation
@@ -778,7 +779,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] UiEffect type `<type>` `<reason>`. The driver only publishes its type.
 
-  **Fix** · Use non-generic final classes or objects that are public or internal to this module. Check their enclosing declarations too.
+  **Fix** · Use a sealed hierarchy with final leaves, a final class or an object. Remove type parameters from the root and leaves. Make the types and their enclosing declarations public or `internal` to the same module.
 
   **When it appears** · The root or a leaf is generic, inaccessible or allows unsealed subclassing.
 
@@ -834,7 +835,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] `<field>`: @Min must be less than or equal to @Max
 
-  **Fix** · Put the bounds in ascending order.
+  **Fix** · Set the minimum to a value less than or equal to the maximum.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0109)
 - Error · Field constraints
@@ -855,7 +856,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] `<field>`: @DecimalMin must be less than or equal to @DecimalMax
 
-  **Fix** · Put the bounds in ascending order.
+  **Fix** · Set the minimum to a value less than or equal to the maximum.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0112)
 - Error · Field constraints
@@ -876,14 +877,14 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] `<field>`: @`<Length or Size>` requires nonnegative bounds and min ≤ max
 
-  **Fix** · Use nonnegative bounds in ascending order.
+  **Fix** · Use nonnegative bounds with `min ≤ max`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0115)
 - Error · Field constraints
 
   \[Kore\] `<field>`: @Pattern requires @Length(max = …) on the same field, for example @Length(max = 100)
 
-  **Fix** · Add an explicit maximum.
+  **Fix** · Add `@Length(max = …)` to the same field.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0116)
 - Error · Field constraints
@@ -921,7 +922,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @HttpClientInstance `<X>` must be public or internal because the generated Koin module calls it
 
-  **Fix** · Make it public or internal.
+  **Fix** · Make the function public or `internal`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0121)
 - Error · Ktor HTTP clients
@@ -949,7 +950,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @HttpClientInstance `<X>` must return HttpClient
 
-  **Fix** · Return the non-null Ktor type.
+  **Fix** · Return a non-null `io.ktor.client.HttpClient`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0125)
 - Error · Ktor HTTP clients
@@ -987,7 +988,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @RemoteDS `<X>` must be named \<Base\>RemoteDS
 
-  **Fix** · Give the interface the `RemoteDS` suffix.
+  **Fix** · Use a base name followed by `RemoteDS`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0130)
 - Error · HTTP remote data sources
@@ -1022,7 +1023,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @RemoteDS `<X>` requires an accessible function without a receiver, type parameters or context parameters
 
-  **Fix** · Adjust the contract signature.
+  **Fix** · Use an accessible function without a receiver, type parameters or context parameters.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0135)
 - Error · HTTP remote data sources
@@ -1064,7 +1065,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @RemoteDS `<X>` parameter `<p>` cannot be vararg
 
-  **Fix** · Use a regular parameter. `@Query` also accepts an `Iterable`.
+  **Fix** · Remove `vararg`. For repeated `@Query` values, use an `Iterable`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0141)
 - Error · HTTP remote data sources
@@ -1078,7 +1079,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @RemoteDS `<X>` @Url requires a non-null String or Url
 
-  **Fix** · Use one of these types for the dynamic URL.
+  **Fix** · Use a non-null `String` or `Url` for the dynamic URL.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0143)
 - Error · HTTP remote data sources
@@ -1221,7 +1222,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @DtoMapper `<X>` must be a public or internal top-level extension without parameters, type parameters or suspend
 
-  **Fix** · Adjust the function to match the mapper signature.
+  **Fix** · Declare a public or `internal` top-level extension without value, type or context parameters. Omit `suspend`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0163)
 - Error · DTO mappers
@@ -1266,21 +1267,21 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @UseCase `<X>` allows at most one invoke parameter whose class is in the same package
 
-  **Fix** · Group the local data into one parameter.
+  **Fix** · Group the values whose types come from the use case’s package into one `invoke` parameter.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0169)
 - Error · Use cases
 
   \[Kore\] @UseCase `<X>`: parameter class `<type>` must be named `<expected name>`
 
-  **Fix** · Use `<Base>Params` for the class in the same package.
+  **Fix** · Use `<Base>Params` for a class declared in the same package outside the use case.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0170)
 - Error · Use cases
 
   \[Kore\] @UseCase `<X>`: result class `<type>` must be named `<expected name>`
 
-  **Fix** · Use `<Base>Result` even inside wrappers such as `Result`.
+  **Fix** · Use `<Base>Result` for a result type declared in the same package outside the use case. This also applies inside wrappers such as `Result`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0171)
 
@@ -1332,7 +1333,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @QueueKey `<X>` must override a function of `<repository>`
 
-  **Fix** · Annotate an override of the contract.
+  **Fix** · Annotate a parameter of a function that overrides the repository contract.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0178)
 - Error · Repositories
@@ -1367,7 +1368,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @QueueKey `<X>`(`<p>`) requires a type with structural equality
 
-  **Fix** · Use a supported type and keep its equality and hash stable throughout the call.
+  **Fix** · Use a supported type. Keep equality and hash codes stable while the call waits and runs.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0183)
 - Error · Repositories
@@ -1481,7 +1482,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] `<registration>` must be public or internal because the generated Koin module calls it
 
-  **Fix** · Remove `private`.
+  **Fix** · Make the function public or `internal`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0198)
 - Error · @Single and @Factory
@@ -1502,7 +1503,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] `<registration>` cannot be an extension or generic
 
-  **Fix** · Use a regular function without type parameters.
+  **Fix** · Remove the extension receiver and type parameters.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0201)
 - Error · @Single and @Factory
@@ -1523,7 +1524,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] `<registration>` must return a resolved, non-null type other than Unit or Nothing
 
-  **Fix** · Correct the return type.
+  **Fix** · Return a resolved, non-null type other than `Unit` or `Nothing`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0204)
 - Error · @Single and @Factory
@@ -1547,14 +1548,14 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] `<registration>` cannot be generic or inner because Koin calls its constructor
 
-  **Fix** · Remove type parameters or move the class outside its enclosing instance.
+  **Fix** · Remove the type parameters or move the inner class to the top level and drop `inner`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0207)
 - Error · Classes Kore instantiates through constructors
 
   \[Kore\] `<registration>` must be public or internal because the generated Koin module instantiates it
 
-  **Fix** · Make the class and its enclosing declarations visible.
+  **Fix** · Declare the class and its enclosing types as public or `internal`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0208)
 - Error · Classes Kore instantiates through constructors
@@ -1599,7 +1600,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] `<X>` has Kore's `<annotations>` and Koin Annotations' @KoinViewModel, which would register it twice in Koin
 
-  **Fix** · Remove `@KoinViewModel`. For `@KoreModel`, see the ViewModel diagnostics.
+  **Fix** · Remove `@KoinViewModel`. For `@KoreModel`, see the view model diagnostics.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0214)
 - Error · Conflicts and duplicates
@@ -1612,31 +1613,32 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
 ## Navigation at startup
 
-When building the registry, Kore checks the keys declared directly in `KoreGraph` objects and the
-entries it receives from modules. Check these conditions if startup fails.
+If startup fails, check the keys in your `KoreGraph` objects and the entries each module contributes
+to the registry. Kore validates both when it builds the registry.
 
 | Diagnostic | Fix |
 | --- | --- |
 | A shell or transition implementation is missing, or a route or graph requires a guard with no implementation. | Include the module that registers the key with `@KoreShell`, `@KoreTransition` or `@KoreGuard` in the app. |
 | There are duplicate shell, transition or guard implementations. | Keep one implementation per key. Built-in transition keys already have implementations. |
 | There are duplicate routes or route serial names. | Register each route class once and use a unique serial name for each one. |
-| The start destination does not belong to the host. | Use a registered destination whose graph points to the host and is in the `graphs` selection, if specified. |
+| The start destination does not belong to the host. | Choose a registered destination whose graph points to the host. If you set `graphs`, include that graph. |
 | A controller is already mounted for the host in this scope. | Give sibling hosts distinct keys or place them in separate scopes. |
 
-If the start destination’s guard throws an exception, Kore reports it to `UncaughtIntentErrors` and
-mounts the requested start destination. Kore also reports redirect cycles and redirects that exceed
-the limit as failures.
+If a guard throws an exception at startup, Kore reports it to `UncaughtIntentErrors` and
+opens the requested start destination. A `CancellationException` propagates to the caller.
+Kore also reports redirect cycles, redirects to unregistered destinations and chains that visit
+more than 32 routes, including the initial route.
 
 If an action uses a route or result type outside its contract, `Navigator` throws
 `UndeclaredNavigationException` and identifies the action and annotation parameter.
 
 ## Gradle plugin
 
-| Message | Fix |
+| Message or excerpt | Fix |
 | --- | --- |
 | Kore (`<project>`) requires Gradle 9.6.0 or later. | Update the wrapper. |
 | Kore (`<project>`): the application plugin does not match layer `<layer>`. Declare `kore { app() }` or move the module to `:apps:<name>`. | Declare `app()` or use an app path. |
-| Kore (`<project>`): feature(…) requires layer(…) if the path does not identify a layer. | Declare `layer(...)` or use a recognized path. |
+| Kore (`<project>`): feature(…) requires layer(…) if the path does not identify a layer. | Declare `layer(...)` or use a recognized path. This warning means Kore skips module checks for this project. |
 | Kore (`<project>`): the design system requires KSP. Apply the com.google.devtools.ksp plugin. | Make KSP available to the Android launcher. |
 | The Kore feature name cannot be blank. | Pass a name to `feature(...)`. |
 

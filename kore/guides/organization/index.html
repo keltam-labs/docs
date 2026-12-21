@@ -67,17 +67,18 @@
 Use <code dir="auto">--web</code> to add JS and Wasm.</p>
 <p>The tree outlines the generated project’s configuration and modules.</p>
 <div class="expressive-code"><link rel="stylesheet" href="/kore/_astro/ec.15dnq.css"><script type="module" src="/kore/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">Notes/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── settings.gradle.kts</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── build.gradle.kts</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── gradle.properties</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── gradle/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">│   ├── libs.versions.toml</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">│   └── wrapper/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── gradlew</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── gradlew.bat</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── kore.json</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── apps/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">│   └── main/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">│       ├── build.gradle.kts</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">│       ├── src/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">│       ├── androidApp/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">│       └── iosApp/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── core/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">│   └── network/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">├── navigation/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">│   └── routes/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6edf3;--1:#1f2328">└── features/</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e6edf3;--1:#1f2328">    </span></span><span style="--0:#e6edf3;--1:#1f2328">└── notes/</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e6edf3;--1:#1f2328">        </span></span><span style="--0:#e6edf3;--1:#1f2328">├── domain/</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e6edf3;--1:#1f2328">        </span></span><span style="--0:#e6edf3;--1:#1f2328">├── data/</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e6edf3;--1:#1f2328">        </span></span><span style="--0:#e6edf3;--1:#1f2328">├── ui/</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#e6edf3;--1:#1f2328">        </span></span><span style="--0:#e6edf3;--1:#1f2328">└── fixture/</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Notes/├── settings.gradle.kts├── build.gradle.kts├── gradle.properties├── gradle/│   ├── libs.versions.toml│   └── wrapper/├── gradlew├── gradlew.bat├── kore.json├── apps/│   └── main/│       ├── build.gradle.kts│       ├── src/│       ├── androidApp/│       └── iosApp/├── core/│   └── network/├── navigation/│   └── routes/└── features/    └── notes/        ├── domain/        ├── data/        ├── ui/        └── fixture/"><div></div></button></div></figure></div>
-<p>Each multiplatform module declares its targets in its <code dir="auto">build.gradle.kts</code>. <code dir="auto">kore.json</code> stores the targets
-and Kore version that the CLI uses to generate modules. Gradle reads the Kore plugin and dependency
-versions from <code dir="auto">gradle/libs.versions.toml</code>. The project pins the Gradle version in
+<p>Each multiplatform module declares its targets in <code dir="auto">build.gradle.kts</code>. The CLI reads the targets
+and Kore version from <code dir="auto">kore.json</code> when generating modules. Gradle reads the plugin and dependency
+versions from <code dir="auto">gradle/libs.versions.toml</code>. The wrapper pins the Gradle version in
 <code dir="auto">gradle/wrapper/gradle-wrapper.properties</code>.</p>
-<p><code dir="auto">apps/main</code> brings the features together, starts Kore and hosts the <code dir="auto">NavHost</code>. Each feature layer is
-a Gradle project. The optional <code dir="auto">fixture</code> module shares model builders between <code dir="auto">data</code> and <code dir="auto">ui</code> tests.
-Keep <code dir="auto">Params</code> and <code dir="auto">Result</code> builders alongside the use case test in the <code dir="auto">domain</code> module’s <code dir="auto">commonTest</code>.</p>
+<p><code dir="auto">apps/main</code> brings the features together, starts Kore and calls <code dir="auto">KoreNavHost(start = NotesRoute)</code>.
+Each feature layer has its own Gradle project. The CLI generates a <code dir="auto">fixture</code> module for <code dir="auto">notes</code>
+so <code dir="auto">data</code> and <code dir="auto">ui</code> tests can share model builders. Other features only need <code dir="auto">fixture</code> if they share
+test data. Keep <code dir="auto">Params</code> and <code dir="auto">Result</code> builders next to the use case test in <code dir="auto">domain/src/commonTest</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="when-to-create-a-feature">When to create a feature</h2><a class="sl-anchor-link" href="#when-to-create-a-feature"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “When to create a feature”</span></a></div>
-<p>A feature groups an app capability with its own rules and contracts. If a screen or operation shares
-a feature’s vocabulary, data and rules, put it in a package in that feature. A cross-cutting capability
-with its own rules can also be a feature.</p>
+<p>Create a feature when a part of the app has its own rules and contracts, even if several other
+features use it. If a screen or operation shares an existing feature’s vocabulary, data and rules,
+put it in a package within that feature.</p>
 <div class="kore-table-scroll" tabindex="0" role="region" aria-label="Table 1 · When to create a feature"><table>
 <thead>
 <tr>
@@ -134,13 +135,14 @@ contracts in the domain layer of the feature that maintains them.</p>
 </tr>
 </tbody>
 </table></div>
-<p>The domain layer uses <code dir="auto">kore-annotations</code> and Koin registration. Keep Compose, lifecycle and HTTP clients
-in the layers that use them. See the naming rules in the <a href="/kore/guides/layers/">layers guide</a>.</p>
-<p>The brand theme and shared components live in <a href="/kore/guides/design-system/"><code dir="auto">design</code></a>.</p>
+<p>The Kore plugin adds <code dir="auto">kore-annotations</code> and Koin to the domain layer for generated registrations.
+Keep Compose, Lifecycle and HTTP clients in the layers that use them. See the
+<a href="/kore/guides/layers/">layers guide</a> for naming rules.</p>
+<p>Keep the app theme and shared components in a <a href="/kore/guides/design-system/"><code dir="auto">design</code></a> module.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="navigation">Navigation</h2><a class="sl-anchor-link" href="#navigation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Navigation”</span></a></div>
-<p>Put typed, serializable route contracts in <code dir="auto">navigation/routes</code>. The UI can use another feature’s route
-from that module. Each feature registers destinations in its own UI and the app connects the
-registrations to the <code dir="auto">NavHost</code>.</p>
+<p>Declare typed, serializable routes in <code dir="auto">navigation/routes</code> so one feature can open another’s
+screens. Register each destination in the feature’s <code dir="auto">ui</code> module. The app loads the generated
+registry for <code dir="auto">KoreNavHost</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="project-dependencies">Project dependencies</h2><a class="sl-anchor-link" href="#project-dependencies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Project dependencies”</span></a></div>
 <div class="kore-table-scroll" tabindex="0" role="region" aria-label="Table 3 · Project dependencies"><table>
 <thead>
@@ -180,14 +182,14 @@ registrations to the <code dir="auto">NavHost</code>.</p>
 </tr>
 <tr>
 <td><code dir="auto">app</code></td>
-<td>All layers.</td>
+<td>All layers except <code dir="auto">fixture</code> in production.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Reserve <code dir="auto">fixture</code> dependencies for test source sets. <code dir="auto">koreCheckModules</code> checks dependencies when you
-run <code dir="auto">check</code> and reports the project, configuration and target for each violation. The
-<a href="/kore/reference/plugin/">plugin</a> lets you choose <code dir="auto">Strict</code> (fails by default),
-<code dir="auto">Warn</code> (warns) or <code dir="auto">Off</code> (skips module validation).</p>
+<p>Use <code dir="auto">fixture</code> dependencies only in test source sets. For modules with a known layer, <code dir="auto">check</code> runs
+<code dir="auto">koreCheckModules</code>. Each violation lists the source project, configuration and target in
+<code dir="auto">build/reports/kore/modules.txt</code>. The <a href="/kore/reference/plugin/">plugin</a> defaults to <code dir="auto">Strict</code>, which
+fails the build on violations. Choose <code dir="auto">Warn</code> to report warnings or <code dir="auto">Off</code> to skip validation.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="tests-by-level">Tests by level</h2><a class="sl-anchor-link" href="#tests-by-level"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tests by level”</span></a></div>
 <div class="kore-table-scroll" tabindex="0" role="region" aria-label="Table 4 · Tests by level"><table>
 <thead>
@@ -199,23 +201,23 @@ run <code dir="auto">check</code> and reports the project, configuration and tar
 <tbody>
 <tr>
 <td>ViewModel</td>
-<td>In <code dir="auto">commonTest</code>, use <code dir="auto">kore-test</code> to connect the generated dispatch code, send the intent and check state and effects. Use real use cases and verify calls to repository mocks.</td>
+<td>In <code dir="auto">ui/src/commonTest</code>, bind the generated dispatcher. Use <code dir="auto">kore-test</code> to send the intent and check state and effects. Use real use cases and verify calls to repository mocks.</td>
 </tr>
 <tr>
 <td>Use case</td>
-<td>In <code dir="auto">domain/commonTest</code>, call <code dir="auto">invoke</code> with an input and check the result and calls to the mocked repository.</td>
+<td>In <code dir="auto">domain/src/commonTest</code>, call <code dir="auto">invoke</code> with an input and check the result and calls to the mocked repository.</td>
 </tr>
 <tr>
 <td>Mapper</td>
-<td>In <code dir="auto">data/commonTest</code>, transform a DTO without mocks and check the domain model.</td>
+<td>In <code dir="auto">data/src/commonTest</code>, transform a DTO without mocks and check the domain model.</td>
 </tr>
 <tr>
 <td>Repository</td>
-<td>In <code dir="auto">data/commonTest</code>, connect the real repository to mocked sources and check the result through its domain contract.</td>
+<td>In <code dir="auto">data/src/commonTest</code>, connect the real repository to mocked sources and check the result through its domain contract.</td>
 </tr>
 <tr>
 <td>Integration</td>
-<td>In <code dir="auto">data/commonTest</code>, test the real data layer from the repository (<code dir="auto">&lt;X&gt;RepositoryIntegrationTest</code>) or, if there’s no repository, from the generated remote data source and its mapper (<code dir="auto">&lt;X&gt;RemoteDSIntegrationTest</code>). Use <code dir="auto">fakeHttpClient</code> to simulate the server and an in-memory database when applicable.</td>
+<td>In <code dir="auto">data/src/commonTest</code>, test the real data layer from the repository (<code dir="auto">&lt;X&gt;RepositoryIntegrationTest</code>) or, if there’s no repository, from the generated remote data source and its mapper (<code dir="auto">&lt;X&gt;RemoteDSIntegrationTest</code>). Use <code dir="auto">fakeHttpClient</code> to simulate the server and an in-memory database when applicable.</td>
 </tr>
 <tr>
 <td>DI</td>
@@ -223,7 +225,7 @@ run <code dir="auto">check</code> and reports the project, configuration and tar
 </tr>
 <tr>
 <td>UI</td>
-<td>In <code dir="auto">ui/desktopTest</code>, <code dir="auto">&lt;X&gt;ScreenTest</code> mounts the real screen and ViewModel with <code dir="auto">runComposeUiTest</code>, Koin and Mokkery repositories. Keep <code dir="auto">&lt;X&gt;Tags</code> alongside the screen.</td>
+<td>In <code dir="auto">ui/src/desktopTest</code>, <code dir="auto">&lt;X&gt;ScreenTest</code> mounts the real screen and ViewModel with <code dir="auto">runComposeUiTest</code>, Koin and repository mocks created with Mokkery. Keep <code dir="auto">&lt;X&gt;Tags</code> alongside the screen.</td>
 </tr>
 <tr>
 <td>Android UI</td>
@@ -232,7 +234,7 @@ run <code dir="auto">check</code> and reports the project, configuration and tar
 </tbody>
 </table></div>
 <p>See <a href="/kore/guides/testing/">examples and commands for all three levels</a>.</p>
-<p>In <code dir="auto">fixture</code>, write functions with default values to build models and override only the scenario data.
-Create mocks with Mokkery in the test. Write test names in English with backticks, ASCII characters
-and no underscores, for example
+<p>In <code dir="auto">fixture</code>, give model builders default values so each test only specifies what matters for
+that scenario. Create mocks with Mokkery in the test itself. Write test names in English inside
+backticks, using ASCII characters and no underscores. For example,
 <code dir="auto">`Given a draft when added then the note appears`</code>.</p></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/kore/guides/concepts/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>MVI concepts</span></span></a><a href="/kore/guides/multimodule/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Multiple modules and the plugin</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

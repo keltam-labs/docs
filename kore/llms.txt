@@ -13,46 +13,46 @@ Each documentation page links to an `index.md` file alongside its HTML in the pa
 
 ## Home
 
-- [Compile-time MVI checks for development with agents](https://docs.keltam.com/kore/): An MVI framework for Kotlin and Compose Multiplatform with code generation and compile-time rules for agents.
+- [Compile-time MVI checks for development with agents](https://docs.keltam.com/kore/): An MVI framework for Kotlin and Compose Multiplatform that generates code and checks agents’ work at compile time.
 
 ## Get started
 
 - [What you’ll build](https://docs.keltam.com/kore/tutorial/): Build a task app in 13 steps with Compose Desktop and Kore.
-- [Installation](https://docs.keltam.com/kore/tutorial/01-installation/): Set up Compose Desktop, KSP and the Kore plugin and run your first intent.
-- [ViewModel and actions](https://docs.keltam.com/kore/tutorial/02-viewmodel/): Bind an intent to the action that loads two sample tasks.
-- [State and intents](https://docs.keltam.com/kore/tutorial/03-state-intents/): Edit the draft and add tasks with two intents.
-- [Effects](https://docs.keltam.com/kore/tutorial/04-effects/): Emit FocusDraft after adding a task and observe the delivery order.
-- [Compose](https://docs.keltam.com/kore/tutorial/05-compose/): Connect gestures, state and focus with Stateful.
-- [Substates](https://docs.keltam.com/kore/tutorial/06-substates/): Open the confirmation dialog, replace the edit form and show the snackbar.
-- [Loading and errors](https://docs.keltam.com/kore/tutorial/07-loading-errors/): Show the global indicator and let users retry a failed load.
-- [Signals](https://docs.keltam.com/kore/tutorial/08-signals/): Ask TasksViewModel to reload from the sync screen.
-- [Tests](https://docs.keltam.com/kore/tutorial/09-tests/): Test effects and timers with virtual time and check navigation in Compose.
-- [Layers](https://docs.keltam.com/kore/tutorial/10-layers/): Extract the use case, repository and data source.
-- [Dependency injection](https://docs.keltam.com/kore/tutorial/11-injection/): Share storage and resolve the title policy with a qualifier.
-- [Networking](https://docs.keltam.com/kore/tutorial/12-networking/): Load tasks from an HTTP source and handle the result in the ViewModel.
-- [Multiple modules](https://docs.keltam.com/kore/tutorial/13-multimodule/): Separate startup, the tasks feature and networking and check module discovery in Koin.
+- [Installation](https://docs.keltam.com/kore/tutorial/01-installation/): Set up Compose Desktop, KSP and Kore, then dispatch your first intent.
+- [ViewModel and actions](https://docs.keltam.com/kore/tutorial/02-viewmodel/): Connect the startup intent to the action that loads two sample tasks.
+- [State and intents](https://docs.keltam.com/kore/tutorial/03-state-intents/): Use one intent to update the draft and another to add a task.
+- [Effects](https://docs.keltam.com/kore/tutorial/04-effects/): See when the view model emits FocusDraft as you add a task.
+- [Compose](https://docs.keltam.com/kore/tutorial/05-compose/): Use Stateful to display tasks, handle input and return focus to the text field.
+- [Substates](https://docs.keltam.com/kore/tutorial/06-substates/): Use substates for a confirmation dialog, an edit form and a timed snackbar.
+- [Loading and errors](https://docs.keltam.com/kore/tutorial/07-loading-errors/): Show a progress bar while tasks load and offer a retry if loading fails.
+- [Signals](https://docs.keltam.com/kore/tutorial/08-signals/): Send an app signal from Sync to reload the task list.
+- [Tests](https://docs.keltam.com/kore/tutorial/09-tests/): Test effects and timers with a virtual clock, then check navigation in Compose.
+- [Layers](https://docs.keltam.com/kore/tutorial/10-layers/): Move title validation and task storage into a use case, a repository and a data source.
+- [Dependency injection](https://docs.keltam.com/kore/tutorial/11-injection/): Share task storage across data sources and use a qualifier to select the title policy.
+- [Networking](https://docs.keltam.com/kore/tutorial/12-networking/): Load tasks over HTTP and handle successes and failures in the view model.
+- [Multiple modules](https://docs.keltam.com/kore/tutorial/13-multimodule/): Split the app into three modules and check how Kore discovers their Koin registrations.
 
 ## Concepts
 
-- [Layers and dependency injection](https://docs.keltam.com/kore/guides/layers/): Separate domain rules, data and infrastructure dependencies.
+- [Layers and dependency injection](https://docs.keltam.com/kore/guides/layers/): Register use cases, repositories and data sources in Koin.
 - [The design system](https://docs.keltam.com/kore/guides/design-system/): Integrate your brand theme and components with Kore layers.
-- [MVI concepts](https://docs.keltam.com/kore/guides/concepts/): Follow a gesture from Compose to the ViewModel state.
+- [MVI concepts](https://docs.keltam.com/kore/guides/concepts/): See how editing a text field updates the screen’s state.
 - [Project organization](https://docs.keltam.com/kore/guides/organization/): Organize features, layers, navigation and tests in a Kore project.
-- [Multiple modules and the plugin](https://docs.keltam.com/kore/guides/multimodule/): Load direct features and indirect dependencies with Kore module discovery.
+- [Multiple modules and the plugin](https://docs.keltam.com/kore/guides/multimodule/): Discover Koin registrations across direct and indirect Gradle dependencies.
 - [Compile-time rules](https://docs.keltam.com/kore/guides/rules/): What the plugin and KSP require from your code.
 
 ## Guides
 
-- [ViewModel and actions](https://docs.keltam.com/kore/guides/viewmodel/): Declare the contract, connect intents to actions and control how a filter runs.
-- [Compose](https://docs.keltam.com/kore/guides/compose/): Observe state, send intents and prepare a screen preview.
-- [Navigation](https://docs.keltam.com/kore/guides/navigation/): Declare typed routes, open destinations from actions and mount the host.
-- [Advanced navigation](https://docs.keltam.com/kore/guides/advanced-navigation/): Share a shell, distribute destinations across hosts and control access and results.
+- [ViewModel and actions](https://docs.keltam.com/kore/guides/viewmodel/): Connect intents to actions and apply a filter when the user stops typing.
+- [Compose](https://docs.keltam.com/kore/guides/compose/): Observe state, send intents and preview a screen.
+- [Navigation](https://docs.keltam.com/kore/guides/navigation/): Define typed routes, open destinations from actions and set up the navigation host.
+- [Advanced navigation](https://docs.keltam.com/kore/guides/advanced-navigation/): Share a menu across screens, route commands to different hosts and handle guards, results and deep links.
 - [Deep links](https://docs.keltam.com/kore/guides/deep-links/): Open typed destinations from URLs on Android, iOS, Desktop and Web.
-- [Substates](https://docs.keltam.com/kore/guides/substates/): Open dialogs and sheets, queue notifications and derive their visibility from state.
-- [Loading and errors](https://docs.keltam.com/kore/guides/loading-errors/): Show progress, keep data during reloads and distinguish operational failures from uncaught errors.
-- [Signals between screens](https://docs.keltam.com/kore/guides/signals/): Publish a notification with AppSignal and tie the response to a ViewModel’s lifecycle.
+- [Substates](https://docs.keltam.com/kore/guides/substates/): Open dialogs and sheets, queue notifications and control visibility from UI state.
+- [Loading and errors](https://docs.keltam.com/kore/guides/loading-errors/): Show progress, keep data visible during reloads and handle failures inside and outside actions.
+- [Signals between screens](https://docs.keltam.com/kore/guides/signals/): Notify other screens with AppSignal and listen for updates during a view model’s lifetime.
 - [Unit, UI and integration tests](https://docs.keltam.com/kore/guides/testing/): Test the ViewModel, the real screen and the data flow with Compose, Robolectric and Ktor.
-- [Result](https://docs.keltam.com/kore/guides/result/): Model data and failures with Output in the repository, use case and ViewModel.
+- [Result](https://docs.keltam.com/kore/guides/result/): Handle data and errors with Output in a repository, a use case and a view model.
 - [Coordination](https://docs.keltam.com/kore/guides/coordination/): Configure the queues that order calls to a repository.
 - [Networking](https://docs.keltam.com/kore/guides/networking/): Configure Ktor clients, declare remote data sources and handle HTTP results.
 
@@ -60,7 +60,7 @@ Each documentation page links to an `index.md` file alongside its HTML in the pa
 
 - [Generated files](https://docs.keltam.com/kore/reference/generated-files/): Identify the dispatcher, Koin module and entry point files by name and package.
 - [Gradle plugin](https://docs.keltam.com/kore/reference/plugin/): Configure the kore extension and check the dependencies and arguments the plugin adds.
-- [KSP options](https://docs.keltam.com/kore/reference/ksp/): Configure processor options in KSP.
+- [KSP options](https://docs.keltam.com/kore/reference/ksp/): Check which options the Gradle plugin passes to KSP and how to set them manually.
 
 ## Rules and diagnostics
 
@@ -74,13 +74,13 @@ Each documentation page links to an `index.md` file alongside its HTML in the pa
 
 ## MCP and agents
 
-- [Driver](https://docs.keltam.com/kore/guides/driver/): Inspect and operate a Kore app from its own process.
+- [Driver](https://docs.keltam.com/kore/guides/driver/): Inspect and control a Kore app from within its own process.
 - [Embedded agent](https://docs.keltam.com/kore/guides/agent/): Integrate an assistant that inspects and operates your app with Kore tools.
 - [Agent chat](https://docs.keltam.com/kore/guides/kore-agent-ui/): Set up Kore chat with configurable components or your own UI.
-- [Dictation and voice mode](https://docs.keltam.com/kore/guides/kore-speech/): Capture text and phrases by turn on Android, iOS, Desktop and Web.
+- [Dictation and voice mode](https://docs.keltam.com/kore/guides/kore-speech/): Let users dictate text and speak one turn at a time on Android, iOS, Desktop and Web.
 
 ## Reference
 
 - [Artifacts and versions](https://docs.keltam.com/kore/reference/versions/): Install Kore 0.2.0 from GitHub Packages and check the requirements for each artifact.
 - [Kore commercial license](https://docs.keltam.com/kore/license/): Subscription, distribution and support terms for Kore.
-- [Minimal example](https://docs.keltam.com/kore/sample/): One intent, one action and one state update in a ViewModel.
+- [Minimal example](https://docs.keltam.com/kore/sample/): Increment a counter with one intent and one action in a view model.

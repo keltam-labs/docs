@@ -1,8 +1,12 @@
 # Qué vas a construir
 
-Empezarás con una ventana que carga tareas de ejemplo. Después podrás agregar y editar tareas, dar respuesta a
-errores de carga y separar el proyecto en módulos. En cada paso podrás leer el código y ver qué comprueban sus
-pruebas de estado, intents y efectos. Los 13 pasos incluyen el proyecto que puedes ejecutar por separado.
+En estos 13 pasos crearás una app de tareas. Empezarás con una ventana y un solo intent. Luego
+cargarás una lista de ejemplo, agregarás y editarás tareas, manejarás los errores de carga y
+dividirás la app en módulos.
+
+Cada paso incluye un proyecto que puedes ejecutar por separado desde el repositorio de Kore.
+Consulta el código y explora la línea de tiempo de las pruebas para ver cómo cambia el estado con
+cada intent y qué efectos se emiten.
 
 ## Pasos del tutorial
 
@@ -28,7 +32,7 @@ Tu progreso
 
 | Pasos | Guías |
 | --- | --- |
-| Instalación y primeras acciones | [Plugin de Gradle](https://docs.keltam.com/kore/es/reference/plugin/), [Conceptos MVI](https://docs.keltam.com/kore/es/guides/concepts/) y [ViewModel y acciones](https://docs.keltam.com/kore/es/guides/viewmodel/) |
-| Efectos y pantalla | [Navegación](https://docs.keltam.com/kore/es/guides/navigation/), [Compose](https://docs.keltam.com/kore/es/guides/compose/) y [Substates](https://docs.keltam.com/kore/es/guides/substates/) |
-| Recarga, señales y verificación | [Carga y errores](https://docs.keltam.com/kore/es/guides/loading-errors/), [Señales entre pantallas](https://docs.keltam.com/kore/es/guides/signals/) y [Pruebas unitarias, de UI y de integración](https://docs.keltam.com/kore/es/guides/testing/) |
+| Instalación y primeras acciones | [Complemento de Gradle](https://docs.keltam.com/kore/es/reference/plugin/), [Conceptos MVI](https://docs.keltam.com/kore/es/guides/concepts/) y [ViewModel y acciones](https://docs.keltam.com/kore/es/guides/viewmodel/) |
+| Efectos y pantalla | [Navegación](https://docs.keltam.com/kore/es/guides/navigation/), [Compose](https://docs.keltam.com/kore/es/guides/compose/) y [Subestados](https://docs.keltam.com/kore/es/guides/substates/) |
+| Recarga, señales y pruebas | [Carga y errores](https://docs.keltam.com/kore/es/guides/loading-errors/), [Señales entre pantallas](https://docs.keltam.com/kore/es/guides/signals/) y [Pruebas unitarias, de UI y de integración](https://docs.keltam.com/kore/es/guides/testing/) |
 | Dominio, red y módulos | [Capas e inyección](https://docs.keltam.com/kore/es/guides/layers/), [Resultado](https://docs.keltam.com/kore/es/guides/result/), [Coordinación](https://docs.keltam.com/kore/es/guides/coordination/), [Red](https://docs.keltam.com/kore/es/guides/networking/) y [Multimódulo y plugin](https://docs.keltam.com/kore/es/guides/multimodule/) |

@@ -1,12 +1,12 @@
 # Loading and errors
 
-`Init` and `Reload` run the same loading operation.
+`Init` and `Reload` share the same action, so the first load and every retry follow the same steps.
 
 ## Show progress and allow retries
 
-`load()` sets `isLoading`, fetches the tasks and publishes the result. On failure it opens
-`Failure`. If the coroutine is cancelled, it propagates cancellation. The `finally` block
-turns off the indicator on exit.
+`load()` clears any previous `Failure`, sets `isLoading` to `true` and calls `loadTasks`. On success, it
+updates the list. It rethrows `CancellationException` and shows `Failure` for other exceptions. The
+`finally` block always resets `isLoading` to `false`.
 
 ```kotlin
 @Action(TasksIntent.Init::class, TasksIntent.Reload::class)
@@ -29,8 +29,9 @@ private suspend fun load() {
 }
 ```
 
-Compose observes `isLoading()` to display the bar. “Retry” sends `Reload` and “Close”
-dismisses the notification.
+The screen reads `isLoading()` and shows a progress bar across the top while the list loads. If
+`Failure` is active, “Retry” dispatches `Reload` and “Close” calls `disableUiSubstate<Failure>()` to
+dismiss the error without reloading.
 
 ```kotlin
 val loading by isLoading()
@@ -53,7 +54,10 @@ UiSubstateIsEnabled<Failure> { failure ->
 
 ## Try it
 
-In `loading`, the response is still pending. `error` turns off the indicator and opens `Failure`. The `retry` event loads the list and closes the notification.
+In the running app, `loadTasks` returns the current list. The test delays the first response and
+simulates a failure. Select `loading` to see the `loading` flag set to `true`. In `error`, the flag
+returns to `false` and `Failure` becomes active. In `retry`, the app clears the error and loads the
+list.
 
 EventAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · deleteLoading, error, and retry · loadingLoading, error, and retry · errorLoading, error, and retry · retry
 
@@ -1177,7 +1181,8 @@ Compared with `06-substates`: 0 new, 6 changed.
 
 Checkpoint
 
-The test holds the first response, checks the notification after failure and verifies that retrying retrieves the list.
+The test checks the loading flag while the first request is pending, the error on failure and the list
+after a successful retry.
 
 `./gradlew -p site/tutorial/07-loading-errors -Pkore.ios=false :app:test`
 

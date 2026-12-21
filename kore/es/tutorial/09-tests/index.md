@@ -1,11 +1,17 @@
 # Pruebas
 
-Prueba el efecto de foco y el tiempo de vida del snackbar.
+Verifica que al agregar una tarea el ViewModel emita `FocusDraft` y que el subestado `Notice`
+siga activo durante tres segundos de tiempo virtual.
 
 ## Controla el reloj
 
-`runKoreTest` instala un dispatcher de prueba. El test conecta el despacho generado,
-envía los intents y observa `FocusDraft` y `Notice`.
+`runKoreTest` configura un dispatcher de prueba para Kore. Crea `TasksViewModel` dentro del bloque
+para que use el reloj de la prueba. Como `SnackbarTest` crea el ViewModel directamente, llama
+a `bindKoreIntents` para conectarlo con la función que genera Kore, `dispatchTasksViewModelIntent`.
+
+Llama a `collectUiEffects` para empezar a registrar los efectos antes de despachar los intents.
+Después de despachar `Add`, busca `FocusDraft` entre los efectos y consulta el subestado `Notice`
+con `getUiSubstate`.
 
 ```kotlin
 @Test
@@ -48,22 +54,25 @@ fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
 }
 ```
 
-`advanceTimeBy` mueve el reloj virtual. A los 2 999 ms el aviso sigue abierto.
-`runCurrent()` ejecuta el vencimiento al llegar a los 3 000 ms.
+Con `advanceTimeBy` adelantas el reloj virtual. A los 2999 ms, `Notice` sigue activo. Avanza un
+milisegundo más y llama a `runCurrent()` para ejecutar la tarea que cierra el aviso justo a los 3000 ms.
 
-La prueba del escenario de señales también recoge las órdenes del ViewModel.
-`assertNavigated(route = RefreshRoute)` comprueba la apertura y `assertBack()` comprueba la vuelta.
-Consulta [Pruebas unitarias, de UI y de integración](https://docs.keltam.com/kore/es/guides/testing/#navegaci%C3%B3n).
+La prueba de señales recoge las órdenes de navegación de ambos ViewModels. Con
+`assertNavigated(route = RefreshRoute)` comprueba que `TasksViewModel` pidió abrir Sincronización y
+con `assertBack()`, que `RefreshViewModel` pidió volver. La prueba de Compose de la siguiente
+sección comprueba qué aparece en pantalla. Consulta [Pruebas unitarias, de UI y de
+integración](https://docs.keltam.com/kore/es/guides/testing/#navegaci%C3%B3n).
 
-Este ViewModel guarda las tareas en su estado. En [Capas](https://docs.keltam.com/kore/es/tutorial/10-layers/) aparece
-la interfaz del repositorio y el test usa Mokkery para controlar sus respuestas. El ViewModel
-y el caso de uso siguen siendo reales.
+En este paso, `TasksViewModel` guarda las tareas en su estado. En [Capas](https://docs.keltam.com/kore/es/tutorial/10-layers/)
+definirás la interfaz del repositorio y usarás Mokkery para controlar sus respuestas. Así podrás probar
+el ViewModel y el caso de uso reales.
 
 ## Comprueba el destino visible
 
-`TasksScreenTest` monta la app con el registro generado. El botón lleva el tag `tasks.refresh`,
-definido en `TasksTags` junto a la pantalla. Tras el clic, el test espera al destino y comprueba su texto.
-`@AfterTest` cierra Koin.
+`TasksScreenTest` inicia Kore y muestra `TasksApp` con el registro generado. Busca el botón «Open sync»
+por la etiqueta `tasks.refresh` que define `TasksTags` en el archivo de la pantalla. Tras pulsar el
+botón, espera a que aparezca «Reload tasks» y verifica que esté visible. Al terminar, la función con
+`@AfterTest` llama a `stopKoin()`.
 
 ```kotlin
 @Composable
@@ -113,7 +122,8 @@ fun `openingSyncFromTasksShowsReloadButton`() = runComposeUiTest {
 
 ## Pruébalo
 
-Compara `add`, `notice-pending` y `notice-expires`. En los dos últimos eventos el reloj avanza sin enviar otro intent.
+Compara `add`, `notice-pending` y `notice-expires`. En los dos últimos eventos, la prueba adelanta el
+reloj sin enviar otro intent.
 
 EventoAgrega, edita y elimina tareas · local-initAgrega, edita y elimina tareas · draftAgrega, edita y elimina tareas · addAgrega, edita y elimina tareas · notice-pendingAgrega, edita y elimina tareas · notice-expiresAgrega, edita y elimina tareas · empty-addAgrega, edita y elimina tareas · editAgrega, edita y elimina tareas · replace-editAgrega, edita y elimina tareas · saveAgrega, edita y elimina tareas · ask-deleteAgrega, edita y elimina tareas · deleteCarga, error y reintento · loadingCarga, error y reintento · errorCarga, error y reintento · retryRecarga desde otra pantalla · signal-initRecarga desde otra pantalla · open-refreshRecarga desde otra pantalla · send-refreshRecarga desde otra pantalla · receive-refreshRecarga desde otra pantalla · back-to-tasks
 
@@ -1592,7 +1602,8 @@ Respecto de `08-signals`: 4 nuevos, 5 cambian.
 
 Punto de control
 
-La prueba comprueba el efecto de foco, el aviso antes del plazo y su cierre justo al vencer. La prueba de UI abre la sincronización.
+`SnackbarTest` verifica el efecto de foco y comprueba que el aviso siga activo a los 2999 ms y
+desaparezca a los 3000 ms. `TasksScreenTest` abre Sincronización y verifica que se vea «Reload tasks».
 
 `./gradlew -p site/tutorial/09-tests -Pkore.ios=false :app:test`
 

@@ -1,6 +1,7 @@
 # State and intents
 
-`Draft(title = title)` copies the field text into state and `Add` adds the task.
+As you type, the field’s `onValueChange` callback sends `TasksIntent.Draft(title = it)`. When you click
+“Add”, the screen sends `Add` without a title. The action reads the draft from state.
 
 ## Update the state
 
@@ -22,7 +23,7 @@ sealed interface TasksIntent : UiIntent {
 }
 ```
 
-`Draft` updates `TasksState.draft`.
+The action for `Draft` copies the text into `TasksState.draft` and leaves the list alone.
 
 ```kotlin
 @Action(TasksIntent.Draft::class)
@@ -31,8 +32,11 @@ fun draft(intent: TasksIntent.Draft) {
 }
 ```
 
-In `Add`, the list and draft change together. The task already has an ID when it enters
-`setUiState`. Keep the reducer pure because it can run more than once.
+The `Add` action trims the draft and ignores blank titles. It assigns the task an ID, then appends
+the task and clears the draft in a single call to `setUiState`.
+
+Keep the reducer pure. If the state changes during the update, Kore may run the reducer again.
+Increment `nextId` outside the reducer so each task gets just one ID.
 
 ```kotlin
 val task = Task(
@@ -49,7 +53,8 @@ setUiState {
 
 ## Try it
 
-Open `draft` to see the new text with the list unchanged. In `add`, the third task appears and the draft clears.
+Select `draft` to see the text change while the list stays the same. Then select `add` to see the third
+task and the empty draft.
 
 EventEnter and add a task · local-initEnter and add a task · draftEnter and add a task · add
 
@@ -329,7 +334,8 @@ Compared with `02-viewmodel`: 0 new, 6 changed.
 
 Checkpoint
 
-The test checks that typing preserves the list and that adding a task saves it and clears the draft.
+The test checks that typing leaves the list intact and that `Add` appends the task and clears the
+draft.
 
 `./gradlew -p site/tutorial/03-state-intents -Pkore.ios=false :app:test`
 

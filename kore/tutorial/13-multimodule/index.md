@@ -1,8 +1,9 @@
 # Multiple modules
 
-`:app` depends on `:tasks`, which depends on `:network`. The feature keeps its layers and registers
-the Tasks and Sync destinations. `:network` registers the HTTP client and contains the DTOs that the
-development server uses. `:tasks` declares the remote interface and mappers.
+The app has three modules. `:app` starts the desktop app and the development server. `:tasks`
+contains the presentation, domain and data layers. It registers the Tasks and Sync destinations and
+declares the remote data source interface and DTO mappers. `:network` registers the HTTP client and
+defines the DTOs.
 
 ## Follow module discovery from the app
 
@@ -14,7 +15,13 @@ implementation(project("${project.path.substringBeforeLast(':')}:tasks"))
 implementation(project("${project.path.substringBeforeLast(':')}:network"))
 ```
 
-The entry point calls `startKore`, which loads the generated modules. The app supplies the HTTP engine and base URL.
+`:app` depends on `:tasks`, which depends on `:network`. Open `app/build.gradle.kts` to see the
+other dependency. `:app` also depends directly on `:network` because its development server uses
+`TaskPayload` and `TaskTitle` from that module.
+
+At compile time, Kore’s KSP processor discovers the modules on the compile classpath and generates
+`koreModules`. At startup, `main` calls `startKore()` with a configuration that registers the HTTP
+engine and base URL in Koin. Kore then loads `koreModules`.
 
 ```kotlin
 fun main() = withDevServer { engine, url ->
@@ -41,14 +48,18 @@ fun main() = withDevServer { engine, url ->
 }
 ```
 
-`:network` supplies the default HTTP client for the feature. `startKore()` loads its registrations
-at startup. The project includes a development server so you can run it without a backend.
+The feature uses the default HTTP client from `:network`. The development server runs locally, so you
+can try the app without setting up a separate backend.
 
 ## Try it
 
-Open Sync and go back to Tasks to follow the back stack. On the timeline, select the events that send
-and receive the signal. Both ViewModels remain connected within the feature. The `:app` test checks
-that startup discovers the layers and that `Init` reaches the API.
+In the window, click “Open sync”, then “Reload tasks” and “Back to tasks” to return to the previous back
+stack entry. In the timeline, compare `send-refresh` and `receive-refresh` to see how the two view
+models in `:tasks` communicate.
+
+In `:app`, `DiscoveryTest` checks that Koin reuses the HTTP client and creates separate instances of
+the data source, repository, use case and title policy. It then dispatches `Init` and checks the two
+tasks that a Ktor `MockEngine` returns without starting the server.
 
 EventReload from another screen · send-refreshReload from another screen · receive-refresh
 
@@ -215,12 +226,13 @@ Compared with `12-networking`: 11 new, 3 changed, 7 removed.
 
 Checkpoint
 
-The tests verify Koin resolution and Init dispatch along with the feature scenarios.
+`:app:test` checks the Koin registrations and the result of dispatching `Init`. `:tasks:test` runs the
+feature scenarios, including HTTP retries, edits and signals.
 
 `./gradlew -p site/tutorial/13-multimodule -Pkore.ios=false :app:test :tasks:test`
 
 Check your understandingWhy can the app load the networking module?
-The app loads registrations from indirect dependenciesThe screen creates the clientKoin reads the Gradle project names
+The app depends directly on `:network`, and `startKore()` loads the registrations of its dependenciesThe screen creates the clientKoin reads the Gradle project names
 
 Multimodule
 

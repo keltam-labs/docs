@@ -1,12 +1,13 @@
 # Carga y errores
 
-`Init` y `Reload` ejecutan la misma carga.
+`Init` y `Reload` comparten una acción. Así, la primera carga y los reintentos siguen los mismos pasos.
 
 ## Muestra el progreso y permite reintentar
 
-`load()` activa `isLoading`, obtiene las tareas y publica el resultado. Si falla, abre
-`Failure`. Si la corrutina se cancela, propaga la cancelación. `finally` apaga el
-indicador al salir.
+`load()` cierra cualquier aviso de error, pone `isLoading` en `true` y llama a `loadTasks`. Si la carga
+tiene éxito, actualiza la lista. Si la corrutina se cancela, vuelve a lanzar `CancellationException`.
+Ante otras excepciones, activa `Failure`. En todos los casos, el bloque `finally` devuelve `isLoading` a
+`false`.
 
 ```kotlin
 @Action(TasksIntent.Init::class, TasksIntent.Reload::class)
@@ -29,8 +30,9 @@ private suspend fun load() {
 }
 ```
 
-Compose observa `isLoading()` para mostrar la barra. «Retry» envía `Reload` y «Close»
-descarta el aviso.
+La pantalla consulta `isLoading()` y muestra una barra de progreso en la parte superior mientras se
+carga la lista. Si hay un error, «Retry» despacha `Reload` y «Close» llama a
+`disableUiSubstate<Failure>()` para cerrar el aviso sin volver a cargar las tareas.
 
 ```kotlin
 val loading by isLoading()
@@ -53,7 +55,10 @@ UiSubstateIsEnabled<Failure> { failure ->
 
 ## Pruébalo
 
-En `loading` la respuesta sigue pendiente. `error` apaga el indicador y abre `Failure`. `retry` termina con la lista y cierra el aviso.
+Al ejecutar la app, `loadTasks` devuelve la lista actual. La prueba retrasa la primera respuesta y
+simula un error. Selecciona `loading` para ver el indicador `loading` en `true`. En `error`, el
+indicador vuelve a `false` y se activa `Failure`. En `retry`, la app cierra el aviso y carga la
+lista.
 
 EventoAgrega, edita y elimina tareas · local-initAgrega, edita y elimina tareas · draftAgrega, edita y elimina tareas · addAgrega, edita y elimina tareas · notice-expiresAgrega, edita y elimina tareas · empty-addAgrega, edita y elimina tareas · editAgrega, edita y elimina tareas · replace-editAgrega, edita y elimina tareas · saveAgrega, edita y elimina tareas · ask-deleteAgrega, edita y elimina tareas · deleteCarga, error y reintento · loadingCarga, error y reintento · errorCarga, error y reintento · retry
 
@@ -1177,7 +1182,8 @@ Respecto de `06-substates`: 0 nuevos, 6 cambian.
 
 Punto de control
 
-La prueba retiene la primera respuesta, verifica el aviso tras el fallo y comprueba que el reintento recupera la lista.
+La prueba verifica el indicador mientras la primera solicitud sigue pendiente, el aviso de error
+cuando falla y la lista tras el reintento.
 
 `./gradlew -p site/tutorial/07-loading-errors -Pkore.ios=false :app:test`
 

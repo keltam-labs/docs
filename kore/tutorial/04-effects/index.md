@@ -1,12 +1,14 @@
 # Effects
 
-After adding a task, we want to return focus to the field. The ViewModel requests this with
-`FocusDraft` once the task is on the list. In the next step the window will handle the effect.
+After you add a task, the text field should regain focus so you can type the next title. The view model
+emits a one-off effect, `FocusDraft`. In this step, `OnUiEffect` consumes it without moving focus. In
+step 5, you’ll connect it to the field.
 
 ## Emit after saving
 
-`TasksEffect` declares the message the screen receives. The action sends it with `send()` when it accepts
-the title. The draft and list stay in the state so Compose can redraw them.
+`TasksEffect` defines `FocusDraft`. For a nonblank title, the `Add` action updates the list and clears
+the draft, then calls `TasksEffect.FocusDraft.send()`. The list and draft stay in state so Compose can
+display them again without repeating the focus request.
 
 Changes since 03-state-intents+4−1
 
@@ -106,7 +108,9 @@ The [MVI concepts guide](https://docs.keltam.com/kore/guides/concepts/) explains
 
 ## Try it
 
-Open `add` to see `FocusDraft` alongside the updated list.
+Compare `add` with `empty-add`. The first adds a task and emits `FocusDraft`. The second leaves the
+list unchanged and emits no effect. Select `second-add` to see what happens with another valid
+title.
 
 EventEnter and add a task · local-initEnter and add a task · draftEnter and add a task · addEnter and add a task · empty-addEnter and add a task · second-draftEnter and add a task · second-add
 
@@ -663,7 +667,8 @@ Compared with `03-state-intents`: 0 new, 6 changed.
 
 Checkpoint
 
-The test submits two valid tasks and one empty entry and checks the effects after each dispatch.
+The test dispatches `Add` three times. Each valid title produces one effect, and the empty draft
+produces none.
 
 `./gradlew -p site/tutorial/04-effects -Pkore.ios=false :app:test`
 

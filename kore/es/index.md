@@ -10,8 +10,8 @@ Validación
 
 ## Una regla escrita también tiene que pasar el build
 
-Un `AGENTS.md` orienta al agente, pero su contenido puede perderse entre cambios y sesiones. Kore comprueba la regla
-en cada compilación. Por ejemplo, una clase con `@UseCase` debe llevar el sufijo `UC`.
+En `AGENTS.md` puedes indicarle al agente cómo nombrar los casos de uso. Si pasa por alto esa
+instrucción, Kore detecta el error al compilar. Toda clase con `@UseCase` debe terminar en `UC`.
 
 ```kotlin
 package app.products
@@ -28,7 +28,7 @@ class Read {
 [Kore] @UseCase app.products.Read must be named <Base>UC
 ```
 
-Renombra la clase a `ReadUC`. Consulta la [regla kore-e7c78b507995](https://docs.keltam.com/kore/es/reference/errors/#kore-e7c78b507995).
+Cambia el nombre de la clase a `ReadUC`. Consulta la [regla kore-d0166](https://docs.keltam.com/kore/es/reference/errors/#kore-d0166).
 
 Pilares
 
@@ -36,15 +36,15 @@ Pilares
 
 Generación con KSP
 
-Declara intents, acciones y contratos. El código repetitivo se genera durante el build y el IDE lo resuelve.
+Define el contrato y las acciones de la pantalla. KSP genera el código que despacha los intents y registra el ViewModel en Koin.
 
 Reglas de compilación
 
-El plugin y KSP comprueban nombres, límites de capas y contratos antes de ejecutar la app.
+El complemento de Gradle y KSP verifican los nombres, los contratos y las dependencias entre capas.
 
 CLI y MCP
 
-La CLI escribe los módulos en sus carpetas. Con el MCP, el agente consulta el spec y el índice del proyecto.
+La CLI crea y registra los módulos. Con MCP, el agente consulta la especificación de Kore y el índice del proyecto.
 
 Flujo
 
@@ -52,10 +52,10 @@ Flujo
 
 1. **Persona**
 
-   Pide una feature de perfil.
+   Pide agregar un perfil de usuario.
 2. **Agente**
 
-   Consulta el proyecto con el MCP o usa la CLI directamente.
+   Consulta el proyecto con MCP o usa la CLI directamente.
 3. **CLI**
 
    `kore new feature perfil` crea los módulos y los registra.
@@ -63,13 +63,13 @@ Flujo
 
    Gradle y KSP comprueban la estructura y los contratos.
 
-[Cómo se ve un ViewModel mínimo](https://docs.keltam.com/kore/es/sample/)
+[Ejemplo mínimo de un ViewModel](https://docs.keltam.com/kore/es/sample/)
 
 Empezar
 
 ## Crea un proyecto y compila tu primera feature
 
-Configura primero el acceso privado. El inicio rápido incluye las credenciales y la conexión al MCP.
+La guía de inicio rápido te muestra cómo configurar el acceso al repositorio privado, guardar tus credenciales y conectar al agente por MCP.
 
 [Ir al inicio rápido](https://docs.keltam.com/kore/es/quickstart/)
 

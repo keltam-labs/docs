@@ -1,13 +1,16 @@
 # Compose
 
-`Main.kt` se encarga de Koin, la ventana y el tema. La pantalla `TasksApp` concentra ahora la
-conexión con el ViewModel en el paquete `tutorial.tasks`.
+`Main.kt` inicia Koin, abre la ventana y aplica el tema. En el paquete `tutorial.tasks`, `TasksApp`
+conecta la interfaz con `TasksViewModel`.
 
 ## Conecta el foco
 
-`Stateful<TasksViewModel>` toma el ViewModel de Koin. `uiState()` alimenta el texto y la lista,
-`OnInit` envía `Init` una vez por ViewModel, y los gestos envían `Draft` y `Add` con `execUiIntent`.
-`OnUiEffect` recibe `FocusDraft` y usa el `FocusRequester` asociado al campo.
+`Stateful<TasksViewModel>` obtiene el ViewModel de Koin. `OnInit` envía `Init` una vez por cada
+instancia del ViewModel. La pantalla lee el borrador y la lista con `uiState()`.
+
+Cada vez que escribes, el campo llama a `execUiIntent` para despachar `Draft`. Al pulsar «Add», el
+botón usa la misma función para despachar `Add`. Cuando `OnUiEffect` recibe `FocusDraft`, llama a
+`requestFocus()` en el `FocusRequester` del campo.
 
 ```kotlin
 @Composable
@@ -47,7 +50,9 @@ La [guía de Compose](https://docs.keltam.com/kore/es/guides/compose/) reúne lo
 
 ## Pruébalo
 
-En `add` puedes ver el contrato que consume la pantalla. Para probar el foco en la ventana, corre `:app:run` como indica el README y agrega una tarea con el botón.
+Selecciona `add` para ver el cambio de estado y el efecto. Para probar el foco, ejecuta `:app:run` como
+indica el README de este paso. Escribe un título, pulsa «Add» y empieza a escribir el siguiente sin
+hacer clic en el campo.
 
 EventoEscribe y agrega una tarea · local-initEscribe y agrega una tarea · draftEscribe y agrega una tarea · addEscribe y agrega una tarea · empty-addEscribe y agrega una tarea · second-draftEscribe y agrega una tarea · second-add
 
@@ -605,7 +610,8 @@ Respecto de `04-effects`: 1 nuevo, 6 cambian.
 
 Punto de control
 
-La prueba JVM comprueba el estado y el efecto que consume Compose. El foco se comprueba en la ventana.
+La prueba de la JVM verifica el estado y el efecto `FocusDraft`. Comprueba en la ventana que el campo
+recupera el foco.
 
 `./gradlew -p site/tutorial/05-compose -Pkore.ios=false :app:test`
 

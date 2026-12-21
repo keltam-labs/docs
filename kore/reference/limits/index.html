@@ -82,7 +82,7 @@
 </tr>
 <tr>
 <td>Repositories</td>
-<td>Queues are non-reentrant and calls on <code dir="auto">this</code> bypass the wrapper. See <a href="/kore/guides/coordination/">Coordination</a>.</td>
+<td>Queues are non-reentrant. A call on <code dir="auto">this</code> bypasses the generated wrapper. See <a href="/kore/guides/coordination/">Coordination</a>.</td>
 </tr>
 <tr>
 <td>HTTP data sources</td>
@@ -100,15 +100,18 @@
 </table></div>
 <div class="sl-heading-wrapper level-h2"><h2 id="state-and-concurrency">State and concurrency</h2><a class="sl-anchor-link" href="#state-and-concurrency"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “State and concurrency”</span></a></div>
 <ul>
-<li>State lives in memory. The constructor accepts a <code dir="auto">SavedStateHandle</code> so you can explicitly save specific
-data. When the process restarts, it creates a new ViewModel.</li>
-<li>ViewModel mutations run on the <code dir="auto">main</code> dispatcher of its <code dir="auto">DispatcherProvider</code>. On Desktop, the runtime
-includes <code dir="auto">kotlinx-coroutines-swing</code> to use the Swing event thread.</li>
-<li>Each ViewModel tracks global loading with a Boolean. For simultaneous operations, model the
+<li>Kore keeps UI state in memory. If the process restarts, the app creates a new ViewModel.
+Use the constructor’s <code dir="auto">SavedStateHandle</code> to save the values you need to restore.</li>
+<li>Use the <code dir="auto">main</code> dispatcher from the ViewModel’s <code dir="auto">DispatcherProvider</code> for all ViewModel mutations.
+This includes changing state and substates, updating <code dir="auto">isLoading</code> and sending effects. On Desktop,
+Kore includes <code dir="auto">kotlinx-coroutines-swing</code> so <code dir="auto">main</code> uses the Swing event thread.</li>
+<li>Each ViewModel has a single Boolean loading flag. For concurrent operations, track the
 <a href="/kore/guides/loading-errors/">loading state of each resource</a> separately.</li>
-<li>Effects are consumed once. Kore drops <a href="/kore/guides/signals/">signals</a> if nobody is listening.</li>
+<li>Kore delivers each effect at most once. The default handler buffers up to 64 pending effects.
+When the buffer fills up, it drops incoming effects and reports the loss to <code dir="auto">UncaughtIntentErrors</code>.
+Kore drops <a href="/kore/guides/signals/">signals</a> if nobody is listening.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="testing">Testing</h2><a class="sl-anchor-link" href="#testing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Testing”</span></a></div>
-<p><code dir="auto">runKoreTest</code> changes Kore’s global provider for the test. Run tests that change that provider in the
-same process one at a time. Code that uses <code dir="auto">Dispatchers.Main</code> directly needs its own test setup.
+<p><code dir="auto">runKoreTest</code> temporarily replaces Kore’s global dispatcher provider. Within a process, run tests
+that change this provider one at a time. Configure <code dir="auto">Dispatchers.Main</code> separately if your code uses it directly.
 See <a href="/kore/guides/testing/">Unit, UI and integration tests</a>.</p></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/kore/reference/errors/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Processor errors</span></span></a><a href="/kore/reference/cli/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>CLI</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

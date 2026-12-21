@@ -1,10 +1,13 @@
 # Capas
 
-Sigue una edición desde el ViewModel hasta el origen de datos.
+¿Qué pasa cuando editas el título de una tarea? Sigue el cambio desde `TasksViewModel` hasta la
+fuente de datos y de vuelta a la pantalla.
 
 ## Delega en cada capa
 
-La acción `Save` llama a `SaveTaskUC` y reemplaza por id la tarea editada en el estado.
+Al pulsar «Save», la acción de `Save` pasa el título y el identificador de la tarea a `SaveTaskUC`.
+Si el caso de uso devuelve un `SaveTaskResult`, la acción toma la tarea de la propiedad `task` y
+reemplaza la que tiene el mismo identificador en el estado de la interfaz.
 
 ```kotlin
 @Action(TasksIntent.Save::class)
@@ -19,8 +22,10 @@ suspend fun save(intent: TasksIntent.Save) {
 }
 ```
 
-El caso de uso valida el título y delega en `TasksRepository`. Kore exige el nombre
-`SaveTaskResult` para el tipo de resultado del mismo paquete que `SaveTaskUC`.
+`SaveTaskUC` quita los espacios al inicio y al final del título. Si queda vacío, devuelve `null`.
+Para guardar un título válido, el caso de uso llama a `TasksRepository.edit` si le pasas un
+identificador y a `TasksRepository.add` si lo omites. Como la clase del resultado está en el mismo
+paquete que `SaveTaskUC`, Kore exige que se llame `SaveTaskResult`.
 
 ```kotlin
 data class SaveTaskResult(
@@ -52,9 +57,9 @@ class SaveTaskUC(
 }
 ```
 
-`@Repository` registra la implementación por su interfaz. Para editar, el repositorio
-delega en `TasksRemoteDS` y devuelve la tarea editada. En este paso, la fuente
-mantiene las tareas en memoria.
+Con `@Repository`, Kore registra `TasksRepositoryImpl` en Koin para que puedas pedir una instancia de
+`TasksRepository`. El repositorio delega la edición en `TasksRemoteDS` y devuelve la tarea actualizada.
+En este paso, la fuente de datos guarda las tareas en memoria.
 
 ```kotlin
 @Repository
@@ -88,15 +93,19 @@ fun edit(
 }
 ```
 
-Al agregar, la acción llama a `SaveTaskUC` y actualiza la lista y el borrador juntos
-cuando recibe la tarea guardada. Al borrar, quita del estado la tarea con el id solicitado.
+`Add` llama a `SaveTaskUC` sin pasarle un identificador. Al recibir la tarea guardada, actualiza la
+lista y vacía el borrador en un solo paso. `Delete` llama directamente a `repository.delete` y luego
+quita del estado la tarea con ese identificador.
 
 ## Pruébalo
 
-`buildTask` da valores por defecto para que el test solo indique el título de la tarea.
-El test crea un mock de `TasksRepository` con Mokkery. `everySuspend` define cómo responde al cargar y
-agregar. El ViewModel y `SaveTaskUC` son reales. Después de `awaitIdle`, `verifySuspend` comprueba que
-el repositorio recibe el título sin espacios en los extremos. El test comprueba también el estado y el efecto.
+Como `buildTask` asigna un identificador predeterminado, en `SnackbarTest` basta con indicar el título.
+La prueba usa Mokkery para crear un mock de `TasksRepository` y define con `everySuspend` qué devuelven
+`reload` y `add`. Tanto `TasksViewModel` como `SaveTaskUC` ejecutan su código real.
+
+Después de `awaitIdle`, la prueba usa `verifySuspend` para verificar que el repositorio recibió el
+título sin espacios en los extremos. También revisa la tarea guardada, el borrador vacío y el efecto
+`FocusDraft`.
 
 ```kotlin
 @Test
@@ -142,8 +151,8 @@ fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
         )
 ```
 
-El escenario `editing` comprueba las llamadas al agregar, editar y borrar. En `reload`, la primera
-consulta falla y la segunda devuelve las tareas iniciales.
+El escenario `editing` verifica las llamadas al repositorio para agregar, editar y eliminar tareas. En
+`reload`, la primera consulta falla y el reintento devuelve la lista inicial.
 
 EventoAgrega, edita y elimina tareas · local-initAgrega, edita y elimina tareas · draftAgrega, edita y elimina tareas · addAgrega, edita y elimina tareas · notice-pendingAgrega, edita y elimina tareas · notice-expiresAgrega, edita y elimina tareas · empty-addAgrega, edita y elimina tareas · editAgrega, edita y elimina tareas · replace-editAgrega, edita y elimina tareas · saveAgrega, edita y elimina tareas · ask-deleteAgrega, edita y elimina tareas · deleteCarga, error y reintento · loadingCarga, error y reintento · errorCarga, error y reintento · retryRecarga desde otra pantalla · signal-initRecarga desde otra pantalla · open-refreshRecarga desde otra pantalla · send-refreshRecarga desde otra pantalla · receive-refreshRecarga desde otra pantalla · back-to-tasks
 
@@ -1623,7 +1632,8 @@ Respecto de `09-tests`: 1 nuevo, 7 cambian, 3 se quitan.
 
 Punto de control
 
-Los tests inyectan TasksRepository y comprueban que agregar, editar, borrar y reintentar conservan el contrato de la pantalla.
+Las pruebas inyectan un mock de `TasksRepository` y verifican el contrato de pantalla al agregar,
+editar o eliminar tareas y al reintentar una carga.
 
 `./gradlew -p site/tutorial/10-layers -Pkore.ios=false :app:test`
 

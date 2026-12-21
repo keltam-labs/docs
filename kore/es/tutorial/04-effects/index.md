@@ -1,12 +1,14 @@
 # Efectos
 
-Después de agregar una tarea, queremos devolver el foco al campo. El ViewModel solicita esa operación
-con `FocusDraft` una vez que la tarea ya está en la lista. En el próximo paso la ventana atenderá el efecto.
+Al agregar una tarea, conviene que el cursor vuelva al campo para que puedas escribir el siguiente
+título. Para eso, el ViewModel emite `FocusDraft` una sola vez. En este paso, `OnUiEffect` recibe
+el efecto sin mover el foco. En el paso 5 lo conectarás con el campo.
 
 ## Emite después de guardar
 
-`TasksEffect` declara el mensaje que recibe la pantalla. La acción lo envía con `send()` cuando acepta
-el título. El borrador y la lista siguen en el estado para que Compose pueda volver a dibujarlos.
+`TasksEffect` define `FocusDraft`. Si el título contiene algo más que espacios, la acción de `Add`
+actualiza la lista, vacía el borrador y luego llama a `TasksEffect.FocusDraft.send()`. Compose puede
+volver a mostrar la lista y el borrador a partir del estado sin volver a pedir el foco.
 
 Cambios respecto de 03-state-intents+4−1
 
@@ -106,7 +108,9 @@ La [guía de conceptos MVI](https://docs.keltam.com/kore/es/guides/concepts/) de
 
 ## Pruébalo
 
-Abre `add` y observa `FocusDraft` junto a la lista actualizada.
+Compara `add` con `empty-add`. En el primero, la app agrega una tarea y emite `FocusDraft`. En el
+segundo, la lista queda igual y la app no emite ningún efecto. Selecciona `second-add` para ver qué
+pasa con otro título válido.
 
 EventoEscribe y agrega una tarea · local-initEscribe y agrega una tarea · draftEscribe y agrega una tarea · addEscribe y agrega una tarea · empty-addEscribe y agrega una tarea · second-draftEscribe y agrega una tarea · second-add
 
@@ -663,7 +667,8 @@ Respecto de `03-state-intents`: 0 nuevos, 6 cambian.
 
 Punto de control
 
-La prueba envía dos altas válidas y un intento vacío, y comprueba los efectos después de cada despacho.
+La prueba despacha `Add` tres veces. Cada uno de los dos títulos válidos genera un efecto y el
+borrador vacío no genera ninguno.
 
 `./gradlew -p site/tutorial/04-effects -Pkore.ios=false :app:test`
 

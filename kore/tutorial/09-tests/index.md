@@ -1,11 +1,16 @@
 # Tests
 
-Test the focus effect and the lifetime of the snackbar.
+Check that adding a task emits `FocusDraft` and that the `Notice` substate stays active for three
+seconds of virtual time.
 
 ## Control the clock
 
-`runKoreTest` installs a test dispatcher. The test connects the generated dispatch code,
-sends the intents and observes `FocusDraft` and `Notice`.
+`runKoreTest` installs a test dispatcher for Kore. Create `TasksViewModel` inside the block so it
+uses the test clock. Because `SnackbarTest` creates the view model directly, it calls
+`bindKoreIntents` to connect it to the generated function `dispatchTasksViewModelIntent`.
+
+Start collecting effects with `collectUiEffects` before you dispatch the intents. After `Add`, check
+the collected effects for `FocusDraft` and read `Notice` with `getUiSubstate`.
 
 ```kotlin
 @Test
@@ -48,22 +53,24 @@ fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
 }
 ```
 
-`advanceTimeBy` moves the virtual clock. At 2,999 ms the notification is still open.
-`runCurrent()` runs the expiration task at 3,000 ms.
+`advanceTimeBy` advances the virtual clock. At 2,999 ms, `Notice` is still active. Advance one more
+millisecond, then call `runCurrent()` to run the task that dismisses the snackbar at exactly 3,000 ms.
 
-The signal scenario test also collects the ViewModel’s commands.
-`assertNavigated(route = RefreshRoute)` checks that the screen opens and `assertBack()` checks the return.
-See [Unit, UI and integration tests](https://docs.keltam.com/kore/guides/testing/#navigation).
+The signal test collects navigation commands from both view models.
+`assertNavigated(route = RefreshRoute)` checks that `TasksViewModel` requested Sync. `assertBack()`
+checks that `RefreshViewModel` issued a back command. The Compose test below checks what appears on
+screen. See [Unit, UI and integration tests](https://docs.keltam.com/kore/guides/testing/#navigation).
 
-This ViewModel stores tasks in its state. [Layers](https://docs.keltam.com/kore/tutorial/10-layers/) introduces
-the repository interface and the test uses Mokkery to control its responses. The ViewModel
-and use case remain real.
+Here, `TasksViewModel` keeps the tasks in its state. In [Layers](https://docs.keltam.com/kore/tutorial/10-layers/), you’ll
+introduce a repository interface and use Mokkery to control its responses while testing the real view
+model and use case.
 
 ## Check the visible destination
 
-`TasksScreenTest` mounts the app with the generated registry. The button carries the `tasks.refresh` tag,
-defined in `TasksTags` alongside the screen. After the click, the test waits for the destination and checks its text.
-`@AfterTest` closes Koin.
+`TasksScreenTest` starts Kore and renders `TasksApp` with the generated registry. It finds “Open sync”
+by its `tasks.refresh` tag, which `TasksTags` defines alongside the screen. After clicking the button,
+the test waits for “Reload tasks” and checks that it’s visible. The `@AfterTest` function calls
+`stopKoin()`.
 
 ```kotlin
 @Composable
@@ -113,7 +120,8 @@ fun `openingSyncFromTasksShowsReloadButton`() = runComposeUiTest {
 
 ## Try it
 
-Compare `add`, `notice-pending` and `notice-expires`. In the last two events the clock advances without sending another intent.
+Compare `add`, `notice-pending` and `notice-expires`. In the last two events, the test advances the
+clock without sending another intent.
 
 EventAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-pendingAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · deleteLoading, error, and retry · loadingLoading, error, and retry · errorLoading, error, and retry · retryReload from another screen · signal-initReload from another screen · open-refreshReload from another screen · send-refreshReload from another screen · receive-refreshReload from another screen · back-to-tasks
 
@@ -1592,7 +1600,8 @@ Compared with `08-signals`: 4 new, 5 changed.
 
 Checkpoint
 
-The test checks the focus effect, the notification before the deadline and its dismissal at expiration. The UI test opens Sync.
+`SnackbarTest` checks the focus effect and the snackbar just before and at the three-second mark.
+`TasksScreenTest` opens Sync and checks that “Reload tasks” is visible.
 
 `./gradlew -p site/tutorial/09-tests -Pkore.ios=false :app:test`
 

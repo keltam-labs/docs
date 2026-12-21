@@ -1,6 +1,9 @@
 # Multimódulo
 
-`:app` depende de `:tasks`, que depende de `:network`. La feature conserva las capas y registra los destinos de Tareas y Sincronización. `:network` registra el cliente HTTP y contiene los DTO que usa el servidor de desarrollo. `:tasks` declara la interfaz remota y los mappers.
+La app tiene tres módulos. `:app` inicia la aplicación de escritorio y el servidor de desarrollo.
+`:tasks` reúne las capas de presentación, dominio y datos, registra los destinos de Tareas y
+Sincronización y declara la interfaz de la fuente de datos remota y los mapeadores de DTO.
+`:network` registra el cliente HTTP y define los DTO.
 
 ## Sigue el descubrimiento desde la app
 
@@ -12,7 +15,13 @@ implementation(project("${project.path.substringBeforeLast(':')}:tasks"))
 implementation(project("${project.path.substringBeforeLast(':')}:network"))
 ```
 
-El punto de entrada llama a `startKore`, que carga los módulos generados. La app aporta el motor HTTP y la URL base.
+`:app` depende de `:tasks` y, a su vez, `:tasks` depende de `:network`. En `app/build.gradle.kts`
+verás que `:app` también depende directamente de `:network` porque el servidor de desarrollo usa los
+DTO `TaskPayload` y `TaskTitle` de ese módulo.
+
+Al compilar la app, el procesador de KSP de Kore descubre los módulos disponibles en el classpath de
+compilación y genera `koreModules`. Al arrancar, `main` llama a `startKore()` con una configuración
+que registra el motor HTTP y la URL base en Koin. Luego Kore carga `koreModules`.
 
 ```kotlin
 fun main() = withDevServer { engine, url ->
@@ -39,14 +48,19 @@ fun main() = withDevServer { engine, url ->
 }
 ```
 
-`:network` aporta el cliente HTTP por defecto que usa la feature. `startKore()` carga sus registros
-al iniciar la app. Para ejecutar sin backend, el proyecto trae un servidor de desarrollo.
+El módulo de tareas usa el cliente HTTP predeterminado de `:network`. El servidor de desarrollo se
+ejecuta en tu equipo, así que puedes probar la app sin configurar un servidor aparte.
 
 ## Pruébalo
 
-Abre Sincronización y vuelve a Tareas para recorrer la pila. En la línea de tiempo, selecciona el envío y la recepción de la señal. Los dos ViewModels siguen conectados
-dentro de la feature. El test de `:app` comprueba que el arranque descubre las capas
-y que `Init` llega hasta la API.
+En la ventana, pulsa «Open sync» y luego «Reload tasks». Con «Back to tasks» vuelves a la entrada de
+Tareas en la pila de navegación. En la línea de tiempo, compara `send-refresh` con `receive-refresh`
+para ver cómo se comunican los dos ViewModels de `:tasks`.
+
+En `:app`, `DiscoveryTest` comprueba que Koin reutilice el cliente HTTP y cree instancias distintas
+de la fuente de datos, el repositorio, el caso de uso y la política de títulos. Luego despacha
+`Init` y comprueba que la lista contenga las dos tareas que devuelve un `MockEngine` de Ktor sin
+iniciar el servidor.
 
 EventoRecarga desde otra pantalla · send-refreshRecarga desde otra pantalla · receive-refresh
 
@@ -213,12 +227,14 @@ Respecto de `12-networking`: 11 nuevos, 3 cambian, 7 se quitan.
 
 Punto de control
 
-Las pruebas verifican la resolución de Koin y el despacho de Init, además de los escenarios de la feature.
+`:app:test` verifica los registros de Koin y el resultado de despachar `Init`. `:tasks:test` ejecuta
+los escenarios del módulo de tareas, incluidos los reintentos de solicitudes HTTP, la edición y las
+señales.
 
 `./gradlew -p site/tutorial/13-multimodule -Pkore.ios=false :app:test :tasks:test`
 
-Comprueba lo que aprendiste¿Por qué puede cargarse la red desde la app?
-La app carga los registros de sus dependencias indirectasLa pantalla crea el clienteKoin lee los nombres de los proyectos Gradle
+Comprueba lo que aprendiste¿Por qué la app puede cargar el módulo de red?
+La app depende directamente de `:network` y `startKore()` carga los registros de sus dependenciasLa pantalla crea el clienteKoin lee los nombres de los proyectos Gradle
 
 Multimódulo
 

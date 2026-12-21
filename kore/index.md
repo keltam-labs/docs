@@ -10,8 +10,8 @@ Validation
 
 ## Enforce written rules in the build
 
-An `AGENTS.md` file guides the agent, but its instructions can get lost across changes and sessions.
-Kore checks the rule on every build. For example, a class with `@UseCase` must have the suffix `UC`.
+You can tell an agent how to name use cases in `AGENTS.md`. If the agent misses that instruction,
+Kore catches the mistake at compile time. For example, every class annotated with `@UseCase` must end in `UC`.
 
 ```kotlin
 package app.products
@@ -28,7 +28,7 @@ class Read {
 [Kore] @UseCase app.products.Read must be named <Base>UC
 ```
 
-Rename the class to `ReadUC`. See [rule kore-e7c78b507995](https://docs.keltam.com/kore/reference/errors/#kore-e7c78b507995).
+Rename the class to `ReadUC`. See [rule kore-d0166](https://docs.keltam.com/kore/reference/errors/#kore-d0166).
 
 Core features
 
@@ -36,15 +36,15 @@ Core features
 
 Code generation with KSP
 
-Declare intents, actions and contracts. The build generates the boilerplate and the IDE resolves it.
+Define the screen contract and actions. KSP generates the code to dispatch intents and register the view model in Koin.
 
 Compile-time rules
 
-The plugin and KSP check names, layer boundaries and contracts before you run the app.
+The Gradle plugin and KSP check names, contracts and dependencies between layers.
 
 CLI and MCP
 
-The CLI writes modules to their directories. The agent uses MCP to query the spec and project index.
+The CLI creates and registers modules. Agents can query the Kore spec and project index over MCP.
 
 Workflow
 
@@ -55,7 +55,7 @@ Workflow
    Requests a profile feature.
 2. **Agent**
 
-   Queries the project with MCP or uses the CLI directly.
+   Inspects the project over MCP or uses the CLI directly.
 3. **CLI**
 
    `kore new feature profile` creates and registers the modules.
@@ -69,7 +69,7 @@ Get started
 
 ## Create a project and build your first feature
 
-Set up private access first. The quickstart covers credentials and the MCP connection.
+Follow the quickstart to set up private repository access, save your credentials and connect your agent over MCP.
 
 [Go to the quickstart](https://docs.keltam.com/kore/quickstart/)
 

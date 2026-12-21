@@ -1,15 +1,15 @@
 # Multiple modules and the plugin
 
-Load direct features and indirect dependencies with Kore module discovery.
+Discover Koin registrations across direct and indirect Gradle dependencies.
 
-In this example, `app` depends on `feature:notes` and `feature:about`. Both features depend on
-`core:network` through `implementation`. Each feature includes the Koin module generated for networking.
-When you load both, Koin receives the same instance of the networking module.
+Here `app` depends on `feature:notes` and `feature:about`. Both declare `core:network` as an
+`implementation` dependency. Each feature includes the Koin module that Kore generates for
+`core:network`, so both refer to the same module instance.
 
-1. Declare the plugin and KSP versions in the Gradle configuration as shown in
-   [plugin installation](https://docs.keltam.com/kore/tutorial/01-installation/). Apply `com.keltam.kore` in each module that contributes
-   registrations and enable the integrations that module uses.
-2. Configure the plugin and feature dependencies in the app.
+1. Follow the [installation guide](https://docs.keltam.com/kore/tutorial/01-installation/) to declare the Kore and KSP
+   plugin versions in Gradle. Apply `com.keltam.kore` in each module that contributes registrations
+   and enable the integrations it needs.
+2. Configure the plugin in the app and add both feature dependencies.
 
    ```kotlin
    group = "com.example.app"
@@ -24,9 +24,9 @@ When you load both, Koin receives the same instance of the networking module.
        implementation(project(":feature:about"))
    }
    ```
-3. In `core:network`, add the platform engine. This JVM example uses `io.ktor:ktor-client-cio`
-   with the same version as the rest of Ktor. Register the engine and client with `@Single`. Koin passes
-   the engine to the client.
+3. Add a platform engine to `core:network`. This JVM example uses `io.ktor:ktor-client-cio` at
+   the same version as the other Ktor dependencies. Register both the engine and the client with
+   `@Single`. Koin injects the engine into `httpClient`.
 
    ```kotlin
    import com.keltam.kore.Single
@@ -46,18 +46,23 @@ When you load both, Koin receives the same instance of the networking module.
    startKore()
    ```
 
-`startKore { … }` applies the Koin configuration (logger, `allowOverride`, `androidContext` and properties)
-before loading `koreModules`. It also loads additional modules in the block first. If an additional module
-and Kore register the same key, the Kore definition wins under the default policy and startup fails
-with `allowOverride(override = false)`. To replace a Kore definition, call `loadKoinModules(…)` after
-`startKore()` or start manually with `startKoin` and load the replacement last.
+The example uses an ordinary Koin registration. For generated `@RemoteDS` HTTP interfaces,
+register the client with [`@HttpClientInstance`](https://docs.keltam.com/kore/guides/networking/) instead of `@Single`
+so Kore can validate it at compile time.
+
+`startKore { … }` applies your Koin configuration, including the logger, `allowOverride`,
+`androidContext` and properties. It loads any modules in that block first, then `koreModules`.
+If both register the same key, Kore’s definition wins by default. With
+`allowOverride(override = false)`, startup fails on a duplicate. To override a Kore definition,
+call `loadKoinModules(…)` after `startKore()` or use `startKoin` and load the replacement last.
 
 ## How modules propagate
 
-The plugin uses the Gradle path as the ID. The app collects registrations from direct and indirect
-dependencies. For example, a feature can use the HTTP client from a networking module without the
-app declaring another dependency on that module.
+The plugin uses each module’s Gradle path as its ID. Kore collects registrations from direct
+and indirect dependencies, so the features can use the HTTP client without `app` declaring
+a separate dependency on `core:network`.
 
-`exclude(…)` takes module IDs. It keeps Gradle dependencies and controls which modules Kore loads
-and which HTTP clients it validates. If another included module depends on the one you want to
-exclude and already includes its registrations, exclude it too or recompile it without that inclusion.
+Pass module IDs to `exclude(…)` to control which modules Kore loads and which HTTP clients it
+validates. Gradle dependencies stay intact. Compilation fails if Kore can’t find an ID or if
+another included module still brings in the excluded registrations. In the latter case, exclude
+that module too or recompile it without those registrations.

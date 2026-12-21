@@ -1,6 +1,7 @@
 # Estado e intents
 
-`Draft(title = title)` lleva el texto del campo al estado y `Add` agrega la tarea.
+En el campo de texto, `onValueChange` envía `TasksIntent.Draft(title = it)` cada vez que escribes.
+Al pulsar «Add», la pantalla envía `Add` sin el título porque la acción lo lee del estado.
 
 ## Actualiza el estado
 
@@ -22,7 +23,7 @@ sealed interface TasksIntent : UiIntent {
 }
 ```
 
-`Draft` actualiza `TasksState.draft`.
+La acción de `Draft` copia el texto en `TasksState.draft` sin modificar la lista.
 
 ```kotlin
 @Action(TasksIntent.Draft::class)
@@ -31,8 +32,13 @@ fun draft(intent: TasksIntent.Draft) {
 }
 ```
 
-En `Add`, la lista y el borrador cambian juntos. La tarea ya tiene un identificador al entrar
-en `setUiState`, cuyo reductor debe ser puro porque puede volver a ejecutarse.
+La acción de `Add` quita los espacios al inicio y al final del título. Si queda vacío, la acción
+termina sin modificar el borrador. Si el título es válido, asigna un identificador a la tarea y
+llama una sola vez a `setUiState` para agregarla a la lista y vaciar el borrador.
+
+El reductor de `setUiState` debe ser puro porque Kore puede volver a ejecutarlo si el estado cambia al
+mismo tiempo. Al incrementar `nextId` fuera del reductor, evitas consumir varios identificadores para
+una misma tarea.
 
 ```kotlin
 val task = Task(
@@ -49,7 +55,8 @@ setUiState {
 
 ## Pruébalo
 
-Abre `draft` para ver el texto nuevo con la lista intacta. En `add` aparece la tercera tarea y se vacía el borrador.
+Selecciona `draft` para ver cómo cambia el texto sin que cambie la lista. En `add` verás la tercera
+tarea y el borrador vacío.
 
 EventoEscribe y agrega una tarea · local-initEscribe y agrega una tarea · draftEscribe y agrega una tarea · add
 
@@ -329,7 +336,8 @@ Respecto de `02-viewmodel`: 0 nuevos, 6 cambian.
 
 Punto de control
 
-La prueba comprueba que escribir conserva la lista y que agregar guarda una tarea y limpia el borrador.
+La prueba verifica que la lista se mantiene intacta mientras escribes y que `Add` agrega la tarea y
+vacía el borrador.
 
 `./gradlew -p site/tutorial/03-state-intents -Pkore.ios=false :app:test`
 

@@ -1,8 +1,11 @@
 # What you’ll build
 
-Start with a window that loads sample tasks. Then add and edit tasks, handle loading errors and split
-the project into modules. In each step you can read the code and see what the tests check about state,
-intents and effects. Each of the 13 steps includes a project you can run on its own.
+Build a task manager in 13 steps. Start with a window, an empty list and a single intent. Then load
+sample tasks, add and edit tasks, handle loading errors and split the app into modules.
+
+Each step has its own runnable project in the Kore repository. Follow along in the source code and
+use the timeline to see how each intent changes the state and which effects it triggers during the
+tests.
 
 ## Tutorial steps
 
@@ -30,5 +33,5 @@ Your progress
 | --- | --- |
 | Installation and first actions | [Gradle plugin](https://docs.keltam.com/kore/reference/plugin/), [MVI concepts](https://docs.keltam.com/kore/guides/concepts/) and [ViewModel and actions](https://docs.keltam.com/kore/guides/viewmodel/) |
 | Effects and screen | [Navigation](https://docs.keltam.com/kore/guides/navigation/), [Compose](https://docs.keltam.com/kore/guides/compose/) and [Substates](https://docs.keltam.com/kore/guides/substates/) |
-| Reloading, signals and verification | [Loading and errors](https://docs.keltam.com/kore/guides/loading-errors/), [Signals between screens](https://docs.keltam.com/kore/guides/signals/) and [Unit, UI and integration tests](https://docs.keltam.com/kore/guides/testing/) |
+| Reloading, signals and tests | [Loading and errors](https://docs.keltam.com/kore/guides/loading-errors/), [Signals between screens](https://docs.keltam.com/kore/guides/signals/) and [Unit, UI and integration tests](https://docs.keltam.com/kore/guides/testing/) |
 | Domain, networking and modules | [Layers and dependency injection](https://docs.keltam.com/kore/guides/layers/), [Result](https://docs.keltam.com/kore/guides/result/), [Coordination](https://docs.keltam.com/kore/guides/coordination/), [Networking](https://docs.keltam.com/kore/guides/networking/) and [Multiple modules and the plugin](https://docs.keltam.com/kore/guides/multimodule/) |

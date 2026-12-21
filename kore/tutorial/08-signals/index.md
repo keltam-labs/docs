@@ -1,13 +1,14 @@
 # Signals
 
-The “Reload tasks” button sends `RefreshIntent.Request` to the sync screen’s ViewModel.
+When you click “Reload tasks” on Sync, the screen dispatches `RefreshIntent.Request` to
+`RefreshViewModel`. An app signal tells `TasksViewModel` to reload the list.
 
 ## Open Sync with a route
 
-`TasksRoute` and `RefreshRoute` identify the screens. The host starts at Tasks and
-KSP registers the composables annotated with `@KoreScreen`. Each `Screen` destination
-declares `deepLink`. Tasks uses the `tasks` pattern and Sync opts out with
-`KoreScreen.NO_LINK`. See the [deep links guide](https://docs.keltam.com/kore/guides/deep-links/).
+`KoreNavHost` starts at `TasksRoute`. The other route, `RefreshRoute`, opens Sync. The KSP processor
+registers the composables you annotate with `@KoreScreen`. Each `Screen` destination must specify
+`deepLink`. Tasks uses the `tasks` pattern, and Sync uses `KoreScreen.NO_LINK` to disable deep links.
+See the [deep links guide](https://docs.keltam.com/kore/guides/deep-links/).
 
 ```kotlin
 package tutorial.tasks
@@ -29,8 +30,8 @@ data object RefreshRoute
 fun TasksApp() = KoreNavHost(start = TasksRoute)
 ```
 
-For `RefreshScreen`, KSP looks for `RefreshViewModel` with `@KoreModel` in the same package.
-The screen calls `Stateful<RefreshViewModel>` without taking any parameters.
+`RefreshScreen` takes no parameters and calls `Stateful<RefreshViewModel>`. The processor looks in the
+same package for a class named `RefreshViewModel` with the `@KoreModel` annotation.
 
 ```kotlin
 @KoreScreen(
@@ -53,8 +54,9 @@ internal fun RefreshScreen() = Stateful<RefreshViewModel> {
 }
 ```
 
-The “Open sync” button sends `OpenRefresh`. Its action declares the route in
-`navigatesTo` and uses the `Navigator` it receives at dispatch.
+On Tasks, “Open sync” dispatches `OpenRefresh`. The action lists `RefreshRoute` in `navigatesTo`. Kore
+passes the action a `Navigator` at dispatch time, and the action calls
+`nav.navigate(route = RefreshRoute)`.
 
 ```kotlin
 @Action(
@@ -66,12 +68,12 @@ fun openRefresh(nav: Navigator) {
 }
 ```
 
-On Sync, “Back to tasks” sends `RefreshIntent.Back`. The action calls
-`nav.back()` and the host returns to the Tasks entry.
+On Sync, “Back to tasks” dispatches `RefreshIntent.Back`. The action calls `nav.back()` to return to the
+Tasks entry on the back stack.
 
 ## Send and receive the signal
 
-`RefreshViewModel` publishes the key `tutorial.tasks.refresh` with `AppSignal.send`.
+`RefreshViewModel` calls `AppSignal.send` with the key `tutorial.tasks.refresh`.
 
 ```kotlin
 @Action(RefreshIntent.Request::class)
@@ -80,8 +82,8 @@ fun refresh() {
 }
 ```
 
-`TasksViewModel` listens for the same key with `onSignal` and dispatches `ReloadFromSignal`,
-which calls the loading operation from the previous step.
+`TasksViewModel` listens for that key with `onSignal`. When the signal arrives, it dispatches
+`ReloadFromSignal`. The action calls the same `load()` function you used in step 7.
 
 ```kotlin
 @Action(TasksIntent.ReloadFromSignal::class)
@@ -90,7 +92,10 @@ suspend fun reloadFromSignal() = load()
 
 ## Try it
 
-Find `send-refresh` in `RefreshViewModel` and follow the link to `receive-refresh`, where `TasksViewModel` dispatches `ReloadFromSignal` and “Fold the laundry” appears on the list.
+Select `send-refresh` in the timeline to see `RefreshViewModel` send the signal. Then select the
+related event, `receive-refresh`, to see `TasksViewModel` dispatch `ReloadFromSignal`. The test adds
+“Fold the laundry” to the response so you can spot the change. In the running app, the default
+loader returns the current list.
 
 EventAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · deleteLoading, error, and retry · loadingLoading, error, and retry · errorLoading, error, and retry · retryReload from another screen · signal-initReload from another screen · open-refreshReload from another screen · send-refreshReload from another screen · receive-refreshReload from another screen · back-to-tasks
 
@@ -1493,7 +1498,8 @@ Compared with `07-loading-errors`: 1 new, 6 changed.
 
 Checkpoint
 
-The test checks the commands to open the screen and go back and observes the receiver dispatching ReloadFromSignal.
+The test checks both navigation commands and verifies that `TasksViewModel` dispatches
+`ReloadFromSignal` and updates the list in its state.
 
 `./gradlew -p site/tutorial/08-signals -Pkore.ios=false :app:test`
 

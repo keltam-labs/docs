@@ -1,12 +1,16 @@
-# Inyección
+# Inyección de dependencias
 
-Koin proporciona el almacenamiento y la política de títulos que usa el caso de uso.
+Koin le pasa a `TasksViewModel` tanto el repositorio `TasksRepository` como el caso de uso
+`SaveTaskUC`. Las instancias de `TasksRemoteDS` comparten un mismo `TaskStore`, así que puedes
+guardar una tarea con una instancia y leerla con otra. El caso de uso recibe una `TitlePolicy` que
+quita los espacios al inicio y al final del título.
 
 ## Registra el almacén y la política
 
-`@Single` comparte un `TaskStore` entre las fuentes de datos que crea Koin.
-`@Factory(name = "task-title")` crea una política por resolución.
-`@Named(value = "task-title")` pide esa política al construir `SaveTaskUC`.
+Con `@Single`, Koin reutiliza un único `TaskStore`. Con `@Factory(name = "task-title")`, registra la
+función `taskTitlePolicy` y la llama cada vez que alguien pide una `TitlePolicy` con ese calificador. En
+el constructor de `SaveTaskUC`, `@Named(value = "task-title")` indica qué función usar para crear
+`policy`.
 
 ```kotlin
 @Single
@@ -61,7 +65,13 @@ class SaveTaskUC(
 
 ## Pruébalo
 
-Revisa `draft` y `add` para ver cómo se conserva el contrato al separar las dependencias. La prueba de inyección verifica además la normalización del título y la recarga de la lista desde el almacén compartido.
+Compara `draft` con `add` en la línea de tiempo. La pantalla envía los mismos intents y muestra los
+mismos cambios de estado que en el paso 10. La prueba que genera la grabación usa un mock del
+repositorio.
+
+`InjectionTest` inicia Koin y agrega una tarea con espacios al inicio y al final del título. Luego
+lee la tarea con otra instancia de la fuente de datos y comprueba que el título quedó sin esos
+espacios.
 
 EventoAgrega, edita y elimina tareas · local-initAgrega, edita y elimina tareas · draftAgrega, edita y elimina tareas · addAgrega, edita y elimina tareas · notice-pendingAgrega, edita y elimina tareas · notice-expiresAgrega, edita y elimina tareas · empty-addAgrega, edita y elimina tareas · editAgrega, edita y elimina tareas · replace-editAgrega, edita y elimina tareas · saveAgrega, edita y elimina tareas · ask-deleteAgrega, edita y elimina tareas · deleteCarga, error y reintento · loadingCarga, error y reintento · errorCarga, error y reintento · retryRecarga desde otra pantalla · signal-initRecarga desde otra pantalla · open-refreshRecarga desde otra pantalla · send-refreshRecarga desde otra pantalla · receive-refreshRecarga desde otra pantalla · back-to-tasks
 
@@ -1539,7 +1549,9 @@ Respecto de `10-layers`: 1 nuevo, 7 cambian.
 
 Punto de control
 
-La prueba resuelve dos políticas por nombre, verifica que el almacén se comparte y comprueba un alta seguida de recarga mediante el ViewModel que crea Koin.
+La prueba pide dos veces `TitlePolicy` por nombre y obtiene instancias distintas. Verifica que las
+fuentes de datos compartan el almacén y que el ViewModel que crea Koin pueda agregar una tarea y
+volver a cargar la lista.
 
 `./gradlew -p site/tutorial/11-injection -Pkore.ios=false :app:test`
 

@@ -2,8 +2,9 @@
 
 ## Declare the HTTP source
 
-`networking()` enables remote data sources. The `@HttpClientInstance` function receives
-an engine and the `tasks-base-url` base URL from Koin.
+Call `networking()` in the `kore` block to add `kore-networking`. Annotate `taskClient` with
+`@HttpClientInstance` to register the Ktor client. Koin resolves the engine by type
+(`HttpClientEngine`) and the base URL by type (`String`) and qualifier (`tasks-base-url`).
 
 ```kotlin
 @HttpClientInstance
@@ -17,9 +18,9 @@ fun taskClient(
 }
 ```
 
-`TasksRemoteDS` declares the routes and returns `NetworkOutput`. Kore generates
-`TasksRemoteDSImpl`. The mappers convert the response DTO into a task and
-the draft into a serializable body.
+`TasksRemoteDS` declares the HTTP routes. Each method returns a `NetworkOutput`. Kore generates
+`TasksRemoteDSImpl` and uses the `@DtoMapper` functions to turn each `TaskPayload` into a `Task` and
+each `TaskDraft` into a serializable `TaskTitle` request body.
 
 ```kotlin
 data class Task(
@@ -63,9 +64,16 @@ interface TasksRemoteDS {
 }
 ```
 
-The repository passes the result along. `SaveTaskUC` normalizes the title and applies
-`map` on success. If the operation fails, the ViewModel shows `Failure` and keeps the
-list. If adding a task fails, it restores the title if the draft is still empty.
+The repository returns the result from the data source. `SaveTaskUC` uses `TitlePolicy` to trim the
+title. If it’s blank, the use case returns `Output.Success(data = null)` without sending a request.
+Otherwise, it uses `map` to wrap the saved task in `SaveTaskResult` on success.
+
+If a request fails, `request` activates `Failure` and leaves the list intact. A failed edit keeps
+the form open, and a failed deletion keeps the confirmation dialog open.
+
+When you add a task, `Add` clears the draft just before sending the request. If the request fails,
+the action restores the trimmed title only if the field is still empty. That way, you keep anything
+you typed while waiting.
 
 ```kotlin
 private suspend fun <T> request(send: suspend () -> NetworkOutput<T>): T? {
@@ -76,12 +84,13 @@ private suspend fun <T> request(send: suspend () -> NetworkOutput<T>): T? {
 }
 ```
 
-The development server provides a CIO engine and a local URL to run the app.
+When you run the app, `withDevServer` starts a local HTTP server and passes a CIO client engine and the
+server’s base URL to `main` for registration in Koin.
 
 ## Try it
 
-Advance from `http-loading` to `http-error` to see how HTTP 503 opens the notification.
-Retrying closes the notification and loads the tasks.
+Follow the simulated request from `http-loading` to `http-error`. The test returns HTTP 503, which
+triggers `Failure`. In `http-retry`, the app clears the error and loads the tasks.
 
 EventLoading, error, and retry · http-loadingLoading, error, and retry · http-errorLoading, error, and retry · http-retryReload from another screen · open-refreshReload from another screen · send-refreshReload from another screen · receive-refreshReload from another screen · back-to-tasksAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · delete
 
@@ -1394,7 +1403,8 @@ Compared with `11-injection`: 3 new, 8 changed, 2 removed.
 
 Checkpoint
 
-The tests check the request and mapping with `fakeHttpClient`, the JSON titles and recovery after a failure.
+The tests use `fakeHttpClient` to check `GET /tasks` and the response mapping. They also check that
+titles survive a JSON round trip and that the app recovers after a failed request.
 
 `./gradlew -p site/tutorial/12-networking -Pkore.ios=false :app:test`
 

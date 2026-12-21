@@ -1,11 +1,14 @@
-# Substates
+# Subestados
 
-La confirmación de borrado y el aviso tienen su propio slot de `UiSubstate`.
+El diálogo, el formulario de edición y el aviso usan distintos tipos de `UiSubstate`. `ConfirmDelete`
+controla el diálogo, `EditTask` controla el formulario de edición y `Notice` contiene el mensaje del
+aviso.
 
 ## Abre y cierra una confirmación
 
-`AskDelete` abre la confirmación con `enableOrReplace()`. Si el usuario confirma,
-`Delete` quita la tarea, cierra el slot y muestra un aviso que vence en tres segundos.
+Al recibir `AskDelete`, el ViewModel llama a `enableOrReplace()` para abrir el diálogo con la
+tarea seleccionada. Si confirmas, `Delete` elimina la tarea, desactiva `ConfirmDelete` y activa `Notice`
+durante tres segundos.
 
 ```kotlin
 @Action(TasksIntent.AskDelete::class)
@@ -21,8 +24,9 @@ fun delete(intent: TasksIntent.Delete) {
 }
 ```
 
-`DialogUiSubstate` muestra el diálogo mientras el slot está abierto. «Cancel» lo cierra
-con `dismiss()`. La edición usa el mismo patrón en una hoja.
+`DialogUiSubstate` muestra el diálogo mientras `ConfirmDelete` está activo. El botón «Cancel» llama a
+`dismiss()` para cerrarlo. El formulario de edición funciona igual en una hoja inferior. Si llamas a
+`enableOrReplace()` con otro `EditTask`, puedes cambiar de tarea sin cerrar la hoja.
 
 ```kotlin
 DialogUiSubstate<ConfirmDelete> { confirm ->
@@ -42,7 +46,9 @@ DialogUiSubstate<ConfirmDelete> { confirm ->
 
 ## Pruébalo
 
-Compara `ask-delete` y `delete` para ver cómo se abre y se cierra la confirmación. En `add` y `notice-expires` puedes observar el aviso temporizado.
+Compara `ask-delete` con `delete` para ver cuándo se abre y se cierra el diálogo. Selecciona `edit`
+y luego `replace-edit` para ver qué tarea muestra el formulario. Compara `add` con `notice-expires`.
+La prueba verifica que el subestado `Notice` se desactiva tras tres segundos de tiempo virtual.
 
 EventoAgrega, edita y elimina tareas · local-initAgrega, edita y elimina tareas · draftAgrega, edita y elimina tareas · addAgrega, edita y elimina tareas · notice-expiresAgrega, edita y elimina tareas · empty-addAgrega, edita y elimina tareas · editAgrega, edita y elimina tareas · replace-editAgrega, edita y elimina tareas · saveAgrega, edita y elimina tareas · ask-deleteAgrega, edita y elimina tareas · delete
 
@@ -989,7 +995,9 @@ Respecto de `05-compose`: 0 nuevos, 6 cambian.
 
 Punto de control
 
-La prueba verifica apertura, reemplazo y cierre, y comprueba que guardar y borrar modifican la lista.
+La prueba abre el formulario de edición, cambia de tarea y guarda los cambios. También verifica que al
+guardar o eliminar una tarea se actualice la lista y se cierre el formulario o el diálogo
+correspondiente.
 
 `./gradlew -p site/tutorial/06-substates -Pkore.ios=false :app:test`
 

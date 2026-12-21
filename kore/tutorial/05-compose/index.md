@@ -1,13 +1,16 @@
 # Compose
 
-`Main.kt` handles Koin, the window and the theme. The `TasksApp` screen now handles
-the connection to the ViewModel in the `tutorial.tasks` package.
+`Main.kt` starts Koin, opens the window and applies the theme. In the `tutorial.tasks` package,
+`TasksApp` connects the UI to `TasksViewModel`.
 
 ## Connect the focus handler
 
-`Stateful<TasksViewModel>` gets the ViewModel from Koin. `uiState()` supplies the text and list,
-`OnInit` sends `Init` once per ViewModel and gestures send `Draft` and `Add` with `execUiIntent`.
-`OnUiEffect` receives `FocusDraft` and uses the field’s `FocusRequester`.
+`Stateful<TasksViewModel>` gets the view model from Koin. `OnInit` sends `Init` once per view model, and
+`uiState()` provides the draft and task list.
+
+As you type, the text field calls `execUiIntent` to dispatch `Draft`. Clicking “Add” dispatches
+`Add` the same way. When `OnUiEffect` receives `FocusDraft`, it calls `requestFocus()` on the
+field’s `FocusRequester`.
 
 ```kotlin
 @Composable
@@ -47,7 +50,8 @@ The [Compose guide](https://docs.keltam.com/kore/guides/compose/) lists the `Sta
 
 ## Try it
 
-In `add` you can see the contract the screen uses. To test focus in the window, run `:app:run` as described in the README and use the button to add a task.
+Select `add` to see the state change and the effect. To check focus, run `:app:run` as shown in this
+step’s README. Type a title, click “Add” and start typing the next title without clicking the field.
 
 EventEnter and add a task · local-initEnter and add a task · draftEnter and add a task · addEnter and add a task · empty-addEnter and add a task · second-draftEnter and add a task · second-add
 
@@ -605,7 +609,7 @@ Compared with `04-effects`: 1 new, 6 changed.
 
 Checkpoint
 
-The JVM test checks the state and effect that Compose uses. Check focus in the window.
+The JVM test checks the state and `FocusDraft`. Use the window to verify that the field regains focus.
 
 `./gradlew -p site/tutorial/05-compose -Pkore.ios=false :app:test`
 

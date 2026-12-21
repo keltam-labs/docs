@@ -1,12 +1,14 @@
 # Dependency injection
 
-Koin provides the storage and title policy that the use case uses.
+Koin supplies `TasksViewModel` with both `TasksRepository` and `SaveTaskUC`. Each instance of
+`TasksRemoteDS` uses the same `TaskStore`, so tasks saved through one instance are available to the
+others. The use case gets a `TitlePolicy` that trims whitespace from both ends of a title.
 
 ## Register the store and policy
 
-`@Single` shares a `TaskStore` across the data sources that Koin creates.
-`@Factory(name = "task-title")` creates a policy for each resolution.
-`@Named(value = "task-title")` requests that policy when constructing `SaveTaskUC`.
+`@Single` tells Koin to reuse one `TaskStore`. `@Factory(name = "task-title")` registers
+`taskTitlePolicy` so Koin calls it each time a caller requests a `TitlePolicy` with that qualifier.
+`@Named(value = "task-title")` selects this factory for the `policy` parameter of `SaveTaskUC`.
 
 ```kotlin
 @Single
@@ -61,7 +63,10 @@ class SaveTaskUC(
 
 ## Try it
 
-Review `draft` and `add` to see how separating dependencies preserves the contract. The injection test also checks title normalization and reloading the list from the shared store.
+Compare `draft` and `add` in the timeline. The screen sends the same intents and gets the same state
+updates as in step 10. The recording uses a mock repository. A separate test, `InjectionTest`,
+starts Koin, adds a task with spaces around its title and reads it back through a fresh data source
+to check that the title is trimmed.
 
 EventAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-pendingAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · deleteLoading, error, and retry · loadingLoading, error, and retry · errorLoading, error, and retry · retryReload from another screen · signal-initReload from another screen · open-refreshReload from another screen · send-refreshReload from another screen · receive-refreshReload from another screen · back-to-tasks
 
@@ -1539,7 +1544,8 @@ Compared with `10-layers`: 1 new, 7 changed.
 
 Checkpoint
 
-The test resolves two policies by name, verifies that they share the store and checks that the ViewModel created by Koin can add a task and reload the list.
+The test requests `TitlePolicy` twice by name and gets distinct instances. It checks that data sources
+share one store and that a view model from Koin can add a task and reload the list.
 
 `./gradlew -p site/tutorial/11-injection -Pkore.ios=false :app:test`
 

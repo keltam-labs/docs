@@ -1,13 +1,16 @@
 # Señales
 
-El botón «Reload tasks» envía `RefreshIntent.Request` al ViewModel de Sincronización.
+Al pulsar «Reload tasks» en Sincronización, la pantalla envía `RefreshIntent.Request` a
+`RefreshViewModel`. Desde ahí, una señal de la app le indica a `TasksViewModel` que vuelva a cargar la
+lista.
 
 ## Abre Sincronización con una ruta
 
-`TasksRoute` y `RefreshRoute` identifican las pantallas. El host parte de Tareas y
-KSP registra los composables anotados con `@KoreScreen`. Cada destino de tipo
-`Screen` declara `deepLink`. Tareas usa el patrón `tasks` y Sincronización se excluye con
-`KoreScreen.NO_LINK`. Consulta la [guía de Deep links](https://docs.keltam.com/kore/es/guides/deep-links/).
+`KoreNavHost` usa `TasksRoute` como destino inicial y `RefreshRoute` para abrir Sincronización. El
+procesador de KSP registra los composables que marcas con `@KoreScreen`. Cada destino de tipo `Screen`
+debe declarar `deepLink`. Tareas usa el patrón `tasks`. Para indicar que Sincronización no admite
+enlaces profundos, usa `KoreScreen.NO_LINK`. Consulta la
+[guía de enlaces profundos](https://docs.keltam.com/kore/es/guides/deep-links/).
 
 ```kotlin
 package tutorial.tasks
@@ -29,8 +32,8 @@ data object RefreshRoute
 fun TasksApp() = KoreNavHost(start = TasksRoute)
 ```
 
-Para `RefreshScreen`, KSP busca `RefreshViewModel` con `@KoreModel` en el mismo paquete.
-La pantalla llama a `Stateful<RefreshViewModel>` sin recibir parámetros.
+`RefreshScreen` no recibe parámetros y llama a `Stateful<RefreshViewModel>`. El procesador busca en el
+mismo paquete una clase llamada `RefreshViewModel` con la anotación `@KoreModel`.
 
 ```kotlin
 @KoreScreen(
@@ -53,8 +56,9 @@ internal fun RefreshScreen() = Stateful<RefreshViewModel> {
 }
 ```
 
-El botón «Open sync» envía `OpenRefresh`. Su acción declara la ruta en
-`navigatesTo` y usa el `Navigator` que recibe del despacho.
+En Tareas, «Open sync» despacha `OpenRefresh`. La acción declara `RefreshRoute` en `navigatesTo`. Al
+despachar el intent, Kore le pasa un `Navigator` a la acción para que pueda llamar a
+`nav.navigate(route = RefreshRoute)`.
 
 ```kotlin
 @Action(
@@ -66,12 +70,12 @@ fun openRefresh(nav: Navigator) {
 }
 ```
 
-En Sincronización, «Back to tasks» envía `RefreshIntent.Back`. La acción llama a
-`nav.back()` y el host vuelve a la entrada de Tareas.
+En Sincronización, «Back to tasks» envía `RefreshIntent.Back`. La acción llama a `nav.back()` para
+volver a la entrada de Tareas en la pila de navegación.
 
 ## Envía y recibe la señal
 
-`RefreshViewModel` publica la clave `tutorial.tasks.refresh` con `AppSignal.send`.
+`RefreshViewModel` envía la señal con `AppSignal.send` y la clave `tutorial.tasks.refresh`.
 
 ```kotlin
 @Action(RefreshIntent.Request::class)
@@ -80,8 +84,8 @@ fun refresh() {
 }
 ```
 
-`TasksViewModel` escucha la misma clave con `onSignal` y despacha `ReloadFromSignal`,
-que llama a la carga del paso anterior.
+`TasksViewModel` usa `onSignal` para escuchar las señales con esa clave. Cuando recibe una, despacha
+`ReloadFromSignal`. La acción llama a la misma función `load()` del paso 7.
 
 ```kotlin
 @Action(TasksIntent.ReloadFromSignal::class)
@@ -90,7 +94,10 @@ suspend fun reloadFromSignal() = load()
 
 ## Pruébalo
 
-Busca `send-refresh` en `RefreshViewModel` y sigue el vínculo a `receive-refresh`, donde `TasksViewModel` despacha `ReloadFromSignal` y aparece «Fold the laundry» en la lista.
+En la línea de tiempo, selecciona `send-refresh` para ver cómo `RefreshViewModel` envía la señal.
+Luego selecciona el evento relacionado, `receive-refresh`, para ver cómo `TasksViewModel` despacha
+`ReloadFromSignal`. Para que puedas identificar el cambio, la prueba agrega «Fold the laundry» a la
+respuesta. Cuando ejecutas la app, la función de carga predeterminada devuelve la lista actual.
 
 EventoAgrega, edita y elimina tareas · local-initAgrega, edita y elimina tareas · draftAgrega, edita y elimina tareas · addAgrega, edita y elimina tareas · notice-expiresAgrega, edita y elimina tareas · empty-addAgrega, edita y elimina tareas · editAgrega, edita y elimina tareas · replace-editAgrega, edita y elimina tareas · saveAgrega, edita y elimina tareas · ask-deleteAgrega, edita y elimina tareas · deleteCarga, error y reintento · loadingCarga, error y reintento · errorCarga, error y reintento · retryRecarga desde otra pantalla · signal-initRecarga desde otra pantalla · open-refreshRecarga desde otra pantalla · send-refreshRecarga desde otra pantalla · receive-refreshRecarga desde otra pantalla · back-to-tasks
 
@@ -1493,7 +1500,8 @@ Respecto de `07-loading-errors`: 1 nuevo, 6 cambian.
 
 Punto de control
 
-La prueba comprueba las órdenes de abrir y volver, y observa el despacho de ReloadFromSignal en el receptor.
+La prueba verifica las dos órdenes de navegación y confirma que `TasksViewModel` despacha
+`ReloadFromSignal` y guarda la lista actualizada en el estado.
 
 `./gradlew -p site/tutorial/08-signals -Pkore.ios=false :app:test`
 

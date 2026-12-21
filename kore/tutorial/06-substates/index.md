@@ -1,11 +1,12 @@
 # Substates
 
-The delete confirmation and the notification each have their own `UiSubstate` slot.
+The dialog, edit form and snackbar each use a separate `UiSubstate`. `ConfirmDelete` controls the
+dialog, `EditTask` controls the edit form and `Notice` supplies the snackbar message.
 
 ## Open and close a confirmation dialog
 
-`AskDelete` opens the confirmation dialog with `enableOrReplace()`. If the user confirms,
-`Delete` removes the task, closes the slot and shows a notification that expires after three seconds.
+`AskDelete` calls `enableOrReplace()` to open the dialog for the selected task. If you confirm, `Delete`
+removes the task, disables `ConfirmDelete` and enables `Notice` for three seconds.
 
 ```kotlin
 @Action(TasksIntent.AskDelete::class)
@@ -21,8 +22,9 @@ fun delete(intent: TasksIntent.Delete) {
 }
 ```
 
-`DialogUiSubstate` displays the dialog while the slot is open. “Cancel” closes it
-with `dismiss()`. Editing uses the same pattern in a sheet.
+`DialogUiSubstate` shows the dialog while `ConfirmDelete` is active. “Cancel” calls `dismiss()` to close
+it. The edit form works the same way in a bottom sheet. Calling `enableOrReplace()` with another
+`EditTask` switches tasks without closing the sheet.
 
 ```kotlin
 DialogUiSubstate<ConfirmDelete> { confirm ->
@@ -42,7 +44,9 @@ DialogUiSubstate<ConfirmDelete> { confirm ->
 
 ## Try it
 
-Compare `ask-delete` and `delete` to see how the confirmation dialog opens and closes. In `add` and `notice-expires` you can see the timed notification.
+Compare `ask-delete` and `delete` to see when the dialog opens and closes. Select `edit` and then
+`replace-edit` to see which task the form displays. Compare `add` with `notice-expires`.
+The test verifies that the `Notice` substate is cleared after three seconds of virtual time.
 
 EventAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · delete
 
@@ -989,7 +993,8 @@ Compared with `05-compose`: 0 new, 6 changed.
 
 Checkpoint
 
-The test checks opening, replacement and closing and verifies that saving and deleting change the list.
+The test opens the edit form, switches tasks and saves. It also checks that saving and deleting update
+the list and close the corresponding form or dialog.
 
 `./gradlew -p site/tutorial/06-substates -Pkore.ios=false :app:test`
 

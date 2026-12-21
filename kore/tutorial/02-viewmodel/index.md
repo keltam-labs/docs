@@ -1,8 +1,8 @@
 # ViewModel and actions
 
-`TasksState` describes what the window displays and `TasksIntent.Init` describes what happens when it mounts.
-`@KoreModel` identifies the ViewModel. `@Action(TasksIntent.Init::class)` binds the intent to
-`initialize`, which puts a list of two tasks in the state.
+`TasksState` holds the data the window displays. When the screen first appears, it dispatches
+`TasksIntent.Init`. Kore uses `@KoreModel` to identify `TasksViewModel` and
+`@Action(TasksIntent.Init::class)` to route that intent to `initialize()`.
 
 ## From intent to action
 
@@ -35,11 +35,12 @@ class TasksViewModel(
 }
 ```
 
-When you send `Init`, Kore calls `initialize()`.
+With one call to `setUiState`, `initialize()` sets `ready` to `true` and adds “Buy bread” and “Water
+the plants” to `tasks`.
 
 ## Try it
 
-Compare `tasks` before and after dispatching `Init`.
+Select `init` to compare the empty list in `tasks` with the two tasks that `initialize()` adds.
 
 EventInitialize the screen · init
 
@@ -139,7 +140,7 @@ Compared with `01-installation`: 0 new, 5 changed.
 
 Checkpoint
 
-The test checks that the first intent produces both tasks with their fixed IDs.
+The test checks both task labels and their IDs, `1` and `2`, after `Init`.
 
 `./gradlew -p site/tutorial/02-viewmodel -Pkore.ios=false :app:test`
 

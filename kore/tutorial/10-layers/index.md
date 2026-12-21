@@ -1,10 +1,13 @@
 # Layers
 
-Follow an edit from the ViewModel to the data source.
+What happens when you edit a task title? Follow the change from `TasksViewModel` to the data source
+and back to the screen.
 
 ## Delegate to each layer
 
-The `Save` action calls `SaveTaskUC` and replaces the edited task in the state by ID.
+When you click “Save”, the `Save` action passes the title and task ID to `SaveTaskUC`. If the use
+case returns a `SaveTaskResult`, the action reads its `task` property and replaces the task with the
+same ID in the UI state.
 
 ```kotlin
 @Action(TasksIntent.Save::class)
@@ -19,8 +22,9 @@ suspend fun save(intent: TasksIntent.Save) {
 }
 ```
 
-The use case validates the title and delegates to `TasksRepository`. Kore requires the name
-`SaveTaskResult` for the result type in the same package as `SaveTaskUC`.
+`SaveTaskUC` trims the title and returns `null` if it’s blank. If you pass an ID, the use case calls
+`TasksRepository.edit`. If you omit it, the use case calls `TasksRepository.add`. Since the result
+class belongs to the same package as `SaveTaskUC`, Kore requires the name `SaveTaskResult`.
 
 ```kotlin
 data class SaveTaskResult(
@@ -52,9 +56,9 @@ class SaveTaskUC(
 }
 ```
 
-`@Repository` registers the implementation by its interface. To edit a task, the repository
-delegates to `TasksRemoteDS` and returns the edited task. In this step the data source
-keeps tasks in memory.
+With `@Repository`, Kore registers `TasksRepositoryImpl` in Koin under the `TasksRepository` interface.
+The repository delegates the edit to `TasksRemoteDS` and returns the updated task. In this step, the
+data source stores tasks in memory.
 
 ```kotlin
 @Repository
@@ -88,15 +92,18 @@ fun edit(
 }
 ```
 
-When adding a task, the action calls `SaveTaskUC` and updates the list and draft together
-when it receives the saved task. When deleting, it removes the task with the requested ID from state.
+`Add` calls `SaveTaskUC` without an ID. Once it receives the saved task, it updates the list and clears
+the draft together. `Delete` calls `repository.delete` directly, then removes the task with that ID from
+state.
 
 ## Try it
 
-`buildTask` provides defaults so the test only needs to specify the task title.
-The test uses Mokkery to mock `TasksRepository`. `everySuspend` defines its responses for loading and
-adding tasks. The ViewModel and `SaveTaskUC` are real. After `awaitIdle`, `verifySuspend` checks that
-the repository receives the trimmed title. The test also checks the state and effect.
+`buildTask` supplies a default ID, so `SnackbarTest` only needs to pass a title. The test uses Mokkery
+to mock `TasksRepository` and `everySuspend` to define what `reload` and `add` return. It runs the real
+`TasksViewModel` and `SaveTaskUC`.
+
+After `awaitIdle`, the test uses `verifySuspend` to check that the repository received the trimmed
+title. It also checks the saved task, the empty draft and the `FocusDraft` effect.
 
 ```kotlin
 @Test
@@ -142,8 +149,8 @@ fun addingTaskFocusesDraftAndDismissesNoticeAfterThreeSeconds() = runKoreTest {
         )
 ```
 
-The `editing` scenario checks the calls to add, edit and delete tasks. In `reload`, the first
-query fails and the second returns the initial tasks.
+The `editing` scenario checks the repository calls to add, edit and delete a task. In `reload`, the
+first request fails and the retry returns the initial list.
 
 EventAdd, edit, and delete tasks · local-initAdd, edit, and delete tasks · draftAdd, edit, and delete tasks · addAdd, edit, and delete tasks · notice-pendingAdd, edit, and delete tasks · notice-expiresAdd, edit, and delete tasks · empty-addAdd, edit, and delete tasks · editAdd, edit, and delete tasks · replace-editAdd, edit, and delete tasks · saveAdd, edit, and delete tasks · ask-deleteAdd, edit, and delete tasks · deleteLoading, error, and retry · loadingLoading, error, and retry · errorLoading, error, and retry · retryReload from another screen · signal-initReload from another screen · open-refreshReload from another screen · send-refreshReload from another screen · receive-refreshReload from another screen · back-to-tasks
 
@@ -1623,7 +1630,8 @@ Compared with `09-tests`: 1 new, 7 changed, 3 removed.
 
 Checkpoint
 
-The tests inject TasksRepository and check that adding, editing, deleting and retrying preserve the screen contract.
+The tests inject a mock `TasksRepository` and check the screen contract when you add, edit or delete a
+task or retry a failed load.
 
 `./gradlew -p site/tutorial/10-layers -Pkore.ios=false :app:test`
 

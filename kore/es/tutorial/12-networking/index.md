@@ -2,8 +2,10 @@
 
 ## Declara la fuente HTTP
 
-`networking()` habilita las fuentes remotas. La función `@HttpClientInstance` recibe
-un motor y la URL base `tasks-base-url` de Koin.
+En el bloque `kore`, llama a `networking()` para agregar la dependencia `kore-networking`. Para
+registrar el cliente de Ktor, marca `taskClient` con `@HttpClientInstance`. Koin busca el motor HTTP
+por su tipo (`HttpClientEngine`). Para la URL base usa el tipo `String` y el calificador
+`tasks-base-url`.
 
 ```kotlin
 @HttpClientInstance
@@ -17,9 +19,10 @@ fun taskClient(
 }
 ```
 
-`TasksRemoteDS` declara las rutas y devuelve `NetworkOutput`. Kore genera
-`TasksRemoteDSImpl`. Los mappers convierten el DTO de respuesta en una tarea y
-el borrador en un cuerpo serializable.
+`TasksRemoteDS` declara las rutas HTTP y sus métodos devuelven `NetworkOutput`. Kore genera
+`TasksRemoteDSImpl` y usa los mapeadores de DTO con `@DtoMapper` para convertir cada `TaskPayload` en
+una tarea de tipo `Task`. Al agregar o editar una tarea, otro mapeador convierte `TaskDraft` en
+`TaskTitle` para enviarlo como cuerpo de la solicitud en JSON.
 
 ```kotlin
 data class Task(
@@ -63,9 +66,17 @@ interface TasksRemoteDS {
 }
 ```
 
-El repositorio transmite el resultado. `SaveTaskUC` normaliza el título y aplica
-`map` al éxito. El ViewModel muestra `Failure` si falla la operación y conserva la
-lista. Si falla un alta, recupera el título cuando el borrador sigue vacío.
+El repositorio devuelve el resultado de la fuente de datos. `SaveTaskUC` usa `TitlePolicy` para
+quitar los espacios al inicio y al final del título. Si queda vacío, devuelve `Output.Success(data = null)` sin enviar la solicitud. Si el título es válido y la tarea se guarda, usa `map` para
+devolverla dentro de un `SaveTaskResult`.
+
+Si falla la solicitud, `request` activa `Failure` y la lista queda intacta. Si intentabas editar una
+tarea, el formulario sigue abierto. Si intentabas eliminarla, el diálogo de confirmación queda
+abierto.
+
+Al agregar una tarea, `Add` vacía el borrador justo antes de enviar la solicitud. Si la solicitud
+falla, la acción recupera el título sin los espacios de los extremos solo si el campo sigue vacío.
+Así conservas lo que hayas escrito mientras esperabas.
 
 ```kotlin
 private suspend fun <T> request(send: suspend () -> NetworkOutput<T>): T? {
@@ -76,12 +87,13 @@ private suspend fun <T> request(send: suspend () -> NetworkOutput<T>): T? {
 }
 ```
 
-El servidor de desarrollo aporta un motor CIO y una URL local para ejecutar la app.
+Al ejecutar la app, `withDevServer` inicia un servidor HTTP local y le pasa a `main` el motor CIO del
+cliente y la URL base del servidor para que los registre en Koin.
 
 ## Pruébalo
 
-Avanza desde `http-loading` hasta `http-error` para ver cómo el HTTP 503 abre el aviso.
-El reintento cierra el aviso y carga las tareas.
+Sigue la solicitud simulada desde `http-loading` hasta `http-error`. La prueba responde con el código
+HTTP 503 y se activa `Failure`. En `http-retry`, la app cierra el aviso y carga las tareas.
 
 EventoCarga, error y reintento · http-loadingCarga, error y reintento · http-errorCarga, error y reintento · http-retryRecarga desde otra pantalla · open-refreshRecarga desde otra pantalla · send-refreshRecarga desde otra pantalla · receive-refreshRecarga desde otra pantalla · back-to-tasksAgrega, edita y elimina tareas · local-initAgrega, edita y elimina tareas · draftAgrega, edita y elimina tareas · addAgrega, edita y elimina tareas · notice-expiresAgrega, edita y elimina tareas · empty-addAgrega, edita y elimina tareas · editAgrega, edita y elimina tareas · replace-editAgrega, edita y elimina tareas · saveAgrega, edita y elimina tareas · ask-deleteAgrega, edita y elimina tareas · delete
 
@@ -1394,7 +1406,9 @@ Respecto de `11-injection`: 3 nuevos, 8 cambian, 2 se quitan.
 
 Punto de control
 
-Las pruebas comprueban la petición y el mapeo con `fakeHttpClient`, los títulos JSON y la recuperación tras un fallo.
+Las pruebas usan `fakeHttpClient` para verificar `GET /tasks` y la conversión de la respuesta en
+tareas. También verifican que los títulos se conserven al codificar y decodificar el JSON y que la app
+se recupere tras un error.
 
 `./gradlew -p site/tutorial/12-networking -Pkore.ios=false :app:test`
 
