@@ -242,25 +242,12 @@ Respecto de `12-openapi`: 9 nuevos, 6 cambian.generadolo escribe `go generate`: 
 
    jobs:
      check:
-       if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
        runs-on: ubuntu-latest
-       env:
-         GOPRIVATE: github.com/keltam-labs/netman
        steps:
          - uses: actions/checkout@v5
          - uses: actions/setup-go@v6
            with:
              go-version-file: go.mod
-         - name: Configurar acceso de lectura a netman
-           env:
-             NETMAN_READ_TOKEN: ${{ secrets.NETMAN_READ_TOKEN }}
-           run: |
-             if [ -z "$NETMAN_READ_TOKEN" ]; then
-               echo "::error::Configura el secreto NETMAN_READ_TOKEN con acceso de lectura al repositorio de netman."
-               exit 1
-             fi
-             umask 077
-             printf 'machine github.com login x-access-token password %s\n' "$NETMAN_READ_TOKEN" > ~/.netrc
          - name: gofmt -l .
            run: test -z "$(gofmt -l . | tee /dev/stderr)"
          # Falla si un archivo generado (netman_gen.go, openapi.json...) no es
@@ -274,9 +261,7 @@ Respecto de `12-openapi`: 9 nuevos, 6 cambian.generadolo escribe `go generate`: 
            run: go test ./...
    ```
 
-   Guarda en `NETMAN_READ_TOKEN` un token con permiso de solo lectura del contenido del repositorio privado de netman. El flujo configura `GOPRIVATE` y autentica a Git antes de descargar el módulo.
-
-   Corre en cada push a `main` y en los pull requests del mismo repositorio. GitHub no entrega ese secreto a los pull requests desde forks, así que el flujo omite el job en esos casos.
+   Corre en cada push a `main` y en los pull requests.
 
    El job comprueba el formato, los archivos generados y las pruebas.
 

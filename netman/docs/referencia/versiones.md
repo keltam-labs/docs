@@ -60,8 +60,6 @@ El generador y el runtime son el mismo módulo y van en la misma versión: el c�
 
 `main` compila sin los archivos generados, porque solo llama a `netman.Run()`: un build que no los tiene da un binario que sale con 1 al arrancar (`netman: no application is registered`). `-check` es lo que lo detecta antes. Con `main` en `cmd/app`, corre desde la raíz del módulo, y con dos aplicaciones en el mismo módulo, una vez por aplicación, nombrando sus paquetes (`netman -check ./cmd/api ./internal/...`); ver [El paquete de salida](https://docs.keltam.com/netman/docs/cli/#el-paquete-de-salida).
 
-En el CI de tu aplicación, configura `GOPRIVATE` y el acceso de lectura a netman antes del primer comando de Go que descargue dependencias. Usa los secretos del CI para las credenciales. Consulta [la instalación](https://docs.keltam.com/netman/docs/tutorial/01-instalacion/#antes-de-empezar).
-
 El CI de la app del tutorial corre `netman -check ./...` junto a `gofmt`, `go vet` y las pruebas:
 
 **.github/workflows/ci.yml**
@@ -83,25 +81,12 @@ permissions:
 
 jobs:
   check:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    env:
-      GOPRIVATE: github.com/keltam-labs/netman
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-      - name: Configurar acceso de lectura a netman
-        env:
-          NETMAN_READ_TOKEN: ${{ secrets.NETMAN_READ_TOKEN }}
-        run: |
-          if [ -z "$NETMAN_READ_TOKEN" ]; then
-            echo "::error::Configura el secreto NETMAN_READ_TOKEN con acceso de lectura al repositorio de netman."
-            exit 1
-          fi
-          umask 077
-          printf 'machine github.com login x-access-token password %s\n' "$NETMAN_READ_TOKEN" > ~/.netrc
       - name: gofmt -l .
         run: test -z "$(gofmt -l . | tee /dev/stderr)"
       # Falla si un archivo generado (netman_gen.go, openapi.json...) no es

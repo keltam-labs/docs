@@ -13,15 +13,7 @@ Al terminar este paso tienes una API en Go que responde en `localhost:8080`, y s
 
 ## Antes de empezar
 
-Con la suscripción recibes acceso de lectura al repositorio privado `github.com/keltam-labs/netman`. Configura Go antes de descargar el módulo:
-
-```sh
-go env -w GOPRIVATE=github.com/keltam-labs/netman
-```
-
-Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/keltam-labs/*'`. Si ya tienes otros patrones en `GOPRIVATE`, conserva esos valores y separa los patrones con comas. Configura la autenticación de Git para `github.com` con SSH (redirige las URL HTTPS de GitHub a SSH) o con un token con acceso de lectura en `~/.netrc`.
-
-Consulta [Licencia y soporte](https://docs.keltam.com/netman/docs/referencia/licencia/) para conocer las condiciones de la suscripción.
+Consulta [Licencia y soporte](https://docs.keltam.com/netman/docs/referencia/licencia/) para conocer las condiciones de uso.
 
 netman no se instala como un programa aparte: lo ejecutas con `go run`. La primera vez lo descargas con `@v0.1.0`; después, `netman init` lo declara como **herramienta del módulo** (la línea `tool` de `go.mod`), y cada `go run github.com/keltam-labs/netman/cmd/netman` usa la versión que fija tu `go.mod`. Así el generador y el runtime van siempre en la misma versión.
 

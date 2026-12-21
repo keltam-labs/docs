@@ -45,10 +45,9 @@ Inicializa con `netman init`, crea piezas con `netman new` y consulta rutas, pla
 
 ## Instala netman
 
-Con Go 1.26 o superior y acceso de lectura al módulo privado:
+Con Go 1.26 o superior:
 
 ```sh
-export GOPRIVATE="${GOPRIVATE:+$GOPRIVATE,}github.com/keltam-labs/netman"
 go install github.com/keltam-labs/netman/cmd/netman@v0.1.0
 ```
 

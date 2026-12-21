@@ -10,7 +10,7 @@ Continúa con la app de tareas del paso 13. Vas a publicar la lista de tareas pe
 
   - **workflows/**
 
-    - ci.ymlcambia
+    - ci.yml
 - **cmd/**
 
   - **mcp/**
@@ -99,7 +99,7 @@ Continúa con la app de tareas del paso 13. Vas a publicar la lista de tareas pe
 - go.sumgenerado
 - newman.yaml
 
-Respecto de `13-produccion`: 9 nuevos, 2 cambian.generadolo escribe `go generate`: no se edita a mano.
+Respecto de `13-produccion`: 9 nuevos, 1 cambia.generadolo escribe `go generate`: no se edita a mano.
 
 1. **Crea el comando MCP** desde la raíz del módulo.
 

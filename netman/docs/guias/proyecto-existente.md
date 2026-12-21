@@ -8,16 +8,6 @@ En esta guía agregas netman a un módulo de Go que ya tiene código, sin `netma
 
 `netman init` comprueba sus destinos y rechaza una entrada existente. Puedes integrar netman en tu módulo y conservar la organización que ya tiene. Para una aplicación nueva, consulta el árbol de [Estructura](https://docs.keltam.com/netman/docs/guias/estructura/).
 
-## Antes de instalar
-
-Con la suscripción recibes acceso de lectura al repositorio privado `github.com/keltam-labs/netman`. Configura Go antes de descargar el módulo:
-
-```sh
-go env -w GOPRIVATE=github.com/keltam-labs/netman
-```
-
-Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/keltam-labs/*'`. Si ya tienes otros patrones en `GOPRIVATE`, conserva esos valores y separa los patrones con comas. Configura la autenticación de Git para `github.com` con SSH (redirige las URL HTTPS de GitHub a SSH) o con un token con acceso de lectura en `~/.netrc`.
-
 ## Los pasos
 
 1. **Agrega netman y declara su generador como herramienta del módulo.**

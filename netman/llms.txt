@@ -1,6 +1,6 @@
 # netman
 
-> Framework comercial para APIs REST en Go. Genera HTTP, OpenAPI y pruebas a partir de directivas y ofrece diagnósticos deterministas y un MCP de desarrollo.
+> Framework para APIs REST en Go, gratuito para uso comercial y con el código fuente disponible. Genera HTTP, OpenAPI y pruebas a partir de directivas y ofrece diagnósticos deterministas y un MCP de desarrollo.
 
 ## Documentación
 
