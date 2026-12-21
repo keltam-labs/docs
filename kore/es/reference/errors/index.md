@@ -765,6 +765,24 @@ Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign
   **Cuándo sale** · El módulo tiene `kore-driver` y la pantalla expuesta usa un estado sin serializer.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0103)
+- Aviso · Navegación
+
+  \[Kore\] The UiEffect is missing @Serializable. The driver only publishes its type.
+
+  **Qué hacer** · Anotar el efecto y sus variantes con `@Serializable`.
+
+  **Cuándo sale** · El módulo incluye `kore-driver` y falta la anotación en la raíz o en una variante del efecto.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0216)
+- Aviso · Navegación
+
+  \[Kore\] UiEffect type `<type>` `<reason>`. The driver only publishes its type.
+
+  **Qué hacer** · Usar clases finales u objetos sin parámetros de tipo, públicos o internal del mismo módulo. Revisar también sus contenedores.
+
+  **Cuándo sale** · La raíz o una hoja es genérica, inaccesible o permite subclases fuera de una jerarquía sellada.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0217)
 
 ## Intents serializables
 

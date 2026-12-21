@@ -15860,6 +15860,24 @@ Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign
   **Cuándo sale** · El módulo tiene `kore-driver` y la pantalla expuesta usa un estado sin serializer.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0103)
+- Aviso · Navegación
+
+  \[Kore\] The UiEffect is missing @Serializable. The driver only publishes its type.
+
+  **Qué hacer** · Anotar el efecto y sus variantes con `@Serializable`.
+
+  **Cuándo sale** · El módulo incluye `kore-driver` y falta la anotación en la raíz o en una variante del efecto.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0216)
+- Aviso · Navegación
+
+  \[Kore\] UiEffect type `<type>` `<reason>`. The driver only publishes its type.
+
+  **Qué hacer** · Usar clases finales u objetos sin parámetros de tipo, públicos o internal del mismo módulo. Revisar también sus contenedores.
+
+  **Cuándo sale** · La raíz o una hoja es genérica, inaccesible o permite subclases fuera de una jerarquía sellada.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0217)
 
 ## Intents serializables
 
@@ -17210,7 +17228,8 @@ errores del puente. Otros fallos, como el rechazo de argumentos por la CLI, pued
   (lista de destinos navegables con `name`, `type` y `description` opcional). Una pantalla excluida solo publica `host` y
   `excluded: true`.
 - Un **despacho** tiene `stateAvailable`, `state` y, cuando está disponible, `stateShape`, con los mismos tipos
-  que en la pantalla. `effects` es una lista de objetos con `type` (cadena) y `navigation` es una lista de órdenes.
+  que en la pantalla. Cada elemento de `effects` incluye `type` (nombre simple) y, si el efecto es serializable,
+  se codifica correctamente y el destino está permitido, `content` con sus campos. `navigation` lista las órdenes.
   El objeto `error` es opcional. Cada orden tiene `status` con uno de estos valores: `applied`, `redirected`,
   `cancelled`, `rejected` o `timed_out`. Puede incluir `viewModel`, `action` y `kind` (cadenas), `route`
   (objeto o `null`) y `error` (objeto). Una orden `timed_out` solo incluye `status`.
@@ -17227,7 +17246,7 @@ Por ejemplo, este es el JSON de `kore_dispatch` tras un intent que actualiza el 
 {
   "stateAvailable": true,
   "state": { "count": 1 },
-  "effects": [{ "type": "CountUpdated" }],
+  "effects": [{ "type": "CountUpdated", "content": { "count": 1 } }],
   "navigation": []
 }
 ```
@@ -17439,7 +17458,15 @@ También puedes declarar un `serialName` único en la clave.
 `kore_screen` y `kore_history` omiten las entradas de hosts sin nombre.
 Para `kore_dispatch`, toma el valor obligatorio de
 `screen` y elige el `type` entre los intents que `kore_screen` devuelve para ese mismo host. El esquema de la
-herramienta se mantiene al cambiar de pantalla y el host activo valida el intent. El resultado JSON del despacho identifica cada efecto por su tipo.
+herramienta se mantiene al cambiar de pantalla y el host activo valida el intent.
+
+Cada elemento de `Handled.effects` es un `KoreDriverEffect` con el efecto original y su `content`.
+Anota la raíz de `UiEffect` y sus variantes con `@Serializable` para publicar sus campos, incluidos los valores
+por defecto. En `kore_dispatch`, cada efecto tiene un `type` y solo `Encoded` incluye `content`. Un `data object`
+se codifica como `{}`. Sin encoder (`NoEncoder`), si falla la codificación (`Failed`) o si el destino está
+excluido (`Excluded`), solo se publica el tipo. El fallo queda en `Failed.error` y no cambia el error del despacho.
+Un rechazo devuelve `effects: []`. El resultado de un timeout solo incluye las emisiones capturadas hasta ese momento.
+El contenido sigue la misma visibilidad que el estado y se codifica al armar el resultado: mantén los efectos inmutables.
 
 En `kore_navigate`, `inputSchema.properties.type` contiene el `enum` de destinos navegables.
 Su `description` lista los mismos destinos, uno por línea, en el formato `nombre serial: descripción`.
@@ -17469,7 +17496,7 @@ Una pantalla excluida oculta su ruta, argumentos, estado e intents. El driver re
 directamente a ella o despachar sus intents. Una acción permitida, un redirect de guard o Atrás pueden
 llegar a esa pantalla por decisión de la app. `kore_screen` muestra ese host como
 `{"host": …, "excluded": true}`. El despacho conserva el desenlace de cada orden y omite la ruta y
-el estado excluidos, pero conserva los efectos y el error de la acción. `navigate` y `back` indican `excluded` cuando el destino final está excluido.
+el estado excluidos, pero conserva los tipos de efecto y el error de la acción. `navigate` y `back` indican `excluded` cuando el destino final está excluido.
 El acceso al spec y al historial tiene permisos propios.
 
 ---
@@ -17493,7 +17520,10 @@ El agente ofrece al modelo las herramientas del driver y ejecuta las llamadas en
 La app aporta las instrucciones y los permisos. Para montar una interfaz con los componentes
 de Kore, consulta la [guía del chat](https://docs.keltam.com/kore/es/guides/kore-agent-ui/).
 
-El modelo recibe el JSON de las herramientas. Si tu app consulta el [driver](https://docs.keltam.com/kore/es/guides/driver/)
+El modelo recibe el JSON de las herramientas. En `kore_dispatch` ve el tipo de cada efecto y, cuando está
+disponible, su contenido serializado en `effects[].content`.
+
+Si tu app consulta el [driver](https://docs.keltam.com/kore/es/guides/driver/)
 directamente, usa `KoreDriverScreen.Visible.host` para despachar en Kotlin y la cadena `host` de
 `kore_screen` para llamar a las herramientas.
 

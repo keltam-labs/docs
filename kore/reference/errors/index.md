@@ -765,6 +765,24 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
   **When it appears** · The module includes `kore-driver` and the exposed screen uses a state without a serializer.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0103)
+- Warning · Navigation
+
+  \[Kore\] The UiEffect is missing @Serializable. The driver only publishes its type.
+
+  **Fix** · Annotate the effect and its variants with `@Serializable`.
+
+  **When it appears** · The module includes `kore-driver` and the effect root or a variant lacks the annotation.
+
+  [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0216)
+- Warning · Navigation
+
+  \[Kore\] UiEffect type `<type>` `<reason>`. The driver only publishes its type.
+
+  **Fix** · Use non-generic final classes or objects that are public or internal to this module. Check their enclosing declarations too.
+
+  **When it appears** · The root or a leaf is generic, inaccessible or allows unsealed subclassing.
+
+  [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0217)
 
 ## Serializable intents
 

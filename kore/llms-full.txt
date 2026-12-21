@@ -15850,6 +15850,24 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
   **When it appears** · The module includes `kore-driver` and the exposed screen uses a state without a serializer.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0103)
+- Warning · Navigation
+
+  \[Kore\] The UiEffect is missing @Serializable. The driver only publishes its type.
+
+  **Fix** · Annotate the effect and its variants with `@Serializable`.
+
+  **When it appears** · The module includes `kore-driver` and the effect root or a variant lacks the annotation.
+
+  [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0216)
+- Warning · Navigation
+
+  \[Kore\] UiEffect type `<type>` `<reason>`. The driver only publishes its type.
+
+  **Fix** · Use non-generic final classes or objects that are public or internal to this module. Check their enclosing declarations too.
+
+  **When it appears** · The root or a leaf is generic, inaccessible or allows unsealed subclassing.
+
+  [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0217)
 
 ## Serializable intents
 
@@ -17196,7 +17214,8 @@ bridge errors. Other failures, such as the CLI rejecting arguments, may arrive a
   (list of navigable destinations with `name`, `type` and optional `description`). An excluded screen publishes
   only `host` and `excluded: true`.
 - A **dispatch** has `stateAvailable`, `state` and, when available, `stateShape`, with the same types
-  as on the screen. `effects` is a list of objects with `type` (string) and `navigation` is a list of commands.
+  as on the screen. Each entry in `effects` includes `type` (simple name) and, when the effect is serializable,
+  encoding succeeds and the destination is allowed, `content` with its fields. `navigation` lists the commands.
   The `error` object is optional. Each command has a `status` of `applied`, `redirected`, `cancelled`,
   `rejected` or `timed_out`. It may include `viewModel`, `action` and `kind` (strings), `route`
   (object or `null`) and `error` (object). A `timed_out` command includes only `status`.
@@ -17213,7 +17232,7 @@ For example, this is the JSON from `kore_dispatch` after an intent updates state
 {
   "stateAvailable": true,
   "state": { "count": 1 },
-  "effects": [{ "type": "CountUpdated" }],
+  "effects": [{ "type": "CountUpdated", "content": { "count": 1 } }],
   "navigation": []
 }
 ```
@@ -17424,7 +17443,15 @@ You can also declare a unique `serialName` on the key.
 Both `kore_screen` and `kore_history` omit entries for unnamed hosts.
 For `kore_dispatch`, take the required `screen` value and choose the `type` from the intents
 that `kore_screen` returns for that host. The tool schema stays the same when the screen changes
-and the active host validates the intent. The dispatch JSON result identifies each effect by type.
+and the active host validates the intent.
+
+Each entry in `Handled.effects` is a `KoreDriverEffect` with the original effect and its `content`.
+Annotate the effect root and its variants with `@Serializable` to publish their fields, including defaults.
+In `kore_dispatch`, every effect has a `type` and only `Encoded` includes `content`. A `data object` encodes
+as `{}`. Without an encoder (`NoEncoder`), on encoding failure (`Failed`) or for an excluded destination
+(`Excluded`), the tool publishes only the type. The failure stays in `Failed.error` and leaves the dispatch
+error unchanged. Rejection returns `effects: []`. A timeout includes only emissions captured by the deadline.
+Content follows the same visibility as the state and is encoded when the result is built, so keep effects immutable.
 
 In `kore_navigate`, `inputSchema.properties.type` contains the `enum` of navigable destinations.
 Its `description` lists the same destinations, one per line, in the format `serial name: description`.
@@ -17453,7 +17480,7 @@ An excluded screen hides its route, arguments, state and intents. The driver rej
 to it and requests to dispatch its intents. An allowed action, a guard redirect or Back can reach that
 screen if the app chooses. `kore_screen` shows that host as `{"host": …, "excluded": true}`.
 Dispatch preserves the outcome of each command and omits the excluded route and state, but keeps
-the effects and the action error. `navigate` and `back` report `excluded` when the final destination
+the effect types and the action error. `navigate` and `back` report `excluded` when the final destination
 is excluded. Access to the spec and history has separate permissions.
 
 ---
@@ -17477,7 +17504,10 @@ The agent offers the driver tools to the model and executes calls in order.
 The app supplies instructions and permissions. To build a UI with Kore components,
 see the [chat guide](https://docs.keltam.com/kore/guides/kore-agent-ui/).
 
-The model receives tool JSON. If your app queries the [driver](https://docs.keltam.com/kore/guides/driver/) directly,
+The model receives tool JSON. In `kore_dispatch` it sees each effect type and, when available,
+the serialized fields in `effects[].content`.
+
+If your app queries the [driver](https://docs.keltam.com/kore/guides/driver/) directly,
 use `KoreDriverScreen.Visible.host` for Kotlin dispatch and the `host` string from `kore_screen` for tool calls.
 
 ```kotlin

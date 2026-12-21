@@ -179,7 +179,14 @@ You can also declare a unique <code dir="auto">serialName</code> on the key.
 Both <code dir="auto">kore_screen</code> and <code dir="auto">kore_history</code> omit entries for unnamed hosts.
 For <code dir="auto">kore_dispatch</code>, take the required <code dir="auto">screen</code> value and choose the <code dir="auto">type</code> from the intents
 that <code dir="auto">kore_screen</code> returns for that host. The tool schema stays the same when the screen changes
-and the active host validates the intent. The dispatch JSON result identifies each effect by type.</p>
+and the active host validates the intent.</p>
+<p>Each entry in <code dir="auto">Handled.effects</code> is a <code dir="auto">KoreDriverEffect</code> with the original effect and its <code dir="auto">content</code>.
+Annotate the effect root and its variants with <code dir="auto">@Serializable</code> to publish their fields, including defaults.
+In <code dir="auto">kore_dispatch</code>, every effect has a <code dir="auto">type</code> and only <code dir="auto">Encoded</code> includes <code dir="auto">content</code>. A <code dir="auto">data object</code> encodes
+as <code dir="auto">{}</code>. Without an encoder (<code dir="auto">NoEncoder</code>), on encoding failure (<code dir="auto">Failed</code>) or for an excluded destination
+(<code dir="auto">Excluded</code>), the tool publishes only the type. The failure stays in <code dir="auto">Failed.error</code> and leaves the dispatch
+error unchanged. Rejection returns <code dir="auto">effects: []</code>. A timeout includes only emissions captured by the deadline.
+Content follows the same visibility as the state and is encoded when the result is built, so keep effects immutable.</p>
 <p>In <code dir="auto">kore_navigate</code>, <code dir="auto">inputSchema.properties.type</code> contains the <code dir="auto">enum</code> of navigable destinations.
 Its <code dir="auto">description</code> lists the same destinations, one per line, in the format <code dir="auto">serial name: description</code>.
 If the description is missing, the line contains only the serial name.</p>
@@ -195,6 +202,6 @@ An excluded screen hides its route, arguments, state and intents. The driver rej
 to it and requests to dispatch its intents. An allowed action, a guard redirect or Back can reach that
 screen if the app chooses. <code dir="auto">kore_screen</code> shows that host as <code dir="auto">{"host": …, "excluded": true}</code>.
 Dispatch preserves the outcome of each command and omits the excluded route and state, but keeps
-the effects and the action error. <code dir="auto">navigate</code> and <code dir="auto">back</code> report <code dir="auto">excluded</code> when the final destination
+the effect types and the action error. <code dir="auto">navigate</code> and <code dir="auto">back</code> report <code dir="auto">excluded</code> when the final destination
 is excluded. Access to the spec and history has separate permissions.</p>
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/kore/guides/mcp/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Development MCP</span></span></a><a href="/kore/guides/agent/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Embedded agent</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

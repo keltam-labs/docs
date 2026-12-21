@@ -70,7 +70,9 @@
 El agente ofrece al modelo las herramientas del driver y ejecuta las llamadas en orden.
 La app aporta las instrucciones y los permisos. Para montar una interfaz con los componentes
 de Kore, consulta la <a href="/kore/es/guides/kore-agent-ui/">guía del chat</a>.</p>
-<p>El modelo recibe el JSON de las herramientas. Si tu app consulta el <a href="/kore/es/guides/driver/">driver</a>
+<p>El modelo recibe el JSON de las herramientas. En <code dir="auto">kore_dispatch</code> ve el tipo de cada efecto y, cuando está
+disponible, su contenido serializado en <code dir="auto">effects[].content</code>.</p>
+<p>Si tu app consulta el <a href="/kore/es/guides/driver/">driver</a>
 directamente, usa <code dir="auto">KoreDriverScreen.Visible.host</code> para despachar en Kotlin y la cadena <code dir="auto">host</code> de
 <code dir="auto">kore_screen</code> para llamar a las herramientas.</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="kotlin"><code><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">com.keltam.kore.agent.ClaudeClient</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">com.keltam.kore.agent.KoreAgent</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF7B72;--1:#CA212D">import</span><span style="--0:#E6EDF3;--1:#1F2328"> </span><span style="--0:#FFA657;--1:#953800">com.keltam.kore.driver.KoreDriver</span></div></div><div class="ec-line"><div class="code">

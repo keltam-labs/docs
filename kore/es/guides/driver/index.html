@@ -180,7 +180,14 @@ También puedes declarar un <code dir="auto">serialName</code> único en la clav
 <code dir="auto">kore_screen</code> y <code dir="auto">kore_history</code> omiten las entradas de hosts sin nombre.
 Para <code dir="auto">kore_dispatch</code>, toma el valor obligatorio de
 <code dir="auto">screen</code> y elige el <code dir="auto">type</code> entre los intents que <code dir="auto">kore_screen</code> devuelve para ese mismo host. El esquema de la
-herramienta se mantiene al cambiar de pantalla y el host activo valida el intent. El resultado JSON del despacho identifica cada efecto por su tipo.</p>
+herramienta se mantiene al cambiar de pantalla y el host activo valida el intent.</p>
+<p>Cada elemento de <code dir="auto">Handled.effects</code> es un <code dir="auto">KoreDriverEffect</code> con el efecto original y su <code dir="auto">content</code>.
+Anota la raíz de <code dir="auto">UiEffect</code> y sus variantes con <code dir="auto">@Serializable</code> para publicar sus campos, incluidos los valores
+por defecto. En <code dir="auto">kore_dispatch</code>, cada efecto tiene un <code dir="auto">type</code> y solo <code dir="auto">Encoded</code> incluye <code dir="auto">content</code>. Un <code dir="auto">data object</code>
+se codifica como <code dir="auto">{}</code>. Sin encoder (<code dir="auto">NoEncoder</code>), si falla la codificación (<code dir="auto">Failed</code>) o si el destino está
+excluido (<code dir="auto">Excluded</code>), solo se publica el tipo. El fallo queda en <code dir="auto">Failed.error</code> y no cambia el error del despacho.
+Un rechazo devuelve <code dir="auto">effects: []</code>. El resultado de un timeout solo incluye las emisiones capturadas hasta ese momento.
+El contenido sigue la misma visibilidad que el estado y se codifica al armar el resultado: mantén los efectos inmutables.</p>
 <p>En <code dir="auto">kore_navigate</code>, <code dir="auto">inputSchema.properties.type</code> contiene el <code dir="auto">enum</code> de destinos navegables.
 Su <code dir="auto">description</code> lista los mismos destinos, uno por línea, en el formato <code dir="auto">nombre serial: descripción</code>.
 Si falta la descripción, la línea contiene solo el nombre serial.</p>
@@ -197,6 +204,6 @@ Una pantalla excluida oculta su ruta, argumentos, estado e intents. El driver re
 directamente a ella o despachar sus intents. Una acción permitida, un redirect de guard o Atrás pueden
 llegar a esa pantalla por decisión de la app. <code dir="auto">kore_screen</code> muestra ese host como
 <code dir="auto">{"host": …, "excluded": true}</code>. El despacho conserva el desenlace de cada orden y omite la ruta y
-el estado excluidos, pero conserva los efectos y el error de la acción. <code dir="auto">navigate</code> y <code dir="auto">back</code> indican <code dir="auto">excluded</code> cuando el destino final está excluido.
+el estado excluidos, pero conserva los tipos de efecto y el error de la acción. <code dir="auto">navigate</code> y <code dir="auto">back</code> indican <code dir="auto">excluded</code> cuando el destino final está excluido.
 El acceso al spec y al historial tiene permisos propios.</p>
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/kore/es/guides/mcp/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Página anterior<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>MCP de desarrollo</span></span></a><a href="/kore/es/guides/agent/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Siguiente página<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Agente embebido</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
