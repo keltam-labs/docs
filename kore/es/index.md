@@ -1,4 +1,4 @@
-Kore 0.2.0 · Kotlin y Compose Multiplatform
+Kore 0.3.0 · Kotlin y Compose Multiplatform
 
 # Arquitectura MVI verificada al compilar, para desarrollar con agentes
 
@@ -74,5 +74,5 @@ La guía de inicio rápido te muestra cómo configurar el acceso al repositorio 
 [Ir al inicio rápido](https://docs.keltam.com/kore/es/quickstart/)
 
 ```sh
-go install github.com/keltam-labs/kore/cli/cmd/kore@v0.2.0
+go install github.com/keltam-labs/kore/cli/cmd/kore@v0.3.0
 ```

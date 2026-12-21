@@ -1,12 +1,12 @@
 # Kore
 
-> MVI framework for Kotlin and Compose Multiplatform. Kore 0.2.0 generates code with KSP and checks the architecture at compile time.
+> MVI framework for Kotlin and Compose Multiplatform. Kore 0.3.0 generates code with KSP and checks the architecture at compile time.
 
 ---
 
 URL: https://docs.keltam.com/kore/
 
-Kore 0.2.0 · Kotlin and Compose Multiplatform
+Kore 0.3.0 · Kotlin and Compose Multiplatform
 
 # Compile-time MVI checks for development with agents
 
@@ -82,7 +82,7 @@ Follow the quickstart to set up private repository access, save your credentials
 [Go to the quickstart](https://docs.keltam.com/kore/quickstart/)
 
 ```sh
-go install github.com/keltam-labs/kore/cli/cmd/kore@v0.2.0
+go install github.com/keltam-labs/kore/cli/cmd/kore@v0.3.0
 ```
 
 ---
@@ -13750,7 +13750,7 @@ until the outermost `MainHost` can handle it.
 ```json
 {
   "basePackage": "com.example.notes",
-  "koreVersion": "0.2.0",
+  "koreVersion": "0.3.0",
   "deepLinks": {
     "scheme": "notes",
     "domains": ["notes.example"]
@@ -15324,14 +15324,14 @@ Without the Kore plugin, apply KSP and add the processor to the module configura
 ```kotlin
 dependencies {
     // JVM
-    add("ksp", "com.keltam.kore:kore-compiler:0.2.0")
+    add("ksp", "com.keltam.kore:kore-compiler:0.3.0")
 }
 ```
 
 ```kotlin
 dependencies {
     // Multiplatform
-    add("kspCommonMainMetadata", "com.keltam.kore:kore-compiler:0.2.0")
+    add("kspCommonMainMetadata", "com.keltam.kore:kore-compiler:0.3.0")
 }
 ```
 
@@ -17643,7 +17643,7 @@ Add `kore-driver` to the app module and each feature where KSP should generate s
 Configure [GitHub Packages access](https://docs.keltam.com/kore/reference/versions/#resolve-from-github-packages).
 
 ```kotlin
-implementation("com.keltam.kore:kore-driver:0.2.0")
+implementation("com.keltam.kore:kore-driver:0.3.0")
 ```
 
 Once you add the dependency, `startKore()` loads the generated registry. Get `KoreDriver` from Koin.
@@ -17834,7 +17834,7 @@ Add the optional module to `commonMain` using the same Kore version as the app.
 Configure [GitHub Packages access](https://docs.keltam.com/kore/reference/versions/#resolve-from-github-packages).
 
 ```kotlin
-implementation("com.keltam.kore:kore-agent:0.2.0")
+implementation("com.keltam.kore:kore-agent:0.3.0")
 ```
 
 Pass the `KoreDriver` from your app’s navigation scope to `KoreAgent`. The agent sends the model
@@ -17914,7 +17914,7 @@ Use the same version as the rest of Kore.
 Configure [GitHub Packages access](https://docs.keltam.com/kore/reference/versions/#resolve-from-github-packages).
 
 ```kotlin
-implementation("com.keltam.kore:kore-agent-ui:0.2.0")
+implementation("com.keltam.kore:kore-agent-ui:0.3.0")
 ```
 
 Provide an `LlmClient` and the `KoreDriver` from your app’s navigation scope. Register the client
@@ -18049,7 +18049,7 @@ Use the same version as the rest of Kore.
 Configure [GitHub Packages access](https://docs.keltam.com/kore/reference/versions/#resolve-from-github-packages).
 
 ```kotlin
-implementation("com.keltam.kore:kore-speech:0.2.0")
+implementation("com.keltam.kore:kore-speech:0.3.0")
 ```
 
 Use `KoreSpeech.recognizer()` on Web JS and Wasm. On Android, iOS and Desktop, inject a
@@ -18057,7 +18057,7 @@ platform `SpeechRecognizer`. To use Whisper, add the following dependency only t
 source sets for those platforms.
 
 ```kotlin
-implementation("com.keltam.kore:kore-speech-whisper:0.2.0")
+implementation("com.keltam.kore:kore-speech-whisper:0.3.0")
 ```
 
 | Platform | Engine, installation and permissions |
@@ -18234,7 +18234,7 @@ URL: https://docs.keltam.com/kore/reference/versions/
 
 # Artifacts and versions
 
-Install Kore 0.2.0 from GitHub Packages and check the requirements for each artifact.
+Install Kore 0.3.0 from GitHub Packages and check the requirements for each artifact.
 
 ## Artifacts
 
@@ -18283,7 +18283,7 @@ To download the plugin and Maven artifacts, use a *personal access token (classi
 `read:packages` from an account that can read the repository. GitHub Packages for Maven
 requires a classic token and rejects *fine-grained* tokens.
 
-Install Kore **0.2.0**. Use the same version for the plugin, runtime, processor and integrations.
+Install Kore **0.3.0**. Use the same version for the plugin, runtime, processor and integrations.
 Store local credentials in `~/.gradle/gradle.properties`.
 
 ```properties
@@ -18311,7 +18311,7 @@ pluginManagement {
         gradlePluginPortal()
     }
     plugins {
-        id("com.keltam.kore") version "0.2.0"
+        id("com.keltam.kore") version "0.3.0"
         id("com.google.devtools.ksp") version "2.3.15"
     }
 }

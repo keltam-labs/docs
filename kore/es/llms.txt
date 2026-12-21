@@ -1,6 +1,6 @@
 # Kore
 
-> Framework MVI para Kotlin y Compose Multiplatform. Kore 0.2.0 genera código con KSP y valida la arquitectura al compilar.
+> Framework MVI para Kotlin y Compose Multiplatform. Kore 0.3.0 genera código con KSP y valida la arquitectura al compilar.
 
 Cada página de documentación ofrece un `index.md` junto al HTML, anunciado en su cabecera.
 
@@ -81,6 +81,6 @@ Cada página de documentación ofrece un `index.md` junto al HTML, anunciado en 
 
 ## Referencia
 
-- [Artefactos y versiones](https://docs.keltam.com/kore/es/reference/versions/): Instala Kore 0.2.0 desde GitHub Packages y consulta los requisitos de sus artefactos.
+- [Artefactos y versiones](https://docs.keltam.com/kore/es/reference/versions/): Instala Kore 0.3.0 desde GitHub Packages y consulta los requisitos de sus artefactos.
 - [Licencia comercial de Kore](https://docs.keltam.com/kore/es/license/): Condiciones de suscripción, distribución y soporte de Kore.
 - [Ejemplo mínimo](https://docs.keltam.com/kore/es/sample/): Cómo incrementar un contador con un intent y una acción en un ViewModel.
