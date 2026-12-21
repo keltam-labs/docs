@@ -17232,7 +17232,8 @@ This is the JSON from `kore_navigate` when opening the `note` destination.
 In Kotlin, `KoreDriverErrorCode.wire` holds the code the client receives. The bridge collects
 `driver.history()` and receives only changes to the visible navigation list.
 
-In the app, `KoreDriver.call()` can return just an `error` field with two strings, `code` and
+In the app, `KoreDriver.call(name, arguments)` accepts arguments as a `JsonElement` containing an object.
+It can return just an `error` field with two strings, `code` and
 `message`. For example, if the app can’t find a route when running `kore_navigate`, it returns the following.
 
 ```json
@@ -17338,8 +17339,8 @@ the first window still waiting takes it. Get `KoreDriver` from Koin.
 
 ## Inspect and dispatch
 
-`screens()` returns a `List<KoreDriverScreen>`. Every entry carries a Kotlin `host` key and
-the `hostName` used by tools. An `Excluded` entry exposes only those two fields. A `Visible` entry
+`screens()` returns a `List<KoreDriverScreen>` for all active hosts, including unnamed ones.
+An `Excluded` entry exposes only its `host` key (`KoreHostKey`). A `Visible` entry also
 includes the `screen` instance ID, a `KoreObservedRoute` with its `type` and `arguments`, a description,
 state and available intents. Each `KoreDriverIntent` lists its type, description, `inputSchema` and
 permitted destinations in `navigatesTo`. Screen and destination descriptions come from the route’s
@@ -17403,8 +17404,10 @@ emission. It emits only changes to the visible list. Use `driver.history().first
 
 ## Tools and limits
 
-`tools()` publishes the available names, descriptions and schemas. `call` accepts a JSON object or its
-text representation and returns JSON. Failures include `error.code` and `error.message`.
+`tools()` publishes the available names, descriptions and schemas. `call(name, arguments)` takes a
+`JsonElement` containing an object and returns a `JsonElement`. Omit `arguments` for an empty object.
+Parse text with `Json.parseToJsonElement(string = text)` before calling the tool.
+Failures include `error.code` and `error.message`.
 
 | Tool | Arguments |
 | --- | --- |
@@ -17415,9 +17418,10 @@ text representation and returns JSON. Failures include `error.code` and `error.m
 | `kore_history` | `{}` |
 | `kore_spec` | `{}` |
 
-In tool calls, `json` is the arguments object and `host` is the `hostName` from
-`screens()`. The key uses its fully qualified name or the name KSP generates for its graph.
-You can also declare a unique `serialName` on the key. `screens()` skips unnamed hosts.
+In tool calls, `json` is the arguments object. Copy the `host` string from `kore_screen`.
+The key uses its fully qualified name or the name KSP generates for its graph.
+You can also declare a unique `serialName` on the key.
+Both `kore_screen` and `kore_history` omit entries for unnamed hosts.
 For `kore_dispatch`, take the required `screen` value and choose the `type` from the intents
 that `kore_screen` returns for that host. The tool schema stays the same when the screen changes
 and the active host validates the intent. The dispatch JSON result identifies each effect by type.
@@ -17474,7 +17478,7 @@ The app supplies instructions and permissions. To build a UI with Kore component
 see the [chat guide](https://docs.keltam.com/kore/guides/kore-agent-ui/).
 
 The model receives tool JSON. If your app queries the [driver](https://docs.keltam.com/kore/guides/driver/) directly,
-use `KoreDriverScreen.Visible.host` for Kotlin dispatch and `hostName` for the tool’s `host` argument.
+use `KoreDriverScreen.Visible.host` for Kotlin dispatch and the `host` string from `kore_screen` for tool calls.
 
 ```kotlin
 import com.keltam.kore.agent.ClaudeClient

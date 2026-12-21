@@ -72,8 +72,8 @@ hosts in <code dir="auto">KoreNavigationScope { … }</code>. If another window 
 is in use, it keeps its own router. When the window using the shared connection closes,
 the first window still waiting takes it. Get <code dir="auto">KoreDriver</code> from Koin.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="inspect-and-dispatch">Inspect and dispatch</h2><a class="sl-anchor-link" href="#inspect-and-dispatch"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Inspect and dispatch”</span></a></div>
-<p><code dir="auto">screens()</code> returns a <code dir="auto">List&lt;KoreDriverScreen&gt;</code>. Every entry carries a Kotlin <code dir="auto">host</code> key and
-the <code dir="auto">hostName</code> used by tools. An <code dir="auto">Excluded</code> entry exposes only those two fields. A <code dir="auto">Visible</code> entry
+<p><code dir="auto">screens()</code> returns a <code dir="auto">List&lt;KoreDriverScreen&gt;</code> for all active hosts, including unnamed ones.
+An <code dir="auto">Excluded</code> entry exposes only its <code dir="auto">host</code> key (<code dir="auto">KoreHostKey</code>). A <code dir="auto">Visible</code> entry also
 includes the <code dir="auto">screen</code> instance ID, a <code dir="auto">KoreObservedRoute</code> with its <code dir="auto">type</code> and <code dir="auto">arguments</code>, a description,
 state and available intents. Each <code dir="auto">KoreDriverIntent</code> lists its type, description, <code dir="auto">inputSchema</code> and
 permitted destinations in <code dir="auto">navigatesTo</code>. Screen and destination descriptions come from the route’s
@@ -135,8 +135,10 @@ when the destination is visible. <code dir="auto">spec()</code> returns the app�
 <code dir="auto">Flow&lt;List&lt;KoreNavigationEvent&gt;&gt;</code>. It checks the policy when collection starts and on every router
 emission. It emits only changes to the visible list. Use <code dir="auto">driver.history().first()</code> for a snapshot.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="tools-and-limits">Tools and limits</h2><a class="sl-anchor-link" href="#tools-and-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tools and limits”</span></a></div>
-<p><code dir="auto">tools()</code> publishes the available names, descriptions and schemas. <code dir="auto">call</code> accepts a JSON object or its
-text representation and returns JSON. Failures include <code dir="auto">error.code</code> and <code dir="auto">error.message</code>.</p>
+<p><code dir="auto">tools()</code> publishes the available names, descriptions and schemas. <code dir="auto">call(name, arguments)</code> takes a
+<code dir="auto">JsonElement</code> containing an object and returns a <code dir="auto">JsonElement</code>. Omit <code dir="auto">arguments</code> for an empty object.
+Parse text with <code dir="auto">Json.parseToJsonElement(string = text)</code> before calling the tool.
+Failures include <code dir="auto">error.code</code> and <code dir="auto">error.message</code>.</p>
 <div class="kore-table-scroll" tabindex="0" role="region" aria-label="Table 2 · Tools and limits"><table>
 <thead>
 <tr>
@@ -171,9 +173,10 @@ text representation and returns JSON. Failures include <code dir="auto">error.co
 </tr>
 </tbody>
 </table></div>
-<p>In tool calls, <code dir="auto">json</code> is the arguments object and <code dir="auto">host</code> is the <code dir="auto">hostName</code> from
-<code dir="auto">screens()</code>. The key uses its fully qualified name or the name KSP generates for its graph.
-You can also declare a unique <code dir="auto">serialName</code> on the key. <code dir="auto">screens()</code> skips unnamed hosts.
+<p>In tool calls, <code dir="auto">json</code> is the arguments object. Copy the <code dir="auto">host</code> string from <code dir="auto">kore_screen</code>.
+The key uses its fully qualified name or the name KSP generates for its graph.
+You can also declare a unique <code dir="auto">serialName</code> on the key.
+Both <code dir="auto">kore_screen</code> and <code dir="auto">kore_history</code> omit entries for unnamed hosts.
 For <code dir="auto">kore_dispatch</code>, take the required <code dir="auto">screen</code> value and choose the <code dir="auto">type</code> from the intents
 that <code dir="auto">kore_screen</code> returns for that host. The tool schema stays the same when the screen changes
 and the active host validates the intent. The dispatch JSON result identifies each effect by type.</p>

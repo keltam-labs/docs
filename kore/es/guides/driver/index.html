@@ -72,8 +72,8 @@ hosts hermanos en <code dir="auto">KoreNavigationScope { … }</code>. Si otra v
 está ocupado, conserva un router propio. Al cerrar la ventana que usa el acceso compartido,
 la primera que siga esperando lo toma. Obtén <code dir="auto">KoreDriver</code> de Koin.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="consultar-y-despachar">Consultar y despachar</h2><a class="sl-anchor-link" href="#consultar-y-despachar"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Consultar y despachar»</span></a></div>
-<p><code dir="auto">screens()</code> devuelve una <code dir="auto">List&lt;KoreDriverScreen&gt;</code>. Cada entrada contiene la clave Kotlin <code dir="auto">host</code>
-y el nombre <code dir="auto">hostName</code> que usan las herramientas. Una entrada <code dir="auto">Excluded</code> solo expone esos dos datos.
+<p><code dir="auto">screens()</code> devuelve una <code dir="auto">List&lt;KoreDriverScreen&gt;</code> para todos los hosts activos, incluidos los que
+no tienen nombre. Una entrada <code dir="auto">Excluded</code> solo expone su clave <code dir="auto">host</code> (<code dir="auto">KoreHostKey</code>).
 Una entrada <code dir="auto">Visible</code> incluye el ID de instancia <code dir="auto">screen</code>, la ruta <code dir="auto">KoreObservedRoute</code> con su
 <code dir="auto">type</code> y sus <code dir="auto">arguments</code>, la descripción, el estado y los intents disponibles. Cada
 <code dir="auto">KoreDriverIntent</code> indica su tipo, descripción, <code dir="auto">inputSchema</code> y destinos permitidos en <code dir="auto">navigatesTo</code>.
@@ -136,8 +136,10 @@ es visible. <code dir="auto">spec()</code> devuelve el contrato estático de la 
 <code dir="auto">Flow&lt;List&lt;KoreNavigationEvent&gt;&gt;</code>. Comprueba la política al iniciar la recolección y en cada emisión
 del router. Solo emite cuando cambia la lista visible. Usa <code dir="auto">driver.history().first()</code> para una consulta puntual.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="herramientas-y-límites">Herramientas y límites</h2><a class="sl-anchor-link" href="#herramientas-y-límites"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Sección titulada «Herramientas y límites»</span></a></div>
-<p><code dir="auto">tools()</code> publica los nombres, descripciones y esquemas disponibles. <code dir="auto">call</code> acepta un objeto JSON o su representación
-en texto y devuelve JSON. Los fallos llevan <code dir="auto">error.code</code> y <code dir="auto">error.message</code>.</p>
+<p><code dir="auto">tools()</code> publica los nombres, descripciones y esquemas disponibles. <code dir="auto">call(name, arguments)</code> recibe un
+<code dir="auto">JsonElement</code> que contiene un objeto y devuelve un <code dir="auto">JsonElement</code>. Omite <code dir="auto">arguments</code> para enviar un objeto vacío.
+Si tienes texto, usa <code dir="auto">Json.parseToJsonElement(string = text)</code> antes de llamar a la herramienta.
+Los fallos llevan <code dir="auto">error.code</code> y <code dir="auto">error.message</code>.</p>
 <div class="kore-table-scroll" tabindex="0" role="region" aria-label="Table 2 · Herramientas y límites"><table>
 <thead>
 <tr>
@@ -172,9 +174,11 @@ en texto y devuelve JSON. Los fallos llevan <code dir="auto">error.code</code> y
 </tr>
 </tbody>
 </table></div>
-<p>En las herramientas, <code dir="auto">json</code> es el objeto de argumentos y <code dir="auto">host</code> es el <code dir="auto">hostName</code> que
-devuelve <code dir="auto">screens()</code>. La clave usa su nombre calificado o el que genera KSP para su grafo.
-También puedes declarar un <code dir="auto">serialName</code> único en la clave. <code dir="auto">screens()</code> omite los hosts sin nombre. Para <code dir="auto">kore_dispatch</code>, toma el valor obligatorio de
+<p>En las herramientas, <code dir="auto">json</code> es el objeto de argumentos. Copia la cadena <code dir="auto">host</code> de <code dir="auto">kore_screen</code>.
+La clave usa su nombre calificado o el que genera KSP para su grafo.
+También puedes declarar un <code dir="auto">serialName</code> único en la clave.
+<code dir="auto">kore_screen</code> y <code dir="auto">kore_history</code> omiten las entradas de hosts sin nombre.
+Para <code dir="auto">kore_dispatch</code>, toma el valor obligatorio de
 <code dir="auto">screen</code> y elige el <code dir="auto">type</code> entre los intents que <code dir="auto">kore_screen</code> devuelve para ese mismo host. El esquema de la
 herramienta se mantiene al cambiar de pantalla y el host activo valida el intent. El resultado JSON del despacho identifica cada efecto por su tipo.</p>
 <p>En <code dir="auto">kore_navigate</code>, <code dir="auto">inputSchema.properties.type</code> contiene el <code dir="auto">enum</code> de destinos navegables.
