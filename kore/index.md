@@ -69,7 +69,7 @@ Get started
 
 ## Create a project and build your first feature
 
-Follow the quickstart to set up private repository access, save your credentials and connect your agent over MCP.
+Follow the quickstart to install the CLI, save your GitHub Packages credentials and connect your agent over MCP.
 
 [Go to the quickstart](https://docs.keltam.com/kore/quickstart/)
 

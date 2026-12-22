@@ -82,5 +82,5 @@ Each documentation page links to an `index.md` file alongside its HTML in the pa
 ## Reference
 
 - [Artifacts and versions](https://docs.keltam.com/kore/reference/versions/): Install Kore 0.3.0 from GitHub Packages and check the requirements for each artifact.
-- [Kore commercial license](https://docs.keltam.com/kore/license/): Subscription, distribution and support terms for Kore.
+- [Kore license](https://docs.keltam.com/kore/license/): Terms for using Kore free of charge, with source code available under a proprietary license.
 - [Minimal example](https://docs.keltam.com/kore/sample/): Increment a counter with one intent and one action in a view model.

@@ -69,7 +69,7 @@ Empezar
 
 ## Crea un proyecto y compila tu primera feature
 
-La guía de inicio rápido te muestra cómo configurar el acceso al repositorio privado, guardar tus credenciales y conectar al agente por MCP.
+La guía de inicio rápido te muestra cómo instalar la CLI, guardar tus credenciales de GitHub Packages y conectar al agente por MCP.
 
 [Ir al inicio rápido](https://docs.keltam.com/kore/es/quickstart/)
 

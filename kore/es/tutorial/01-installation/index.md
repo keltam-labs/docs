@@ -3,9 +3,8 @@
 Usa JDK 17 y el wrapper de Gradle del repositorio para ejecutar este proyecto de Compose Desktop.
 Kore usa KSP para generar el código que conecta cada intent con su acción.
 
-Si quieres crear tu propia app con las capas y la navegación configuradas, usa [`kore init`](https://docs.keltam.com/kore/es/reference/cli/). La [guía de instalación de la
-CLI](https://docs.keltam.com/kore/es/reference/cli/#instalar) explica cómo configurar `GOPRIVATE`, autenticar Git con
-GitHub y descargar los binarios privados.
+Si quieres crear tu propia app con las capas y la navegación configuradas, usa [`kore init`](https://docs.keltam.com/kore/es/reference/cli/). La [guía de instalación de la CLI](https://docs.keltam.com/kore/es/reference/cli/#instalar)
+explica cómo instalarla con Go o descargar los binarios de GitHub Releases sin autenticarte.
 
 ## Configura el proyecto
 
@@ -47,7 +46,7 @@ compatibilidad](https://docs.keltam.com/kore/es/reference/versions/#compatibilid
 `settings.gradle.kts` para compilar Kore desde el código fuente. Por eso puedes seguir el tutorial
 sin configurar las credenciales de GitHub Packages.
 
-Para abrir la ventana, ejecuta este comando desde la raíz de tu copia local del repositorio privado
+Para abrir la ventana, ejecuta este comando desde la raíz de tu copia local del repositorio
 de Kore. Cuando termines, cierra la ventana y ejecuta la prueba del punto de control desde el mismo
 directorio.
 
@@ -57,11 +56,9 @@ directorio.
 
 ## Credenciales de GitHub Packages
 
-Tu suscripción comercial incluye acceso de lectura al repositorio privado `keltam-labs/kore`. Para
-descargar el complemento y los artefactos de Maven en tu propio proyecto, crea un *personal access token
-(classic)* con el permiso `read:packages`. Usa una cuenta de GitHub con acceso de lectura al
-repositorio. El registro de Maven de GitHub Packages exige un token clásico y rechaza los tokens
-*fine-grained*.
+Para descargar el complemento y los artefactos de Maven, usa un token clásico de tu cuenta de GitHub
+con el permiso `read:packages`. GitHub Packages lo exige también para paquetes públicos y rechaza
+los tokens de grano fino.
 
 En tu equipo, guarda `keltam.gpr.user` y `keltam.gpr.token` en `~/.gradle/gradle.properties`. Cuando
 `GITHUB_ACTIONS` vale `true`, el proyecto que genera `kore init` lee las variables de entorno
