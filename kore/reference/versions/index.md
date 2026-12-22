@@ -1,6 +1,6 @@
 # Artifacts and versions
 
-Install Kore 0.3.0 from GitHub Packages and check the requirements for each artifact.
+Install Kore 0.3.1 from GitHub Packages and check the requirements for each artifact.
 
 ## Artifacts
 
@@ -48,7 +48,7 @@ To download the plugin and Maven artifacts, use a personal access token (classic
 from your GitHub account. GitHub Packages requires a classic token even for public packages and
 rejects fine-grained tokens.
 
-Install Kore **0.3.0**. Use the same version for the plugin, runtime, processor and integrations.
+Install Kore **0.3.1**. Use the same version for the plugin, runtime, processor and integrations.
 Store local credentials in `~/.gradle/gradle.properties`.
 
 ```properties
@@ -76,7 +76,7 @@ pluginManagement {
         gradlePluginPortal()
     }
     plugins {
-        id("com.keltam.kore") version "0.3.0"
+        id("com.keltam.kore") version "0.3.1"
         id("com.google.devtools.ksp") version "2.3.15"
     }
 }

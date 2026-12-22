@@ -1,4 +1,4 @@
-Kore 0.3.0 · Kotlin and Compose Multiplatform
+Kore 0.3.1 · Kotlin and Compose Multiplatform
 
 # Compile-time MVI checks for development with agents
 
@@ -74,5 +74,5 @@ Follow the quickstart to install the CLI, save your GitHub Packages credentials 
 [Go to the quickstart](https://docs.keltam.com/kore/quickstart/)
 
 ```sh
-go install github.com/keltam-labs/kore/cli/cmd/kore@v0.3.0
+go install github.com/keltam-labs/kore/cli/cmd/kore@v0.3.1
 ```

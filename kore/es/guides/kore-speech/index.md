@@ -8,7 +8,7 @@ Usa la misma versión que el resto de Kore.
 Configura el [acceso a GitHub Packages](https://docs.keltam.com/kore/es/reference/versions/#resolver-desde-github-packages).
 
 ```kotlin
-implementation("com.keltam.kore:kore-speech:0.3.0")
+implementation("com.keltam.kore:kore-speech:0.3.1")
 ```
 
 Usa `KoreSpeech.recognizer()` en Web JS y Wasm. En Android, iOS y Desktop, inyecta un
@@ -16,7 +16,7 @@ Usa `KoreSpeech.recognizer()` en Web JS y Wasm. En Android, iOS y Desktop, inyec
 en los conjuntos de fuentes de esas plataformas.
 
 ```kotlin
-implementation("com.keltam.kore:kore-speech-whisper:0.3.0")
+implementation("com.keltam.kore:kore-speech-whisper:0.3.1")
 ```
 
 | Plataforma | Motor, instalación y permisos |

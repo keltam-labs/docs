@@ -8,7 +8,7 @@ Use the same version as the rest of Kore.
 Configure [GitHub Packages access](https://docs.keltam.com/kore/reference/versions/#resolve-from-github-packages).
 
 ```kotlin
-implementation("com.keltam.kore:kore-speech:0.3.0")
+implementation("com.keltam.kore:kore-speech:0.3.1")
 ```
 
 Use `KoreSpeech.recognizer()` on Web JS and Wasm. On Android, iOS and Desktop, inject a
@@ -16,7 +16,7 @@ platform `SpeechRecognizer`. To use Whisper, add the following dependency only t
 source sets for those platforms.
 
 ```kotlin
-implementation("com.keltam.kore:kore-speech-whisper:0.3.0")
+implementation("com.keltam.kore:kore-speech-whisper:0.3.1")
 ```
 
 | Platform | Engine, installation and permissions |
