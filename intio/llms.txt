@@ -1,0 +1,24 @@
+# Intio
+
+> Librería de Go para emitir comprobantes electrónicos peruanos ante SUNAT. Probada en el simulador y en beta. Sin uso en producción.
+
+## Documentación
+
+- [Si SUNAT se cae, la venta sigue.](https://docs.keltam.com/intio/): Emite facturas, boletas y notas directamente ante SUNAT. Intio firma el XML con el certificado de cada empresa y lo guarda en cola. Tu aplicación puede cerrar la venta mientras el motor se ocupa del envío. [Markdown](https://docs.keltam.com/intio/index.md)
+- [Inicio rápido](https://docs.keltam.com/intio/docs/quickstart/): Firma tu primera factura y recibe una constancia del simulador local. La prueba no tiene validez tributaria. [Markdown](https://docs.keltam.com/intio/docs/quickstart.md)
+- [El motor y los estados](https://docs.keltam.com/intio/docs/conceptos/motor/): La aplicación decide qué emitir. El motor conserva el documento firmado y sigue el envío hasta obtener un resultado o pedir ayuda. [Markdown](https://docs.keltam.com/intio/docs/conceptos/motor.md)
+- [Cómo atender los eventos](https://docs.keltam.com/intio/docs/conceptos/eventos/): Usa OnEvent para actualizar una venta, avisar de un plazo o pedir que alguien revise un envío. [Markdown](https://docs.keltam.com/intio/docs/conceptos/eventos.md)
+- [Cuando SUNAT no responde](https://docs.keltam.com/intio/docs/conceptos/recuperacion/): Si el envío pudo llegar, conserva el número y el ZIP. Una respuesta perdida puede ocultar una aceptación. [Markdown](https://docs.keltam.com/intio/docs/conceptos/recuperacion.md)
+- [Plazos de envío](https://docs.keltam.com/intio/docs/conceptos/plazos/): El motor cuenta días calendario en hora de Lima. Deadline marca el primer instante en que ya no puede enviar. [Markdown](https://docs.keltam.com/intio/docs/conceptos/plazos.md)
+- [PostgreSQL y transacciones](https://docs.keltam.com/intio/docs/guias/postgres/): Guarda la venta, el correlativo y el comprobante en una sola transacción. Si falla la firma, puedes revertir toda la operación. [Markdown](https://docs.keltam.com/intio/docs/guias/postgres.md)
+- [Varias empresas y certificados](https://docs.keltam.com/intio/docs/guias/empresas/): Usa un motor por ambiente y entrega el certificado de cada empresa cuando Intio lo pida. [Markdown](https://docs.keltam.com/intio/docs/guias/empresas.md)
+- [Tipos de comprobantes](https://docs.keltam.com/intio/docs/guias/comprobantes/): Prepara una factura, una boleta o una nota. Calcula los importes antes de reservar el documento para el envío. [Markdown](https://docs.keltam.com/intio/docs/guias/comprobantes.md)
+- [Dar de baja un comprobante](https://docs.keltam.com/intio/docs/guias/bajas/): La baja tiene su propio registro. El comprobante sigue vigente hasta que SUNAT acepte la baja. [Markdown](https://docs.keltam.com/intio/docs/guias/bajas.md)
+- [Ambientes y simulador](https://docs.keltam.com/intio/docs/guias/ambientes/): Prueba primero los errores que necesitas controlar. Después comprueba el XML y la firma en la beta de SUNAT. [Markdown](https://docs.keltam.com/intio/docs/guias/ambientes.md)
+- [Pasar a producción](https://docs.keltam.com/intio/docs/guias/produccion/): Intio se ha probado contra el simulador y la beta de SUNAT. Aún no se ha usado en producción. [Markdown](https://docs.keltam.com/intio/docs/guias/produccion.md)
+- [Usar solo el núcleo](https://docs.keltam.com/intio/docs/guias/nucleo/): Usa cpe y sunat si tu aplicación ya guarda documentos, controla plazos y recupera envíos inciertos. [Markdown](https://docs.keltam.com/intio/docs/guias/nucleo.md)
+- [Configuración del motor y del cliente](https://docs.keltam.com/intio/docs/referencia/configuracion/): Crea primero el cliente de SUNAT. El motor hereda su ambiente y usa el almacén y las empresas que le entregues. [Markdown](https://docs.keltam.com/intio/docs/referencia/configuracion.md)
+- [Estados y eventos](https://docs.keltam.com/intio/docs/referencia/estados/): Lee Record.State para conocer la situación actual. Usa Event.Type para saber qué cambio te está notificando el motor. [Markdown](https://docs.keltam.com/intio/docs/referencia/estados.md)
+- [Errores y cómo actuar](https://docs.keltam.com/intio/docs/referencia/errores/): Distingue una validación local, un problema al guardar y una respuesta de SUNAT antes de decidir si debes reenviar. [Markdown](https://docs.keltam.com/intio/docs/referencia/errores.md)
+- [Límites](https://docs.keltam.com/intio/docs/referencia/limites/): Intio se ha probado con el simulador y la beta de SUNAT. Falta validar el funcionamiento en producción. [Markdown](https://docs.keltam.com/intio/docs/referencia/limites.md)
+- [Licencia](https://docs.keltam.com/intio/docs/referencia/licencia/): Intio es software propietario con código fuente disponible. Su uso dentro de tus productos es gratuito, también con fines comerciales. [Markdown](https://docs.keltam.com/intio/docs/referencia/licencia.md)

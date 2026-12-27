@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Intio">
+  <path fill="#F59916" d="M1 3L3 1L5 3L3 5ZM11 3L13 1L15 3L13 5ZM1 13L3 11L5 13L3 15ZM11 13L13 11L15 13L13 15ZM0 7H3V9H0ZM13 7H16V9H13ZM7 13H9V16H7Z"/>
+  <path fill="#00BBA6" d="M7 0H9V3H7Z"/>
+  <circle cx="8" cy="8" r="4.5" fill="#FFCB38"/>
+  <path d="M5.5 8L7.3 9.8L10.5 6.3" fill="none" stroke="#111318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

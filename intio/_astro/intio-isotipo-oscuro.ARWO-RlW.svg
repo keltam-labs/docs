@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="Intio">
+  <g fill="#FFB328">
+    <path d="M26 10V4L29 1H35L38 4V10Z" fill="#28D6BF"/>
+    <path d="M26 54V60L29 63H35L38 60V54Z"/>
+    <path d="M10 26H4L1 29V35L4 38H10ZM54 26H60L63 29V35L60 38H54Z"/>
+    <path d="M12 21L7 16V12L12 7H16L21 12ZM43 12L48 7H52L57 12V16L52 21Z
+             M12 43L7 48V52L12 57H16L21 52ZM43 52L48 57H52L57 52V48L52 43Z"/>
+  </g>
+  <circle cx="32" cy="32" r="18.5" fill="#FFD354"/>
+  <path d="M22 32L29 39L42 25" fill="none" stroke="#111318" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
