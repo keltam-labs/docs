@@ -35,7 +35,7 @@ El [inicio rápido](https://docs.keltam.com/intio/docs/quickstart/) abre su prop
 La imagen `ghcr.io/keltam-labs/intio-sim` escucha en el puerto 8090. Con `-data` recuerda lo registrado si se reinicia, y así puedes anular después lo que ya aceptó.
 
 ```sh
-docker run -p 127.0.0.1:8090:8090 -v intio-sim:/data ghcr.io/keltam-labs/intio-sim:v0.3.0 -data /data/sim.jsonl
+docker run -p 127.0.0.1:8090:8090 -v intio-sim:/data ghcr.io/keltam-labs/intio-sim:v0.3.1 -data /data/sim.jsonl
 ```
 
 Déjalo en la red privada, porque su control no pide clave. Usa un solo proceso por archivo. `GET /_sim/health` responde 200 cuando está listo.
@@ -55,7 +55,7 @@ Cada llamada al servicio consume una falla en orden. Una consulta también cuent
 | `bad_credentials` | Error de autenticación |
 | `duplicate` | Número ya registrado |
 | `unreadable_cdr` | Registra y entrega una constancia dañada |
-| `processing` | El ticket de la baja sigue en proceso durante dos consultas |
+| `processing` | El ticket de la baja o la guía sigue en proceso durante dos consultas |
 | `slow` | Demora la respuesta según `delay` |
 
 Puedes fijar `code` en rechazos y observaciones, o añadir `"delay":"5s"` a cualquier falla. Para vaciar los registros y las fallas del simulador de prueba, envía un POST a `/_sim/reset`.
