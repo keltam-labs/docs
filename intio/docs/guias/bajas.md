@@ -4,7 +4,7 @@ La baja tiene su propio registro. El comprobante sigue vigente hasta que SUNAT a
 
 ## Pide la baja
 
-Comprueba que el original esté en `accepted`, sin `Voided` y sin otra baja pendiente. El motor admite la solicitud hasta el séptimo día calendario siguiente a la emisión del original.
+Comprueba que el original esté en `accepted`, sin `Voided` y sin otra baja pendiente. El motor admite la solicitud hasta el séptimo día calendario siguiente a la emisión del original. La reversión de una retención o percepción no tiene plazo configurado.
 
 ```go
 func pedirBaja(ctx context.Context, motor *intio.Engine, original intio.Record) (intio.Record, error) {
@@ -15,7 +15,7 @@ func pedirBaja(ctx context.Context, motor *intio.Engine, original intio.Record) 
 
 Usa una clave propia de la solicitud y un motivo de hasta 100 caracteres. Repetir la misma clave con el mismo original y motivo devuelve la baja existente.
 
-El motor prepara un archivo por baja. Para facturas y sus notas usa una comunicación de baja (RA). Para boletas y sus notas usa un resumen diario (RC). Si otro sistema también numera bajas, coordina los rangos y ajusta `FirstVoid`.
+El motor prepara un archivo por baja. Para facturas y sus notas usa una comunicación de baja (RA). Para boletas y sus notas usa un resumen diario (RC). Para retenciones y percepciones usa una reversión (RR). Si otro sistema también numera bajas, coordina los rangos y ajusta `FirstVoid`.
 
 ## Sigue el ticket
 

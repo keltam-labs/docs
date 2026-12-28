@@ -41,9 +41,13 @@ guia := &cpe.Waybill{
 registro, err := motor.Submit(ctx, "empresa-1", "guia-1", guia)
 ```
 
-En el transporte público, usa `cpe.PublicTransport` e indica `Carrier` en lugar de vehículos y conductores.
+En el transporte público, usa `cpe.PublicTransport` e indica `Carrier`. Los vehículos y conductores son opcionales, y `HandoverDate` es la fecha de entrega al transportista.
 
-La guía del transportista usa `cpe.CarrierWaybill` y una serie que empieza con V. Lleva `Sender`, vehículos y conductores, y no lleva motivo ni modalidad.
+La guía del transportista usa `cpe.CarrierWaybill` y una serie que empieza con V. Lleva `Sender`, vehículos y conductores, y no lleva motivo ni modalidad. Si otra empresa de transporte te subcontrató, indícala en `Subcontractor`.
+
+## Importación y exportación
+
+Usa `cpe.Import` o `cpe.Exportation` y cita la declaración aduanera en `Related`, con el tipo `cpe.CustomsDeclaration` (DAM) o `cpe.SimplifiedDeclaration` (DS). Cada bien lleva `Customs`, con el número de la declaración y su serie. Si trasladas todo lo declarado, marca `FullDeclaration`.
 
 ## Espera el QR
 

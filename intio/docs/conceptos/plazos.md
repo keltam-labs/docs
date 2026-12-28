@@ -10,7 +10,8 @@ Para emitir, cuenta desde el día siguiente a la fecha del documento. Para una b
 | --- | --- | --- |
 | Factura o nota sobre factura | 3 desde la emisión del propio documento | Emitida el 5, se envía hasta el 8 inclusive |
 | Baja de factura, boleta o sus notas | 7 desde la emisión del documento que se anula | Se envía hasta el 12 inclusive |
-| Boleta o nota sobre boleta | Sin plazo configurado | `Deadline` vale cero |
+| Boleta o nota sobre boleta, guía, retención, percepción y su reversión | Sin plazo configurado | `Deadline` vale cero |
+| Comprobante con serie de contingencia | Sin plazo configurado | `Deadline` vale cero |
 
 En el primer caso, el límite es el 9 a las 00:00. Un plazo desconocido requiere control de tu aplicación. Confirma las reglas aplicables antes de emitir en producción.
 

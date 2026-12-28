@@ -4,9 +4,9 @@ Intio se ha probado con el simulador y la beta de SUNAT. Falta validar el funcio
 
 ## Cobertura
 
-Emite facturas, boletas y notas de crédito y débito en soles o dólares. También procesa bajas y emite guías de remisión de remitente y de transportista.
+Emite facturas, boletas y notas de crédito y débito en soles, dólares, euros o libras. También emite comprobantes de retención y de percepción, guías de remisión de remitente y de transportista, y procesa bajas y reversiones.
 
-Quedan fuera la exportación, los anticipos, los descuentos globales, la percepción, la retención, el ICBPER, la liquidación de compra y el PSE. Tampoco admite motivos de notas por cambio de fechas de pago (13), IVAP o exportación. En las guías faltan los traslados por importación y exportación y el transbordo programado.
+Quedan fuera la liquidación de compra, el transbordo programado en las guías y el PSE.
 
 ## Responsabilidad de tu aplicación
 
@@ -16,7 +16,7 @@ La clave de `Submit` y `Void` admite hasta 200 caracteres y no puede estar vací
 
 ## Antes de un piloto
 
-Confirma el plazo aplicable a boletas y sus notas, la consulta de CDR de boletas y los códigos que demuestran que un comprobante no existe. Verifica también cómo proceder si el certificado vence entre la firma y el envío. El motor conserva el mismo ZIP en cada intento.
+Confirma el plazo aplicable a boletas y sus notas, retenciones, percepciones y comprobantes de contingencia, la consulta de CDR de boletas y los códigos que demuestran que un comprobante no existe. Verifica también cómo proceder si el certificado vence entre la firma y el envío. El motor conserva el mismo ZIP en cada intento.
 
 SUNAT no publica un ambiente de pruebas para las guías. Intio las ha probado con el simulador y con el esquema UBL. Empieza con una sola guía real.
 

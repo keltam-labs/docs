@@ -10,6 +10,7 @@ Crea primero el cliente de SUNAT. El motor hereda su ambiente y usa el almacén 
 | --- | --- |
 | `Environment` | `sunat.Environment` obligatorio. Elige `sunat.Simulated`, `sunat.Beta` o `sunat.Production` |
 | `BillURL` | `string`. Servicio de envío y consulta de tickets. Obligatorio en el simulador |
+| `WithholdingURL` | `string`. Servicio de retenciones y percepciones. Si se omite, es el de SUNAT o, con `BillURL`, esa misma dirección |
 | `WaybillURL`, `TokenURL` | `string`. API de guías y la que da su token. Van juntas. El simulador usa `BillURL` y la beta no tiene |
 | `ConsultURL` | `string`. Servicio de consulta del CDR de un comprobante |
 | `Transport` | `http.RoundTripper`. Si se omite, se usa el transporte HTTP predeterminado |

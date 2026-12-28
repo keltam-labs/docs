@@ -35,7 +35,7 @@ El [inicio rápido](https://docs.keltam.com/intio/docs/quickstart/) abre su prop
 La imagen `ghcr.io/keltam-labs/intio-sim` escucha en el puerto 8090. Con `-data` recuerda lo registrado si se reinicia, y así puedes anular después lo que ya aceptó.
 
 ```sh
-docker run -p 127.0.0.1:8090:8090 -v intio-sim:/data ghcr.io/keltam-labs/intio-sim:v0.2.0 -data /data/sim.jsonl
+docker run -p 127.0.0.1:8090:8090 -v intio-sim:/data ghcr.io/keltam-labs/intio-sim:v0.3.0 -data /data/sim.jsonl
 ```
 
 Déjalo en la red privada, porque su control no pide clave. Usa un solo proceso por archivo. `GET /_sim/health` responde 200 cuando está listo.
