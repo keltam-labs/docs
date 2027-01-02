@@ -13097,6 +13097,37 @@ de tipo, receptor de extensión ni parámetros de contexto. Si recibe un intent,
 admitir todos los intents que atiende la acción y no puede aceptar `null`. También puedes omitirlo,
 como hace `load()` con `Initialization` y `Reload`. La acción puede recibir un `Navigator` como último parámetro.
 
+## Contexto de corrutina
+
+Instala un `KoreContextProvider` en `KoreContexts.provider` antes de `startKore`. Por ejemplo, usa
+`kotlinx.coroutines.CoroutineName` para identificar las corrutinas en el depurador.
+
+```kotlin
+KoreContexts.provider = object : KoreContextProvider {
+    override fun viewModelContext(viewModel: String): CoroutineContext = CoroutineName(name = viewModel)
+
+    override fun actionContext(
+        viewModel: String,
+        action: String,
+    ): CoroutineContext = CoroutineName(name = "$viewModel.$action")
+}
+```
+
+Kore llama a `viewModelContext` una vez, cuando Koin conecta el despacho. Los siguientes
+`viewModelScope.launch` y los intents que esperaban la conexión heredan esos elementos.
+Las corrutinas que ya se ejecutaban en `init` conservan su contexto original.
+
+El despacho generado vuelve a leer el proveedor en cada acción y le pasa el nombre calificado de
+la clase y el nombre de la función. En este ejemplo, la acción y sus corrutinas hijas estructuradas
+ven el nombre de la acción. Un `viewModelScope.launch` dentro de la acción sigue viendo el nombre
+del ViewModel. Usa claves distintas para conservar ambos valores o crea una traza nueva en
+`actionContext` para cada llamada.
+
+Kore descarta el `Job`, el `ContinuationInterceptor` (incluido el dispatcher) y el
+`CoroutineExceptionHandler` de ambos métodos. Si falla `viewModelContext`, Kore informa a
+`UncaughtIntentErrors` y el ViewModel sigue funcionando sin elementos adicionales. Si falla
+`actionContext`, Kore omite esa ejecución y trata el error como si lo hubiera lanzado la acción.
+
 ## Reducir el estado y esperar al último gesto
 
 ```kotlin

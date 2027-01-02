@@ -26,6 +26,36 @@ parameters, an extension receiver or context parameters. If the function takes a
 non-nullable and accept every intent the action handles. You can omit it, as `load()` does for `Initialization`
 and `Reload`. An action can also take a `Navigator` as its last parameter.
 
+## Coroutine context
+
+Install a `KoreContextProvider` in `KoreContexts.provider` before `startKore`. For example, use
+`kotlinx.coroutines.CoroutineName` to label coroutines in a debugger.
+
+```kotlin
+KoreContexts.provider = object : KoreContextProvider {
+    override fun viewModelContext(viewModel: String): CoroutineContext = CoroutineName(name = viewModel)
+
+    override fun actionContext(
+        viewModel: String,
+        action: String,
+    ): CoroutineContext = CoroutineName(name = "$viewModel.$action")
+}
+```
+
+Kore calls `viewModelContext` once when Koin binds dispatch. Subsequent `viewModelScope.launch` calls
+and intents already waiting for binding inherit the elements. Coroutines already running in `init`
+keep their original context.
+
+Generated dispatch reads the provider again for every action, passing the qualified class name and
+the function name. The action and its structured children see the action name in this example.
+A `viewModelScope.launch` inside the action still sees the view model name. Use distinct element
+keys to keep both values, or create a fresh trace in `actionContext` for each call.
+
+Kore ignores `Job`, `ContinuationInterceptor` (including dispatchers) and `CoroutineExceptionHandler`
+from either method. If `viewModelContext` fails, Kore reports it to `UncaughtIntentErrors` and the
+view model works without extra elements. If `actionContext` fails, Kore skips that execution and
+handles the error as if the action had thrown it.
+
 ## Reduce state and wait for the last gesture
 
 ```kotlin
