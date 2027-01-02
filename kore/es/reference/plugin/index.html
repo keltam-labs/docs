@@ -212,6 +212,10 @@ misma versión del complemento de Kore. El complemento elige la versión de ktli
 <p><code dir="auto">app()</code> establece la capa <code dir="auto">App</code> y tiene precedencia sobre <code dir="auto">layer()</code> y la ruta.
 Con <code dir="auto">layer()</code> y <code dir="auto">feature()</code> puedes sustituir los valores que Kore deduce de la ruta.
 Si la ruta no identifica la capa, acompaña <code dir="auto">feature()</code> de <code dir="auto">layer()</code> o <code dir="auto">app()</code>.</p>
+<p>Usa <code dir="auto">kore { shared() }</code> en el proyecto que comparten todas las features. La capa <code dir="auto">Domain</code>, <code dir="auto">Data</code> o
+<code dir="auto">Ui</code> se deduce de la ruta o se declara con <code dir="auto">layer()</code>. Con otra capa o sin capa, Kore avisa e ignora
+<code dir="auto">shared()</code>. La marca conserva la capa, la feature y el código que genera KSP. En <code dir="auto">Domain</code> documenta
+el uso común. En <code dir="auto">Data</code> y <code dir="auto">Ui</code> permite que otras features dependan del módulo desde la misma capa.</p>
 <div class="kore-table-scroll" tabindex="0" role="region" aria-label="Table 2 · Capas y comprobación de módulos"><table>
 <thead>
 <tr>

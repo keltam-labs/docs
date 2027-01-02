@@ -139,6 +139,10 @@ registrar y cadenas que recorren más de 32 rutas, incluida la inicial.</p>
 <td>Declara <code dir="auto">layer(...)</code> o usa una ruta reconocida. Este aviso indica que Kore omite la comprobación de módulos en ese proyecto.</td>
 </tr>
 <tr>
+<td>Kore (<code dir="auto">&lt;project&gt;</code>): shared() requires a Domain, Data or Ui layer.</td>
+<td>Usa <code dir="auto">shared()</code> solo con una de esas capas, inferida o declarada. Kore avisa e ignora la marca.</td>
+</tr>
+<tr>
 <td>Kore (<code dir="auto">&lt;project&gt;</code>): the design system requires KSP. Apply the com.google.devtools.ksp plugin.</td>
 <td>Aplica KSP en el módulo de inicio de Android.</td>
 </tr>
@@ -172,18 +176,18 @@ y añaden una regla y su corrección.</p>
 </tr>
 <tr>
 <td>A feature cannot depend on ui or data from another feature.</td>
-<td>Usa el módulo <code dir="auto">domain</code> de la otra feature como dependencia.</td>
+<td>Usa el módulo <code dir="auto">domain</code> de la otra feature como dependencia. Si las capas coinciden y todas las features comparten el destino, declara <code dir="auto">kore { shared() }</code> en él.</td>
 </tr>
 <tr>
 <td>domain can only depend on the domain of other features.</td>
 <td>Extrae el contrato a un módulo <code dir="auto">domain</code>.</td>
 </tr>
 <tr>
-<td>data can only depend on domain and core.</td>
+<td>data can only depend on domain, core and shared data.</td>
 <td>Usa un contrato en <code dir="auto">domain</code> o un módulo de <code dir="auto">core</code>.</td>
 </tr>
 <tr>
-<td>ui can only depend on domain, core, navigation and design.</td>
+<td>ui can only depend on domain, core, navigation, design and shared ui.</td>
 <td>Declara el contrato en <code dir="auto">domain</code> y conéctalo en <code dir="auto">app</code>.</td>
 </tr>
 <tr>

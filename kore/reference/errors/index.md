@@ -1671,6 +1671,7 @@ If an action uses a route or result type outside its contract, `Navigator` throw
 | Kore (`<project>`) requires Gradle 9.6.0 or later. | Update the wrapper. |
 | Kore (`<project>`): the application plugin does not match layer `<layer>`. Declare `kore { app() }` or move the module to `:apps:<name>`. | Declare `app()` or use an app path. |
 | Kore (`<project>`): feature(…) requires layer(…) if the path does not identify a layer. | Declare `layer(...)` or use a recognized path. This warning means Kore skips module checks for this project. |
+| Kore (`<project>`): shared() requires a Domain, Data or Ui layer. | Use `shared()` only with one of these inferred or declared layers. Kore warns and ignores the marker. |
 | Kore (`<project>`): the design system requires KSP. Apply the com.google.devtools.ksp plugin. | Make KSP available to the Android launcher. |
 | The Kore feature name cannot be blank. | Pass a name to `feature(...)`. |
 
@@ -1682,10 +1683,10 @@ and include a rule and its fix.
 | fixture is only allowed in test configurations. | Move the dependency to a test source set. |
 | core cannot depend on feature modules. / navigation cannot depend on feature modules. | Move the shared contract to `core`. |
 | fixture can only depend on its own feature’s domain. | Use the contract from its own `domain`. |
-| A feature cannot depend on ui or data from another feature. | Depend on the other feature’s `domain`. |
+| A feature cannot depend on ui or data from another feature. | Depend on the other feature’s `domain`. If the layers match and all features share the target, declare `kore { shared() }` on it. |
 | domain can only depend on the domain of other features. | Extract the contract into a `domain` module. |
-| data can only depend on domain and core. | Use a contract in `domain` or a `core` module. |
-| ui can only depend on domain, core, navigation and design. | Declare the contract in `domain` and connect it in `app`. |
+| data can only depend on domain, core and shared data. | Use a contract in `domain` or a `core` module. |
+| ui can only depend on domain, core, navigation, design and shared ui. | Declare the contract in `domain` and connect it in `app`. |
 | design can only depend on core and design. | Move the contract to `core` or declare the target’s layer. |
 | `<layer>` cannot depend on design. | Use `design` from `ui`, `app` or `navigation`. |
 

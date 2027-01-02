@@ -1671,6 +1671,7 @@ Si una acción usa una ruta o un tipo de resultado fuera de su contrato, `Naviga
 | Kore (`<project>`) requires Gradle 9.6.0 or later. | Actualiza el wrapper de Gradle. |
 | Kore (`<project>`): the application plugin does not match layer `<layer>`. Declare `kore { app() }` or move the module to `:apps:<name>`. | Declara `app()` o usa la ruta de una app. |
 | Kore (`<project>`): feature(…) requires layer(…) if the path does not identify a layer. | Declara `layer(...)` o usa una ruta reconocida. Este aviso indica que Kore omite la comprobación de módulos en ese proyecto. |
+| Kore (`<project>`): shared() requires a Domain, Data or Ui layer. | Usa `shared()` solo con una de esas capas, inferida o declarada. Kore avisa e ignora la marca. |
 | Kore (`<project>`): the design system requires KSP. Apply the com.google.devtools.ksp plugin. | Aplica KSP en el módulo de inicio de Android. |
 | The Kore feature name cannot be blank. | Pasa un nombre a `feature(...)`. |
 
@@ -1682,10 +1683,10 @@ y añaden una regla y su corrección.
 | fixture is only allowed in test configurations. | Mueve la dependencia a un conjunto de fuentes de prueba. |
 | core cannot depend on feature modules. / navigation cannot depend on feature modules. | Mueve el contrato compartido a `core`. |
 | fixture can only depend on its own feature’s domain. | Usa el contrato de `domain` de la misma feature. |
-| A feature cannot depend on ui or data from another feature. | Usa el módulo `domain` de la otra feature como dependencia. |
+| A feature cannot depend on ui or data from another feature. | Usa el módulo `domain` de la otra feature como dependencia. Si las capas coinciden y todas las features comparten el destino, declara `kore { shared() }` en él. |
 | domain can only depend on the domain of other features. | Extrae el contrato a un módulo `domain`. |
-| data can only depend on domain and core. | Usa un contrato en `domain` o un módulo de `core`. |
-| ui can only depend on domain, core, navigation and design. | Declara el contrato en `domain` y conéctalo en `app`. |
+| data can only depend on domain, core and shared data. | Usa un contrato en `domain` o un módulo de `core`. |
+| ui can only depend on domain, core, navigation, design and shared ui. | Declara el contrato en `domain` y conéctalo en `app`. |
 | design can only depend on core and design. | Mueve el contrato a `core` o declara la capa del módulo de destino. |
 | `<layer>` cannot depend on design. | Usa `design` desde `ui`, `app` o `navigation`. |
 

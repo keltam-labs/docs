@@ -88,8 +88,8 @@ el registro generado que usa `KoreNavHost`.
 | Origen | Destinos permitidos |
 | --- | --- |
 | `domain` | El `domain` de otras features. |
-| `data` | `domain` propio y de otras features, y `core`. |
-| `ui` | `domain` propio y de otras features, `core`, `navigation` y `design`. |
+| `data` | `domain` de cualquier feature, `core` y módulos `data` con `shared()`. |
+| `ui` | `domain` de cualquier feature, `core`, `navigation`, `design` y módulos `ui` con `shared()`. |
 | `design` | `core` y otros módulos `design`. |
 | `fixture` | El `domain` de su feature. |
 | `core` | Proyectos fuera de `features` y de `design`. |

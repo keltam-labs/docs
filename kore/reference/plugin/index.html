@@ -203,6 +203,11 @@ Kore plugin’s version. The plugin selects the ktlint version separately.</p>
 <p>The <code dir="auto">app()</code> option sets the <code dir="auto">App</code> layer and takes precedence over <code dir="auto">layer()</code> and the path.
 The <code dir="auto">layer()</code> and <code dir="auto">feature()</code> options override values inferred from the path.
 If the path does not identify the layer, use <code dir="auto">layer()</code> or <code dir="auto">app()</code> alongside <code dir="auto">feature()</code>.</p>
+<p>Use <code dir="auto">kore { shared() }</code> in the project that all features share. Kore infers its <code dir="auto">Domain</code>, <code dir="auto">Data</code> or
+<code dir="auto">Ui</code> layer from the path or reads it from <code dir="auto">layer()</code>. With any other layer or no layer, Kore warns
+and ignores <code dir="auto">shared()</code>. The layer, feature and KSP output stay the same. On <code dir="auto">Domain</code> the marker
+documents common use. On <code dir="auto">Data</code> and <code dir="auto">Ui</code> it allows other features to depend on the module from
+the same layer.</p>
 <div class="kore-table-scroll" tabindex="0" role="region" aria-label="Table 2 · Layers and module checks"><table>
 <thead>
 <tr>

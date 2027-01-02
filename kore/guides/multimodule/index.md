@@ -66,3 +66,21 @@ Pass module IDs to `exclude(…)` to control which modules Kore loads and which 
 validates. Gradle dependencies stay intact. Compilation fails if Kore can’t find an ID or if
 another included module still brings in the excluded registrations. In the latter case, exclude
 that module too or recompile it without those registrations.
+
+## Share a layer across features
+
+To share the profile UI, mark the module that provides it.
+
+```kotlin
+kore { shared() }
+```
+
+```kotlin
+dependencies {
+    implementation(project(":features:profile:ui"))
+}
+```
+
+Declare the dependency in each consumer. The same rule lets `data` modules share another `data`
+module. Shared `ui` still cannot depend on `data` or another feature’s private `ui`.
+Other features can already use `domain` contracts, which also support `shared()`.

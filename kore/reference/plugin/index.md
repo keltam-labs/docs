@@ -125,6 +125,12 @@ The `app()` option sets the `App` layer and takes precedence over `layer()` and 
 The `layer()` and `feature()` options override values inferred from the path.
 If the path does not identify the layer, use `layer()` or `app()` alongside `feature()`.
 
+Use `kore { shared() }` in the project that all features share. Kore infers its `Domain`, `Data` or
+`Ui` layer from the path or reads it from `layer()`. With any other layer or no layer, Kore warns
+and ignores `shared()`. The layer, feature and KSP output stay the same. On `Domain` the marker
+documents common use. On `Data` and `Ui` it allows other features to depend on the module from
+the same layer.
+
 | Layer | Base dependencies added by the plugin |
 | --- | --- |
 | Domain, Navigation | `kore-annotations` and `koin-core` |

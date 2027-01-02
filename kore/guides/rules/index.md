@@ -12,6 +12,9 @@ Set `moduleCheck` in `kore { ... }` to control how Gradle handles violations. Th
 
 - **Gradle** checks which layers each project can depend on. For example, a `domain` module cannot
   depend on `data` or `ui`, even within the same feature.
+- With `kore { shared() }` on the target, `data` can depend on another `data` module and `ui` on
+  another `ui` module in any feature. Restrictions on `domain`, `core` and `navigation` still apply.
+  Shared modules follow the same rules when declaring their own dependencies.
 - **KSP** requires each `@UseCase` class to end in `UC` and declare exactly one public `operator fun invoke`.
 - **KSP** checks that exactly one compatible action handles each concrete intent. An action on a sealed
   parent can cover several variants.

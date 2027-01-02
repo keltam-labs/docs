@@ -13,6 +13,9 @@ emite avisos y `KoreModuleCheck.Off` omite la comprobación. Consulta la
 
 - **Gradle** comprueba de qué capas puede depender cada proyecto. Por ejemplo, un módulo `domain`
   no puede depender de `data` ni de `ui`, ni siquiera dentro de la misma feature.
+- Con `kore { shared() }` en el destino, `data` puede depender de otro `data` y `ui` de otro `ui`
+  de cualquier feature. La marca conserva las restricciones de `domain`, `core` y `navigation`.
+  El módulo compartido sigue las mismas reglas al declarar sus dependencias.
 - **KSP** exige que el nombre de cada clase con `@UseCase` termine en `UC` y que la clase declare
   un único `operator fun invoke` público.
 - **KSP** comprueba que una sola acción compatible maneje cada intent concreto. Una acción que maneja

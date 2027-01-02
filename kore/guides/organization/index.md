@@ -87,8 +87,8 @@ registry for `KoreNavHost`.
 | Source | Allowed targets |
 | --- | --- |
 | `domain` | Other features’ `domain` modules. |
-| `data` | Its own and other features’ `domain` modules and `core`. |
-| `ui` | Its own and other features’ `domain` modules, `core`, `navigation` and `design`. |
+| `data` | Any feature’s `domain`, `core` and `data` modules marked with `shared()`. |
+| `ui` | Any feature’s `domain`, `core`, `navigation`, `design` and `ui` modules marked with `shared()`. |
 | `design` | `core` and other `design` modules. |
 | `fixture` | Its own feature’s `domain`. |
 | `core` | Projects outside `features` and `design`. |

@@ -12914,8 +12914,8 @@ registry for `KoreNavHost`.
 | Source | Allowed targets |
 | --- | --- |
 | `domain` | Other features’ `domain` modules. |
-| `data` | Its own and other features’ `domain` modules and `core`. |
-| `ui` | Its own and other features’ `domain` modules, `core`, `navigation` and `design`. |
+| `data` | Any feature’s `domain`, `core` and `data` modules marked with `shared()`. |
+| `ui` | Any feature’s `domain`, `core`, `navigation`, `design` and `ui` modules marked with `shared()`. |
 | `design` | `core` and other `design` modules. |
 | `fixture` | Its own feature’s `domain`. |
 | `core` | Projects outside `features` and `design`. |
@@ -13020,6 +13020,24 @@ validates. Gradle dependencies stay intact. Compilation fails if Kore can’t fi
 another included module still brings in the excluded registrations. In the latter case, exclude
 that module too or recompile it without those registrations.
 
+## Share a layer across features
+
+To share the profile UI, mark the module that provides it.
+
+```kotlin
+kore { shared() }
+```
+
+```kotlin
+dependencies {
+    implementation(project(":features:profile:ui"))
+}
+```
+
+Declare the dependency in each consumer. The same rule lets `data` modules share another `data`
+module. Shared `ui` still cannot depend on `data` or another feature’s private `ui`.
+Other features can already use `domain` contracts, which also support `shared()`.
+
 ---
 
 URL: https://docs.keltam.com/kore/guides/rules/
@@ -13038,6 +13056,9 @@ Set `moduleCheck` in `kore { ... }` to control how Gradle handles violations. Th
 
 - **Gradle** checks which layers each project can depend on. For example, a `domain` module cannot
   depend on `data` or `ui`, even within the same feature.
+- With `kore { shared() }` on the target, `data` can depend on another `data` module and `ui` on
+  another `ui` module in any feature. Restrictions on `domain`, `core` and `navigation` still apply.
+  Shared modules follow the same rules when declaring their own dependencies.
 - **KSP** requires each `@UseCase` class to end in `UC` and declare exactly one public `operator fun invoke`.
 - **KSP** checks that exactly one compatible action handles each concrete intent. An action on a sealed
   parent can cover several variants.
@@ -15315,6 +15336,12 @@ The `app()` option sets the `App` layer and takes precedence over `layer()` and 
 The `layer()` and `feature()` options override values inferred from the path.
 If the path does not identify the layer, use `layer()` or `app()` alongside `feature()`.
 
+Use `kore { shared() }` in the project that all features share. Kore infers its `Domain`, `Data` or
+`Ui` layer from the path or reads it from `layer()`. With any other layer or no layer, Kore warns
+and ignores `shared()`. The layer, feature and KSP output stay the same. On `Domain` the marker
+documents common use. On `Data` and `Ui` it allows other features to depend on the module from
+the same layer.
+
 | Layer | Base dependencies added by the plugin |
 | --- | --- |
 | Domain, Navigation | `kore-annotations` and `koin-core` |
@@ -17116,6 +17143,7 @@ If an action uses a route or result type outside its contract, `Navigator` throw
 | Kore (`<project>`) requires Gradle 9.6.0 or later. | Update the wrapper. |
 | Kore (`<project>`): the application plugin does not match layer `<layer>`. Declare `kore { app() }` or move the module to `:apps:<name>`. | Declare `app()` or use an app path. |
 | Kore (`<project>`): feature(…) requires layer(…) if the path does not identify a layer. | Declare `layer(...)` or use a recognized path. This warning means Kore skips module checks for this project. |
+| Kore (`<project>`): shared() requires a Domain, Data or Ui layer. | Use `shared()` only with one of these inferred or declared layers. Kore warns and ignores the marker. |
 | Kore (`<project>`): the design system requires KSP. Apply the com.google.devtools.ksp plugin. | Make KSP available to the Android launcher. |
 | The Kore feature name cannot be blank. | Pass a name to `feature(...)`. |
 
@@ -17127,10 +17155,10 @@ and include a rule and its fix.
 | fixture is only allowed in test configurations. | Move the dependency to a test source set. |
 | core cannot depend on feature modules. / navigation cannot depend on feature modules. | Move the shared contract to `core`. |
 | fixture can only depend on its own feature’s domain. | Use the contract from its own `domain`. |
-| A feature cannot depend on ui or data from another feature. | Depend on the other feature’s `domain`. |
+| A feature cannot depend on ui or data from another feature. | Depend on the other feature’s `domain`. If the layers match and all features share the target, declare `kore { shared() }` on it. |
 | domain can only depend on the domain of other features. | Extract the contract into a `domain` module. |
-| data can only depend on domain and core. | Use a contract in `domain` or a `core` module. |
-| ui can only depend on domain, core, navigation and design. | Declare the contract in `domain` and connect it in `app`. |
+| data can only depend on domain, core and shared data. | Use a contract in `domain` or a `core` module. |
+| ui can only depend on domain, core, navigation, design and shared ui. | Declare the contract in `domain` and connect it in `app`. |
 | design can only depend on core and design. | Move the contract to `core` or declare the target’s layer. |
 | `<layer>` cannot depend on design. | Use `design` from `ui`, `app` or `navigation`. |
 

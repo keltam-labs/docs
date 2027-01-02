@@ -67,3 +67,21 @@ Pasa los identificadores de módulo a `exclude(…)` para elegir qué módulos c
 clientes HTTP valida. Las dependencias de Gradle se mantienen intactas. La compilación falla
 si Kore no encuentra un identificador o si otro módulo incluido aporta los registros que quieres
 excluir. En ese caso, excluye también ese módulo o vuelve a compilarlo sin esos registros.
+
+## Compartir una capa entre features
+
+Para compartir la interfaz de perfil, marca el módulo que la ofrece.
+
+```kotlin
+kore { shared() }
+```
+
+```kotlin
+dependencies {
+    implementation(project(":features:profile:ui"))
+}
+```
+
+Declara la dependencia en cada consumidor. La misma regla permite compartir `data` entre módulos
+`data`. Un `ui` compartido sigue sin poder depender de `data` ni del `ui` privado de otra feature.
+Los contratos de `domain` ya se pueden usar desde otras features y admiten también `shared()`.

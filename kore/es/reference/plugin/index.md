@@ -135,6 +135,11 @@ kore {
 Con `layer()` y `feature()` puedes sustituir los valores que Kore deduce de la ruta.
 Si la ruta no identifica la capa, acompaña `feature()` de `layer()` o `app()`.
 
+Usa `kore { shared() }` en el proyecto que comparten todas las features. La capa `Domain`, `Data` o
+`Ui` se deduce de la ruta o se declara con `layer()`. Con otra capa o sin capa, Kore avisa e ignora
+`shared()`. La marca conserva la capa, la feature y el código que genera KSP. En `Domain` documenta
+el uso común. En `Data` y `Ui` permite que otras features dependan del módulo desde la misma capa.
+
 | Capa | Dependencias base del plugin |
 | --- | --- |
 | Domain, Navigation | `kore-annotations` y `koin-core` |

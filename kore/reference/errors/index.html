@@ -139,6 +139,10 @@ more than 32 routes, including the initial route.</p>
 <td>Declare <code dir="auto">layer(...)</code> or use a recognized path. This warning means Kore skips module checks for this project.</td>
 </tr>
 <tr>
+<td>Kore (<code dir="auto">&lt;project&gt;</code>): shared() requires a Domain, Data or Ui layer.</td>
+<td>Use <code dir="auto">shared()</code> only with one of these inferred or declared layers. Kore warns and ignores the marker.</td>
+</tr>
+<tr>
 <td>Kore (<code dir="auto">&lt;project&gt;</code>): the design system requires KSP. Apply the com.google.devtools.ksp plugin.</td>
 <td>Make KSP available to the Android launcher.</td>
 </tr>
@@ -172,18 +176,18 @@ and include a rule and its fix.</p>
 </tr>
 <tr>
 <td>A feature cannot depend on ui or data from another feature.</td>
-<td>Depend on the other feature’s <code dir="auto">domain</code>.</td>
+<td>Depend on the other feature’s <code dir="auto">domain</code>. If the layers match and all features share the target, declare <code dir="auto">kore { shared() }</code> on it.</td>
 </tr>
 <tr>
 <td>domain can only depend on the domain of other features.</td>
 <td>Extract the contract into a <code dir="auto">domain</code> module.</td>
 </tr>
 <tr>
-<td>data can only depend on domain and core.</td>
+<td>data can only depend on domain, core and shared data.</td>
 <td>Use a contract in <code dir="auto">domain</code> or a <code dir="auto">core</code> module.</td>
 </tr>
 <tr>
-<td>ui can only depend on domain, core, navigation and design.</td>
+<td>ui can only depend on domain, core, navigation, design and shared ui.</td>
 <td>Declare the contract in <code dir="auto">domain</code> and connect it in <code dir="auto">app</code>.</td>
 </tr>
 <tr>

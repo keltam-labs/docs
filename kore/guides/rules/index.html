@@ -72,6 +72,9 @@ between recognized layers.</p>
 <ul>
 <li><strong>Gradle</strong> checks which layers each project can depend on. For example, a <code dir="auto">domain</code> module cannot
 depend on <code dir="auto">data</code> or <code dir="auto">ui</code>, even within the same feature.</li>
+<li>With <code dir="auto">kore { shared() }</code> on the target, <code dir="auto">data</code> can depend on another <code dir="auto">data</code> module and <code dir="auto">ui</code> on
+another <code dir="auto">ui</code> module in any feature. Restrictions on <code dir="auto">domain</code>, <code dir="auto">core</code> and <code dir="auto">navigation</code> still apply.
+Shared modules follow the same rules when declaring their own dependencies.</li>
 <li><strong>KSP</strong> requires each <code dir="auto">@UseCase</code> class to end in <code dir="auto">UC</code> and declare exactly one public <code dir="auto">operator fun invoke</code>.</li>
 <li><strong>KSP</strong> checks that exactly one compatible action handles each concrete intent. An action on a sealed
 parent can cover several variants.</li>
