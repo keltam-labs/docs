@@ -1051,7 +1051,7 @@ Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign
 
   \[Kore\] @RemoteDS `<X>` parameter `<p>` requires exactly one HTTP parameter annotation
 
-  **Qué hacer** · Elige una sola anotación entre `@Path`, `@Query`, `@Header`, `@Body` y `@Url`.
+  **Qué hacer** · Elige una sola anotación entre `@Path`, `@Query`, `@Header`, `@Body`, `@RequestConfig` y `@Url`.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0139)
 - Error · Fuentes remotas HTTP
@@ -1166,6 +1166,20 @@ Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign
   **Qué hacer** · Usa parámetros de ruta o un método que admita cuerpo.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0155)
+- Error · Fuentes remotas HTTP
+
+  \[Kore\] @RemoteDS `<X>` allows only one @RequestConfig
+
+  **Qué hacer** · Reúne los ajustes en un solo bloque.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0218)
+- Error · Fuentes remotas HTTP
+
+  \[Kore\] @RemoteDS `<X>` @RequestConfig requires HttpRequestBuilder.() -\> Unit
+
+  **Qué hacer** · Usa `HttpRequestBuilder.() -> Unit` o su forma anulable.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0219)
 - Error · Fuentes remotas HTTP
 
   \[Kore\] @RemoteDS `<X>` has a malformed @Headers entry: `<header>`. Use "Name: value"

@@ -1051,7 +1051,7 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
 
   \[Kore\] @RemoteDS `<X>` parameter `<p>` requires exactly one HTTP parameter annotation
 
-  **Fix** · Choose one of `@Path`, `@Query`, `@Header`, `@Body` and `@Url`.
+  **Fix** · Choose one of `@Path`, `@Query`, `@Header`, `@Body`, `@RequestConfig` and `@Url`.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0139)
 - Error · HTTP remote data sources
@@ -1166,6 +1166,20 @@ Search by messageGroupAllKotlin styleMocksOptions and discoveryDesign systemView
   **Fix** · Use path parameters or a method that accepts a body.
 
   [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0155)
+- Error · HTTP remote data sources
+
+  \[Kore\] @RemoteDS `<X>` allows only one @RequestConfig
+
+  **Fix** · Combine the settings in one block.
+
+  [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0218)
+- Error · HTTP remote data sources
+
+  \[Kore\] @RemoteDS `<X>` @RequestConfig requires HttpRequestBuilder.() -\> Unit
+
+  **Fix** · Use `HttpRequestBuilder.() -> Unit` or its nullable form.
+
+  [Link to message](https://docs.keltam.com/kore/reference/errors/#kore-d0219)
 - Error · HTTP remote data sources
 
   \[Kore\] @RemoteDS `<X>` has a malformed @Headers entry: `<header>`. Use "Name: value"

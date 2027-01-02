@@ -378,7 +378,13 @@ To configure URLs, see <a href="/kore/guides/deep-links/">Deep links</a>.</p>
 <td><code dir="auto">@Body</code></td>
 <td><code dir="auto">VALUE_PARAMETER</code></td>
 <td><code dir="auto">BINARY</code></td>
-<td>Sends a JSON body with POST, PUT or PATCH.</td>
+<td>Sends JSON or Ktor <code dir="auto">OutgoingContent</code> with its own content type on POST, PUT or PATCH.</td>
+</tr>
+<tr>
+<td><code dir="auto">@RequestConfig</code></td>
+<td><code dir="auto">VALUE_PARAMETER</code></td>
+<td><code dir="auto">BINARY</code></td>
+<td>Applies one <code dir="auto">HttpRequestBuilder.() -&gt; Unit</code> last. A default is allowed. A null block is skipped.</td>
 </tr>
 <tr>
 <td><code dir="auto">@Url</code></td>

@@ -72,16 +72,52 @@ fun NoteDto.toNote(): Note = Note(
 fun DraftNote.toDraftNoteDto(): DraftNoteDto = DraftNoteDto(text = text)
 ```
 
+## Archivos y ajustes por petición
+
+Usa `NetworkOutput<HttpResponse>` para consultar el estado, las cabeceras y el cuerpo de una
+respuesta 2xx. Ktor lee todo el cuerpo en memoria antes de que Kore devuelva el resultado. Si falla
+la lectura, recibes un `NetworkError`. Si el estado queda fuera de 2xx, recibes `NetworkError.Http`.
+Para obtener los bytes, usa `remote.file(id = id).map { it.bodyAsBytes() }`. `NetworkOutput<ByteArray>`
+sigue decodificando un arreglo JSON.
+
+```kotlin
+@RemoteDS
+interface FilesRemoteDS {
+    @Get(path = "files/{id}")
+    suspend fun file(
+        @Path
+        id: String,
+        @RequestConfig
+        configure: (HttpRequestBuilder.() -> Unit)? = null,
+    ): NetworkOutput<HttpResponse>
+
+    @Post(path = "files")
+    suspend fun upload(
+        @Body
+        parts: MultiPartFormDataContent,
+    ): NetworkOutput<Unit>
+}
+```
+
+Con el complemento `HttpTimeout` de Ktor instalado, puedes ajustar el tiempo de espera de una petición
+con `remote.file(id = id) { timeout { requestTimeoutMillis = 5_000 } }`. Kore aplica como máximo un
+`@RequestConfig` después de la ruta, la consulta, las cabeceras y el cuerpo. Puedes darle un valor
+por defecto en la interfaz. Si vale `null`, Kore omite el bloque.
+
+Para subir archivos, Kore pasa `OutgoingContent` y sus subtipos directamente a `setBody`. El contenido
+multipart aporta su propio `Content-Type` con el delimitador. Tanto el contenido de Ktor como la
+respuesta cruda se usan sin mapeador ni serialización.
+
 ## Mappers
 
-Kore busca funciones de extensión con `@DtoMapper` en el módulo de la fuente de datos. Decláralas
+Para JSON, Kore busca funciones de extensión con `@DtoMapper` en el módulo de la fuente de datos. Decláralas
 como funciones de primer nivel, públicas o `internal`. Forma el nombre con `to` y el nombre simple del
 tipo de retorno. Omite `suspend` y los parámetros de valor, de tipo y de contexto.
 
 - **Respuesta.** Kore busca un mapeador cuyo tipo de retorno no anulable coincida con el tipo de dato.
   Decodifica el cuerpo con el tipo del receptor, que debe ser serializable y puede admitir nulos.
   Para una lista, busca primero un mapeador para la lista completa y luego uno para sus elementos.
-  Si el tipo es `Unit`, Kore omite la lectura del cuerpo.
+  Si el tipo es `Unit`, Kore omite la decodificación del cuerpo.
 - **Cuerpo.** Kore busca un mapeador cuyo receptor no anulable coincida con el tipo de `@Body` y envía
   el resultado como JSON. El tipo de retorno debe ser serializable y puede admitir nulos.
 - **Genéricos y nulos.** En ambos casos, Kore conserva los argumentos de tipo, como `Note` en `Page<Note>`.

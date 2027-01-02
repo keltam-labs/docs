@@ -97,7 +97,8 @@ Import these annotations from `com.keltam.kore.networking` and `@RemoteDS` from 
 | `@Query` | `VALUE_PARAMETER` | `BINARY` | Adds a query parameter, repeats it for each element in an `Iterable` and skips null values. |
 | `@Header` | `VALUE_PARAMETER` | `BINARY` | Adds a header unless the value is `null`. |
 | `@Headers` | `FUNCTION` | `BINARY` | Declares fixed headers in the format `"Name: value"`. |
-| `@Body` | `VALUE_PARAMETER` | `BINARY` | Sends a JSON body with POST, PUT or PATCH. |
+| `@Body` | `VALUE_PARAMETER` | `BINARY` | Sends JSON or Ktor `OutgoingContent` with its own content type on POST, PUT or PATCH. |
+| `@RequestConfig` | `VALUE_PARAMETER` | `BINARY` | Applies one `HttpRequestBuilder.() -> Unit` last. A default is allowed. A null block is skipped. |
 | `@Url` | `VALUE_PARAMETER` | `BINARY` | Takes the full URL as a non-null `String` or `Url`. |
 | `@DtoMapper` | `FUNCTION` | `BINARY` | Marks a top-level extension that converts HTTP responses or bodies. |
 

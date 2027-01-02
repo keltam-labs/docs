@@ -72,15 +72,49 @@ fun NoteDto.toNote(): Note = Note(
 fun DraftNote.toDraftNoteDto(): DraftNoteDto = DraftNoteDto(text = text)
 ```
 
+## Files and per-request settings
+
+Use `NetworkOutput<HttpResponse>` to inspect the status, headers and body of a 2xx response.
+Ktor reads the whole body into memory before Kore returns success. A read failure produces a
+`NetworkError` and a non-2xx status produces `NetworkError.Http`. For bytes, use
+`remote.file(id = id).map { it.bodyAsBytes() }`. `NetworkOutput<ByteArray>` still decodes a JSON array.
+
+```kotlin
+@RemoteDS
+interface FilesRemoteDS {
+    @Get(path = "files/{id}")
+    suspend fun file(
+        @Path
+        id: String,
+        @RequestConfig
+        configure: (HttpRequestBuilder.() -> Unit)? = null,
+    ): NetworkOutput<HttpResponse>
+
+    @Post(path = "files")
+    suspend fun upload(
+        @Body
+        parts: MultiPartFormDataContent,
+    ): NetworkOutput<Unit>
+}
+```
+
+For a single request, call `remote.file(id = id) { timeout { requestTimeoutMillis = 5_000 } }`
+with Ktor’s `HttpTimeout` plugin installed. Kore applies at most one `@RequestConfig` after the
+path, query, headers and body. You can set a default in the interface. A null block does nothing.
+
+For uploads, Kore passes `OutgoingContent` and its subtypes directly to `setBody`. Multipart content
+supplies its own `Content-Type` and boundary. Neither Ktor content nor raw responses need a DTO mapper
+or serialization.
+
 ## Mappers
 
-Kore looks for `@DtoMapper` extensions in the data source module. Declare them as public or `internal`
+For JSON, Kore looks for `@DtoMapper` extensions in the data source module. Declare them as public or `internal`
 top-level functions named `to` followed by the simple name of the return type. Omit value, type and
 context parameters and the `suspend` modifier.
 
 - **Response.** Kore matches the data type against the mapper’s non-nullable return type and decodes
   its serializable receiver, which can be nullable. For a list, it first looks for a list mapper and
-  then an element mapper. For `Unit`, it skips reading the body.
+  then an element mapper. For `Unit`, it skips decoding the body.
 - **Body.** Kore matches the `@Body` type against the mapper’s non-nullable receiver and sends its
   serializable return value as JSON. The return type can be nullable.
 - **Generics and nulls.** Both searches preserve type arguments, such as `Note` in

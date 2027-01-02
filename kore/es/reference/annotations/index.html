@@ -378,7 +378,13 @@ de esta tabla están en <code dir="auto">com.keltam.kore.navigation</code>.</p>
 <td><code dir="auto">@Body</code></td>
 <td><code dir="auto">VALUE_PARAMETER</code></td>
 <td><code dir="auto">BINARY</code></td>
-<td>Envía un cuerpo JSON con POST, PUT o PATCH.</td>
+<td>Envía JSON u <code dir="auto">OutgoingContent</code> de Ktor con su propio tipo de contenido en POST, PUT o PATCH.</td>
+</tr>
+<tr>
+<td><code dir="auto">@RequestConfig</code></td>
+<td><code dir="auto">VALUE_PARAMETER</code></td>
+<td><code dir="auto">BINARY</code></td>
+<td>Aplica un único <code dir="auto">HttpRequestBuilder.() -&gt; Unit</code> al final. Admite valor por defecto y se omite si vale <code dir="auto">null</code>.</td>
 </tr>
 <tr>
 <td><code dir="auto">@Url</code></td>

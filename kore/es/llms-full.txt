@@ -14928,16 +14928,52 @@ fun NoteDto.toNote(): Note = Note(
 fun DraftNote.toDraftNoteDto(): DraftNoteDto = DraftNoteDto(text = text)
 ```
 
+## Archivos y ajustes por petición
+
+Usa `NetworkOutput<HttpResponse>` para consultar el estado, las cabeceras y el cuerpo de una
+respuesta 2xx. Ktor lee todo el cuerpo en memoria antes de que Kore devuelva el resultado. Si falla
+la lectura, recibes un `NetworkError`. Si el estado queda fuera de 2xx, recibes `NetworkError.Http`.
+Para obtener los bytes, usa `remote.file(id = id).map { it.bodyAsBytes() }`. `NetworkOutput<ByteArray>`
+sigue decodificando un arreglo JSON.
+
+```kotlin
+@RemoteDS
+interface FilesRemoteDS {
+    @Get(path = "files/{id}")
+    suspend fun file(
+        @Path
+        id: String,
+        @RequestConfig
+        configure: (HttpRequestBuilder.() -> Unit)? = null,
+    ): NetworkOutput<HttpResponse>
+
+    @Post(path = "files")
+    suspend fun upload(
+        @Body
+        parts: MultiPartFormDataContent,
+    ): NetworkOutput<Unit>
+}
+```
+
+Con el complemento `HttpTimeout` de Ktor instalado, puedes ajustar el tiempo de espera de una petición
+con `remote.file(id = id) { timeout { requestTimeoutMillis = 5_000 } }`. Kore aplica como máximo un
+`@RequestConfig` después de la ruta, la consulta, las cabeceras y el cuerpo. Puedes darle un valor
+por defecto en la interfaz. Si vale `null`, Kore omite el bloque.
+
+Para subir archivos, Kore pasa `OutgoingContent` y sus subtipos directamente a `setBody`. El contenido
+multipart aporta su propio `Content-Type` con el delimitador. Tanto el contenido de Ktor como la
+respuesta cruda se usan sin mapeador ni serialización.
+
 ## Mappers
 
-Kore busca funciones de extensión con `@DtoMapper` en el módulo de la fuente de datos. Decláralas
+Para JSON, Kore busca funciones de extensión con `@DtoMapper` en el módulo de la fuente de datos. Decláralas
 como funciones de primer nivel, públicas o `internal`. Forma el nombre con `to` y el nombre simple del
 tipo de retorno. Omite `suspend` y los parámetros de valor, de tipo y de contexto.
 
 - **Respuesta.** Kore busca un mapeador cuyo tipo de retorno no anulable coincida con el tipo de dato.
   Decodifica el cuerpo con el tipo del receptor, que debe ser serializable y puede admitir nulos.
   Para una lista, busca primero un mapeador para la lista completa y luego uno para sus elementos.
-  Si el tipo es `Unit`, Kore omite la lectura del cuerpo.
+  Si el tipo es `Unit`, Kore omite la decodificación del cuerpo.
 - **Cuerpo.** Kore busca un mapeador cuyo receptor no anulable coincida con el tipo de `@Body` y envía
   el resultado como JSON. El tipo de retorno debe ser serializable y puede admitir nulos.
 - **Genéricos y nulos.** En ambos casos, Kore conserva los argumentos de tipo, como `Note` en `Page<Note>`.
@@ -15127,7 +15163,8 @@ Importa estas anotaciones desde `com.keltam.kore.networking` y `@RemoteDS` desde
 | `@Query` | `VALUE_PARAMETER` | `BINARY` | Agrega un parámetro de consulta, lo repite para cada elemento de un `Iterable` y omite valores nulos. |
 | `@Header` | `VALUE_PARAMETER` | `BINARY` | Agrega una cabecera salvo que el valor sea `null`. |
 | `@Headers` | `FUNCTION` | `BINARY` | Declara cabeceras fijas con el formato `"Nombre: valor"`. |
-| `@Body` | `VALUE_PARAMETER` | `BINARY` | Envía un cuerpo JSON con POST, PUT o PATCH. |
+| `@Body` | `VALUE_PARAMETER` | `BINARY` | Envía JSON u `OutgoingContent` de Ktor con su propio tipo de contenido en POST, PUT o PATCH. |
+| `@RequestConfig` | `VALUE_PARAMETER` | `BINARY` | Aplica un único `HttpRequestBuilder.() -> Unit` al final. Admite valor por defecto y se omite si vale `null`. |
 | `@Url` | `VALUE_PARAMETER` | `BINARY` | Recibe la URL completa como `String` o `Url` no nulo. |
 | `@DtoMapper` | `FUNCTION` | `BINARY` | Marca una extensión de primer nivel que convierte respuestas o cuerpos HTTP. |
 
@@ -16528,7 +16565,7 @@ Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign
 
   \[Kore\] @RemoteDS `<X>` parameter `<p>` requires exactly one HTTP parameter annotation
 
-  **Qué hacer** · Elige una sola anotación entre `@Path`, `@Query`, `@Header`, `@Body` y `@Url`.
+  **Qué hacer** · Elige una sola anotación entre `@Path`, `@Query`, `@Header`, `@Body`, `@RequestConfig` y `@Url`.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0139)
 - Error · Fuentes remotas HTTP
@@ -16643,6 +16680,20 @@ Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign
   **Qué hacer** · Usa parámetros de ruta o un método que admita cuerpo.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0155)
+- Error · Fuentes remotas HTTP
+
+  \[Kore\] @RemoteDS `<X>` allows only one @RequestConfig
+
+  **Qué hacer** · Reúne los ajustes en un solo bloque.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0218)
+- Error · Fuentes remotas HTTP
+
+  \[Kore\] @RemoteDS `<X>` @RequestConfig requires HttpRequestBuilder.() -\> Unit
+
+  **Qué hacer** · Usa `HttpRequestBuilder.() -> Unit` o su forma anulable.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0219)
 - Error · Fuentes remotas HTTP
 
   \[Kore\] @RemoteDS `<X>` has a malformed @Headers entry: `<header>`. Use "Name: value"
