@@ -56,4 +56,27 @@ The generated code passes named arguments. It looks up dependencies by type with
 for nullable parameters, `getOrNull()`. `@Named` adds a qualifier to the lookup. Kore omits
 arguments with defaults so Kotlin uses the declared values.
 
+## All implementations of a type
+
+Give each class a distinct name when both use the same `binds` entry. Leave `@Named` off
+the `List<Exporter>` parameter to receive both implementations.
+
+```kotlin
+interface Exporter
+
+@Single(name = "csv", binds = [Exporter::class])
+class CsvExporter : Exporter
+
+@Single(name = "json", binds = [Exporter::class])
+class JsonExporter : Exporter
+
+@Factory
+class Report(val exporters: List<Exporter>)
+```
+
+In constructors and provider functions, Kore generates `getAll()` for an unnamed `List<X>`,
+including type aliases. If nothing registers `X`, the list is empty. Order is not guaranteed.
+With `@Named(value = "selected")`, Kore generates `get(named("selected"))` and looks up
+a single list registered under that name.
+
 Continue with [Networking](https://docs.keltam.com/kore/guides/networking/) to see how Kore registers `NotesRemoteDS`.

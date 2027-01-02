@@ -57,4 +57,27 @@ El código generado usa argumentos nombrados. Busca cada dependencia por tipo co
 si el parámetro admite `null`, con `getOrNull()`. `@Named` agrega un calificador a la búsqueda.
 Kore omite los argumentos con valor predeterminado para que Kotlin use el valor declarado.
 
+## Todas las implementaciones de un tipo
+
+Usa nombres distintos al registrar dos clases con el mismo `binds`. Deja el parámetro
+`List<Exporter>` sin `@Named` para recibir ambas implementaciones.
+
+```kotlin
+interface Exporter
+
+@Single(name = "csv", binds = [Exporter::class])
+class CsvExporter : Exporter
+
+@Single(name = "json", binds = [Exporter::class])
+class JsonExporter : Exporter
+
+@Factory
+class Report(val exporters: List<Exporter>)
+```
+
+En constructores y funciones de registro, Kore genera `getAll()` para `List<X>` sin nombre,
+incluso si usas un alias de tipo. Si no hay registros de `X`, la lista llega vacía.
+El orden no está garantizado. Con `@Named(value = "selected")`, Kore genera
+`get(named("selected"))` y busca una lista registrada con ese nombre.
+
 Sigue con [Red](https://docs.keltam.com/kore/es/guides/networking/) para ver cómo se registra `NotesRemoteDS`.

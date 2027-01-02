@@ -15,6 +15,10 @@ En `@Single`, `@Factory`, `@HttpClientInstance` y `@Named`, un nombre formado so
 un error de compilación. Para usar el registro sin nombre, omite `name` en el proveedor y `@Named`
 en el parámetro. La cadena vacía (`""`) también indica que no hay calificador.
 
+Si un parámetro sin nombre es `List<X>?`, quita el `?`. Koin devuelve una lista vacía cuando
+no hay registros. Si una función `@Single` o `@Factory` devuelve `List<X>`, indica
+`name = "selected"` y usa `@Named(value = "selected")` en el parámetro que recibe esa lista.
+
 Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign systemViewModelsAccionesNavegaciónIntents serializablesRestricciones de camposClientes HTTP de KtorFuentes remotas HTTPMappers DTOCasos de usoRepositoriosFuentes de datosCalificadores de Koin@Single y @FactoryClases que Kore crea por constructorConflictos y duplicadosSeveridadTodasErroresAvisos
 
 ## Estilo de Kotlin
@@ -1527,6 +1531,20 @@ Buscar por mensajeGrupoTodosEstilo de KotlinMocksOpciones y descubrimientoDesign
   **Qué hacer** · Quita `suspend` y ejecuta las operaciones que puedan suspenderse después de crear la dependencia.
 
   [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0202)
+- Error · @Single y @Factory
+
+  \[Kore\] Parameter `<name>` cannot be nullable because getAll() always returns a list. Use List\<X\>
+
+  **Qué hacer** · Declara `List<X>` sin `?`. Si no hay registros, la lista llega vacía.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0220)
+- Error · @Single y @Factory
+
+  \[Kore\] `<registration>` must specify a name to register a List. Use @Named to inject it
+
+  **Qué hacer** · Usa `@Single(name = "selected")` o `@Factory(name = "selected")` y pide la lista con `@Named(value = "selected")`.
+
+  [Enlace al mensaje](https://docs.keltam.com/kore/es/reference/errors/#kore-d0221)
 - Error · @Single y @Factory
 
   \[Kore\] `<registration>` does not support binds on a function

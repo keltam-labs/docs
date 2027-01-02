@@ -29,6 +29,11 @@ como dependencia `api` e incluye `@KoreModel` y el entorno de ejecución de MVI.
 Si usas `@Single`, `@Factory` o `@HttpClientInstance` en una función, declárala en el nivel superior
 con visibilidad `public` o `internal`. No puede ser genérica, de extensión ni `suspend`.
 
+### Listas y calificadores
+
+Un parámetro `List<X>` sin nombre recibe todas las implementaciones registradas de `X`. Consulta
+[Todas las implementaciones de un tipo](https://docs.keltam.com/kore/es/guides/layers/#todas-las-implementaciones-de-un-tipo).
+
 ## Design system
 
 Importa `KoreTheme` y `OutsideTheme` desde `com.keltam.kore`.

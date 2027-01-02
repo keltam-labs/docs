@@ -29,6 +29,11 @@ through `api` and contains `@KoreModel` and the MVI runtime.
 For `@Single`, `@Factory` and `@HttpClientInstance`, declare provider functions at the top level
 with `public` or `internal` visibility. They cannot be generic, `suspend` or extension functions.
 
+### Lists and qualifiers
+
+An unnamed `List<X>` parameter receives every registered implementation of `X`. See
+[All implementations of a type](https://docs.keltam.com/kore/guides/layers/#all-implementations-of-a-type).
+
 ## Design system
 
 Import `KoreTheme` and `OutsideTheme` from `com.keltam.kore`.
