@@ -146,9 +146,11 @@ produces <code dir="auto">Success</code>. Errors produce <code dir="auto">Failur
 </tr>
 </tbody>
 </table></div>
-<p>Kore propagates cancellation. If the chain of causes contains an <code dir="auto">Error</code>, Kore rethrows the original
-exception, even for transport or serialization failures. The Web engine’s wrapper for a rejected
-<code dir="auto">fetch</code> is an exception to this rule. Kore treats it as a connectivity failure.</p>
+<p>Kore propagates cancellation. On every platform, <code dir="auto">safeApiCall</code> maps an <code dir="auto">Error</code> caused directly or
+indirectly by a network failure to <code dir="auto">NetworkError.Connectivity</code>. A timeout sets <code dir="auto">isTimeout</code> to <code dir="auto">true</code>.
+If this happens while reading an HTTP error body, Kore keeps the status and headers and returns an empty body.</p>
+<p>Kore rethrows the original failure if any <code dir="auto">Error</code> in the chain has no network cause of its own,
+even when an <code dir="auto">IOException</code> wraps it. On Web, Ktor’s wrapper for a rejected <code dir="auto">fetch</code> also counts as a network failure.</p>
 <p>Use <code dir="auto">mapFailure</code> in the repository to translate errors, or register a <code dir="auto">NetworkErrorMapper</code> in Koin.
 The generated data source calls that mapper once per failure. Exceptions from the mapper propagate.</p>
 <p>For manual calls, use <code dir="auto">safeApiCall</code> and check the status with <code dir="auto">requireSuccess()</code> before decoding

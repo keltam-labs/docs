@@ -140,9 +140,14 @@ válido da como resultado `Success`. Si la operación falla, Kore devuelve `Fail
 | `NetworkError.Serialization` | Causa del fallo de decodificación o del mapeador de DTO. |
 | `NetworkError.Unexpected` | Otra excepción. |
 
-Kore propaga la cancelación. Si encuentra un `Error` en la cadena de causas, vuelve a lanzar la excepción
-original, incluso en fallos de transporte o de serialización. En Web hay una excepción a esta regla.
-Kore interpreta el error que envuelve un rechazo de `fetch` como un fallo de conexión.
+Kore propaga la cancelación. En todas las plataformas, `safeApiCall` convierte un `Error` causado
+directa o indirectamente por un fallo de red en `NetworkError.Connectivity`. Si se agota el tiempo,
+`isTimeout` vale `true`. Si el fallo ocurre al leer el cuerpo de un error HTTP, Kore conserva el estado
+y las cabeceras y devuelve el cuerpo vacío.
+
+Kore relanza el fallo original si algún `Error` de la cadena no tiene una causa de red propia,
+incluso si lo envuelve una `IOException`. En Web, el envoltorio de Ktor para un rechazo de `fetch`
+también cuenta como fallo de red.
 
 Para convertir los errores, usa `mapFailure` en el repositorio o registra un `NetworkErrorMapper` en Koin.
 La fuente de datos generada llama al mapeador una vez por fallo. Si el mapeador lanza una excepción,

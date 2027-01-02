@@ -149,9 +149,13 @@ válido da como resultado <code dir="auto">Success</code>. Si la operación fall
 </tr>
 </tbody>
 </table></div>
-<p>Kore propaga la cancelación. Si encuentra un <code dir="auto">Error</code> en la cadena de causas, vuelve a lanzar la excepción
-original, incluso en fallos de transporte o de serialización. En Web hay una excepción a esta regla.
-Kore interpreta el error que envuelve un rechazo de <code dir="auto">fetch</code> como un fallo de conexión.</p>
+<p>Kore propaga la cancelación. En todas las plataformas, <code dir="auto">safeApiCall</code> convierte un <code dir="auto">Error</code> causado
+directa o indirectamente por un fallo de red en <code dir="auto">NetworkError.Connectivity</code>. Si se agota el tiempo,
+<code dir="auto">isTimeout</code> vale <code dir="auto">true</code>. Si el fallo ocurre al leer el cuerpo de un error HTTP, Kore conserva el estado
+y las cabeceras y devuelve el cuerpo vacío.</p>
+<p>Kore relanza el fallo original si algún <code dir="auto">Error</code> de la cadena no tiene una causa de red propia,
+incluso si lo envuelve una <code dir="auto">IOException</code>. En Web, el envoltorio de Ktor para un rechazo de <code dir="auto">fetch</code>
+también cuenta como fallo de red.</p>
 <p>Para convertir los errores, usa <code dir="auto">mapFailure</code> en el repositorio o registra un <code dir="auto">NetworkErrorMapper</code> en Koin.
 La fuente de datos generada llama al mapeador una vez por fallo. Si el mapeador lanza una excepción,
 Kore la propaga.</p>

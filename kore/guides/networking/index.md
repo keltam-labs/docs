@@ -137,9 +137,12 @@ produces `Success`. Errors produce `Failure`.
 | `NetworkError.Serialization` | Cause of a decoding or DTO mapper failure. |
 | `NetworkError.Unexpected` | Another exception. |
 
-Kore propagates cancellation. If the chain of causes contains an `Error`, Kore rethrows the original
-exception, even for transport or serialization failures. The Web engine’s wrapper for a rejected
-`fetch` is an exception to this rule. Kore treats it as a connectivity failure.
+Kore propagates cancellation. On every platform, `safeApiCall` maps an `Error` caused directly or
+indirectly by a network failure to `NetworkError.Connectivity`. A timeout sets `isTimeout` to `true`.
+If this happens while reading an HTTP error body, Kore keeps the status and headers and returns an empty body.
+
+Kore rethrows the original failure if any `Error` in the chain has no network cause of its own,
+even when an `IOException` wraps it. On Web, Ktor’s wrapper for a rejected `fetch` also counts as a network failure.
 
 Use `mapFailure` in the repository to translate errors, or register a `NetworkErrorMapper` in Koin.
 The generated data source calls that mapper once per failure. Exceptions from the mapper propagate.
